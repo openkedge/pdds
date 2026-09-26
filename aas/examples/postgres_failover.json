@@ -1,0 +1,143 @@
+{
+  "obligations": {
+    "obl_topo": {
+      "id": "obl_topo",
+      "predicate": "cluster_topology_consistent",
+      "accepted_evidence_classes": [
+        "topology_manifest"
+      ],
+      "quorum_cardinality": 1,
+      "efd_threshold": 1,
+      "freshness_lifetime": 30.0
+    },
+    "obl_lag": {
+      "id": "obl_lag",
+      "predicate": "replication_lag_under_100ms",
+      "accepted_evidence_classes": [
+        "lag_receipt"
+      ],
+      "quorum_cardinality": 2,
+      "efd_threshold": 2,
+      "freshness_lifetime": 5.0
+    },
+    "obl_fencing": {
+      "id": "obl_fencing",
+      "predicate": "primary_node_fenced",
+      "accepted_evidence_classes": [
+        "fencing_receipt"
+      ],
+      "quorum_cardinality": 1,
+      "efd_threshold": 1,
+      "freshness_lifetime": 10.0
+    }
+  },
+  "operations": {
+    "a_topo": {
+      "id": "a_topo",
+      "cost": 0.001,
+      "nominal_latency": 0.2,
+      "conservative_latency": 0.3,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_topo",
+          "topology_manifest"
+        ]
+      ],
+      "evidence_lifetime": 30.0,
+      "exposure_set": [
+        "f_etcd"
+      ]
+    },
+    "a_fence_prep": {
+      "id": "a_fence_prep",
+      "cost": 0.01,
+      "nominal_latency": 0.8,
+      "conservative_latency": 1.0,
+      "tokens": 0,
+      "coverage": [],
+      "evidence_lifetime": 100.0,
+      "exposure_set": [
+        "f_bmc_net"
+      ]
+    },
+    "a_fence": {
+      "id": "a_fence",
+      "cost": 0.05,
+      "nominal_latency": 3.5,
+      "conservative_latency": 4.0,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_fencing",
+          "fencing_receipt"
+        ]
+      ],
+      "evidence_lifetime": 10.0,
+      "prerequisites": [
+        "a_fence_prep"
+      ],
+      "exposure_set": [
+        "f_bmc_ipmi"
+      ]
+    },
+    "a_lag_raft": {
+      "id": "a_lag_raft",
+      "cost": 0.005,
+      "nominal_latency": 0.3,
+      "conservative_latency": 0.4,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_lag",
+          "lag_receipt"
+        ]
+      ],
+      "evidence_lifetime": 5.0,
+      "exposure_set": [
+        "f_raft_quorum"
+      ]
+    },
+    "a_lag_wal": {
+      "id": "a_lag_wal",
+      "cost": 0.008,
+      "nominal_latency": 0.4,
+      "conservative_latency": 0.5,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_lag",
+          "lag_receipt"
+        ]
+      ],
+      "evidence_lifetime": 5.0,
+      "exposure_set": [
+        "f_wal_stream"
+      ]
+    }
+  },
+  "fault_domains": [
+    "f_etcd",
+    "f_bmc_net",
+    "f_bmc_ipmi",
+    "f_raft_quorum",
+    "f_wal_stream"
+  ],
+  "budgets": {
+    "cost_budget": 10.0,
+    "max_latency": 15.0,
+    "token_budget": 1000000,
+    "risk_budget": 10.0
+  },
+  "temporal": {
+    "t0": 0.0,
+    "t_dead": 15.0,
+    "delta_exec": 1.0,
+    "delta_disp": 0.2,
+    "delta_verify": 0.1,
+    "delta_mint": 0.1,
+    "epsilon_skew": 0.05,
+    "epsilon_guard": 0.05,
+    "grid_step": 0.1
+  }
+}

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYYYYY}
+\toprule
+\textbf{Scheduler Policy} & \textbf{Valid Admitted} & \textbf{Stale Refused} & \textbf{Correlated Blocked} & \textbf{Explicit Safe Refusal} & \textbf{Mean Latency (s)} & \textbf{Cost (\$)} \\
+\midrule
+Serial Forward (ASAP) & 20.83% (25/120) & 11.67% (14/120) & 61.67% (74/120) & 5.83% (7/120) & 7.70 & $0.11 \\
+Greedy Cost Portfolio & 25.83% (31/120) & 12.5% (15/120) & 55.83% (67/120) & 5.83% (7/120) & 2.40 & $0.11 \\
+Static Parallel & 41.67% (50/120) & 35.0% (42/120) & 17.5% (21/120) & 5.83% (7/120) & 3.83 & $0.14 \\
+\textbf{AAS (Proposed)\textbf{} & 75.83% (91/120) & 7.5% (9/120) & 0.0% (0/120) & 16.67% (20/120) & 4.46 & $0.15 \\
+Constraint-Aware Forward & 41.67% (50/120) & 35.0% (42/120) & 17.5% (21/120) & 5.83% (7/120) & 3.83 & $0.14 \\
+Separate Sched (No Refinement) & 75.83% (91/120) & 5.83% (7/120) & 1.67% (2/120) & 16.67% (20/120) & 4.46 & $0.15 \\
+\bottomrule
+\end{tabularx}
+\caption{Mode B: Enforced CAC Gateway Evaluation. All policies pass through the authoritative admission gateway. Invalid dispatches are blocked before physical proposal execution.}
+\label{tab:mode-b-summary}
+\end{table*}

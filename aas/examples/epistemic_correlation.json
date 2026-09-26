@@ -1,0 +1,92 @@
+{
+  "obligations": {
+    "obl_auth": {
+      "id": "obl_auth",
+      "predicate": "identity_valid_and_unrevoked",
+      "accepted_evidence_classes": [
+        "auth_token"
+      ],
+      "quorum_cardinality": 2,
+      "efd_threshold": 2,
+      "freshness_lifetime": 60.0
+    }
+  },
+  "operations": {
+    "v_cheap_1": {
+      "id": "v_cheap_1",
+      "cost": 0.01,
+      "nominal_latency": 0.1,
+      "conservative_latency": 0.2,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_auth",
+          "auth_token"
+        ]
+      ],
+      "evidence_lifetime": 60.0,
+      "exposure_set": [
+        "f_shared_telemetry_proxy",
+        "f_node_1"
+      ]
+    },
+    "v_cheap_2": {
+      "id": "v_cheap_2",
+      "cost": 0.01,
+      "nominal_latency": 0.1,
+      "conservative_latency": 0.2,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_auth",
+          "auth_token"
+        ]
+      ],
+      "evidence_lifetime": 60.0,
+      "exposure_set": [
+        "f_shared_telemetry_proxy",
+        "f_node_2"
+      ]
+    },
+    "v_independent": {
+      "id": "v_independent",
+      "cost": 0.05,
+      "nominal_latency": 0.3,
+      "conservative_latency": 0.5,
+      "tokens": 0,
+      "coverage": [
+        [
+          "obl_auth",
+          "auth_token"
+        ]
+      ],
+      "evidence_lifetime": 60.0,
+      "exposure_set": [
+        "f_external_idp_cloud"
+      ]
+    }
+  },
+  "fault_domains": [
+    "f_shared_telemetry_proxy",
+    "f_node_1",
+    "f_node_2",
+    "f_external_idp_cloud"
+  ],
+  "budgets": {
+    "cost_budget": 5.0,
+    "max_latency": 10.0,
+    "token_budget": 1000000,
+    "risk_budget": 5.0
+  },
+  "temporal": {
+    "t0": 0.0,
+    "t_dead": 10.0,
+    "delta_exec": 0.5,
+    "delta_disp": 0.1,
+    "delta_verify": 0.05,
+    "delta_mint": 0.05,
+    "epsilon_skew": 0.01,
+    "epsilon_guard": 0.05,
+    "grid_step": 0.1
+  }
+}

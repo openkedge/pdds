@@ -1,0 +1,13 @@
+test_type,target_depth,branching,is_admissible,max_depth,is_stratified,contains_cycle,total_ops,total_cost,eval_time_ms,violations_count
+VALID_STRATIFIED_TREE,0,1,True,0,True,False,0,0.0,0.757,0
+VALID_STRATIFIED_TREE,0,2,True,0,True,False,0,0.0,0.006,0
+VALID_STRATIFIED_TREE,1,1,True,1,True,False,1,0.02,0.005,0
+VALID_STRATIFIED_TREE,1,2,True,1,True,False,2,0.06,0.003,0
+VALID_STRATIFIED_TREE,2,1,True,2,True,False,2,0.04,0.002,0
+VALID_STRATIFIED_TREE,2,2,True,2,True,False,6,0.18,0.005,0
+VALID_STRATIFIED_TREE,3,1,True,3,True,False,3,0.06,0.003,0
+VALID_STRATIFIED_TREE,3,2,True,3,True,False,14,0.42,0.006,0
+VALID_STRATIFIED_TREE,4,1,True,3,True,False,3,0.06,0.002,0
+VALID_STRATIFIED_TREE,4,2,True,3,True,False,14,0.42,0.005,0
+CYCLIC_ADG_NEGATIVE,3,1,False,3,False,True,3,0.15,0.05,2
+NON_DESCENDING_RISK_NEGATIVE,1,1,False,1,False,False,1,0.1,0.04,1
