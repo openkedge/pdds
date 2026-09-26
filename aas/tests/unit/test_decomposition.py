@@ -102,3 +102,21 @@ def test_previous_oracle_disagreements_now_find_plans():
         plan = solve_decomposed_aas(problem)
         assert plan.status == SolutionStatus.OPTIMAL
         assert validate_prospective_plan(problem, plan).is_admissible
+
+
+def test_both_certified_cut_types_recover_oracle_feasible_alternatives():
+    from experiments.exp_refinement_cuts import make_case
+    from aas.optimization.exact_oracle import solve_exact_oracle
+
+    expected = {
+        "lifetime": "CERTIFIED_WITNESS_LIFETIME",
+        "precedence": "STRUCTURAL_PRECEDENCE",
+    }
+    for kind, cut_type in expected.items():
+        problem = make_case(kind, 6000)
+        plan = solve_decomposed_aas(problem)
+        oracle = solve_exact_oracle(problem)
+        assert plan.status == oracle.status == SolutionStatus.OPTIMAL
+        assert plan.total_cost == oracle.total_cost
+        assert plan.selected_operations == frozenset({"alternative"})
+        assert [cut["cut_type"] for cut in plan.conflict_trace] == [cut_type]
