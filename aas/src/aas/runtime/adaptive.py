@@ -154,7 +154,7 @@ class AdaptiveRuntimeExecutor:
                         # Trigger repair for gateway violation
                         repaired = self._trigger_adaptive_repair(trigger_reason=decision.primary_failure_category or "GATEWAY_VIOLATION")
                         if not repaired:
-                            return SolutionStatus.FEASIBLE_NOT_PROVEN_OPTIMAL, decision, self.active_plan
+                            return SolutionStatus.INDETERMINATE, decision, self.active_plan
 
             # Check if all completed and dispatch can occur
             if self.active_plan and all(op in self.completed_ops for op in self.active_plan.selected_operations):

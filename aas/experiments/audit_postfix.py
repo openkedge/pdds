@@ -1,4 +1,4 @@
-"""Check the post-fix evidence counts cited by the AAS manuscript."""
+"""Fail-fast audit of the evidence cited by the current AAS manuscript."""
 from __future__ import annotations
 
 import csv
@@ -27,37 +27,44 @@ def audit() -> None:
     for grouped in (mode_a, mode_b):
         assert len(grouped) == 6
         assert all(sum(counts.values()) == 1200 for counts in grouped.values())
-    assert mode_a["B4_FULL_AAS"] == Counter(
-        VALID_ADMISSION=966, STALE_FAILURE=121, SAFE_REFUSAL=113
-    )
-    assert mode_a["B3_STATIC_PARALLEL"] == Counter(
-        VALID_ADMISSION=487, STALE_FAILURE=600, SAFE_REFUSAL=113
-    )
-    assert mode_b["B4_FULL_AAS"] == mode_a["B4_FULL_AAS"]
-    assert mode_b["B6_SEPARATE_SCHED"] == Counter(
-        VALID_ADMISSION=966, STALE_FAILURE=96,
-        CORRELATED_FAILURE=25, SAFE_REFUSAL=113,
-    )
+    assert mode_a["B4_FULL_AAS"] == Counter(VALID_ADMISSION=1075, STALE_FAILURE=12, SAFE_REFUSAL=113)
+    assert mode_a["B5_CONSTRAINT_FORWARD"] == Counter(VALID_ADMISSION=647, STALE_FAILURE=440, SAFE_REFUSAL=113)
+    assert mode_b["B4_FULL_AAS"] == Counter(VALID_ADMISSION=1078, STALE_FAILURE=9, SAFE_REFUSAL=113)
 
     rq3 = read("rq3_optimality_gap.csv")
     assert len(rq3) == 20
-    assert all(
-        row["oracle_status"] == row["aas_status"] == "OPTIMAL"
-        and abs(float(row["oracle_cost"]) - float(row["aas_cost"])) < 1e-9
-        for row in rq3
-    )
+    assert all(row["oracle_status"] == row["aas_status"] == "OPTIMAL"
+               and abs(float(row["oracle_cost"]) - float(row["aas_cost"])) < 1e-9 for row in rq3)
 
-    rq2 = categories("rq2_efd_sweep.csv")
-    assert rq2["B4_FULL_AAS"]["PLANNING_INDETERMINATE"] == 2
-    rq4 = read("rq4_adaptive_repair.csv")
-    triggered = [row for row in rq4 if int(row["aas_repairs"]) > 0]
-    assert len(rq4) == 20 and len(triggered) == 14
-    assert all(
-        row["aas_admitted"] == row["resynth_admitted"] == "False"
-        for row in triggered
-    )
-    print("Post-fix evidence audit passed: 7,200 records per mode; "
-          "RQ3 20/20; RQ2 2 indeterminate; RQ4 0/14 triggered admissions.")
+    rq4 = read("rq4_adaptive_repair_postfix.csv")
+    assert len(rq4) == 20 and all(int(row["aas_repairs"]) > 0 for row in rq4)
+    assert [sum(row[f"{mode}_admitted"] == "True" for row in rq4)
+            for mode in ("aas", "no_reuse", "resynth", "static")] == [18, 18, 18, 0]
+    assert sum(float(row["aas_cost"]) for row in rq4) < sum(float(row["no_reuse_cost"]) for row in rq4)
+
+    cuts = read("rq6_cut_refinement.csv")
+    assert len(cuts) == 20
+    assert Counter(row["cut_types"] for row in cuts) == Counter(
+        CERTIFIED_WITNESS_LIFETIME=10, STRUCTURAL_PRECEDENCE=10)
+    assert all(row["no_refinement_feasible"] == "False"
+               and row["refined_status"] == row["oracle_status"] == "OPTIMAL"
+               and abs(float(row["refined_cost"]) - float(row["oracle_cost"])) < 1e-9 for row in cuts)
+
+    paired = read("paired_sensitivity.csv")
+    assert len(paired) == 360
+    by_base: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
+    for row in paired:
+        by_base[(row["study"], row["base_id"])].append(row)
+    assert len(by_base) == 60
+    assert all(len(rows) == 6 and len({r["latency_draw_hash"] for r in rows}) == 1
+               and len({r["fault_domains"] for r in rows}) == 1 for rows in by_base.values())
+    assert sum(row["category"] == "PLANNING_INDETERMINATE" for row in paired
+               if row["study"] == "diversity" and row["policy"] == "B4_FULL_AAS"
+               and row["parameter"] == "3") == 3
+
+    assert len(read("ablations.csv")) == 210
+    print("Evidence audit passed: 14,400 primary records, 360 paired sensitivity records, "
+          "20 repair trials, 20 cut cases, and 20 oracle comparisons.")
 
 
 if __name__ == "__main__":
