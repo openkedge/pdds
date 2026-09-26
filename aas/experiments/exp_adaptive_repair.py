@@ -2,15 +2,13 @@
 from __future__ import annotations
 import argparse
 import os
-import time
 import csv
-from aas.model import ASPProblem, Obligation, AssuranceOperation, ResourceBudgets, TemporalConstraints
+from aas.optimization.decomposition import solve_decomposed_aas
 from aas.runtime.virtual_clock import VirtualExecutionBackend
 from aas.runtime.gateway import CACAdmissionGateway
 from aas.runtime.adaptive import AdaptiveRuntimeExecutor
-from experiments.accounting import EvaluationMode, TrialOutcome
 from experiments.scenarios.benchmark import generate_benchmark_instance
-from experiments.runner import export_outcomes_to_csv, export_outcomes_to_json, RESULTS_RAW_DIR
+from experiments.runner import RESULTS_RAW_DIR
 
 
 def run_adaptive_repair_experiment(
@@ -36,10 +34,16 @@ def run_adaptive_repair_experiment(
             inject_faults=False,
         )
 
-        # Pick one candidate operation to inject a fault/timeout into
-        cand_op_ids = list(inst.problem.operations.keys())
-        # Pick an operation to fail to trigger replanning
-        target_fail_op = cand_op_ids[0] if cand_op_ids else None
+        # Hold the initial plan fixed across interventions and fault a selected
+        # witness, preferably one with an alternate eligible verifier.
+        initial_plan = solve_decomposed_aas(inst.problem)
+        selected_witnesses = sorted({w for ws in initial_plan.witness_assignments.values() for w in ws})
+        recoverable = [w for w in selected_witnesses if any(
+            other != w and inst.problem.check_eligibility(other, obl)
+            for obl, ws in initial_plan.witness_assignments.items() if w in ws
+            for other in inst.problem.operations
+        )]
+        target_fail_op = (recoverable or selected_witnesses or sorted(initial_plan.selected_operations) or [None])[0]
 
         # 1. Full AAS Incremental Repair (Algorithm 2 & 3 with Receipt Reuse)
         backend_aas = VirtualExecutionBackend(seed=seed)
@@ -54,9 +58,7 @@ def run_adaptive_repair_experiment(
             enable_incremental_repair=True,
             enable_receipt_reuse=True,
         )
-        t0_aas = time.perf_counter()
-        status_aas, dec_aas, plan_aas = executor_aas.run()
-        total_time_aas = (time.perf_counter() - t0_aas) * 1000.0
+        status_aas, dec_aas, plan_aas = executor_aas.run(initial_plan=initial_plan)
 
         # 2. Full Resynthesis (Algorithm 3 with zero receipt reuse)
         backend_resynth = VirtualExecutionBackend(seed=seed)
@@ -71,9 +73,7 @@ def run_adaptive_repair_experiment(
             enable_incremental_repair=False,  # Triggers full resynthesis path
             enable_receipt_reuse=False,
         )
-        t0_resynth = time.perf_counter()
-        status_resynth, dec_resynth, plan_resynth = executor_resynth.run()
-        total_time_resynth = (time.perf_counter() - t0_resynth) * 1000.0
+        status_resynth, dec_resynth, plan_resynth = executor_resynth.run(initial_plan=initial_plan)
 
         # 3. Static Plan (No repair)
         backend_static = VirtualExecutionBackend(seed=seed)
@@ -85,11 +85,11 @@ def run_adaptive_repair_experiment(
             backend=backend_static,
             gateway=gateway_static,
             enforce_gateway=True,
-            enable_incremental_repair=False,
+            enable_incremental_repair=True,
             enable_receipt_reuse=False,
+            enable_repair=False,
         )
-        # Synthesize initial plan and run without repair
-        status_static, dec_static, plan_static = executor_static.run()
+        status_static, dec_static, plan_static = executor_static.run(initial_plan=initial_plan)
 
         admitted_aas = (dec_aas.is_admitted if dec_aas else False)
         admitted_resynth = (dec_resynth.is_admitted if dec_resynth else False)
@@ -104,6 +104,11 @@ def run_adaptive_repair_experiment(
             "scenario": sc,
             "seed": seed,
             "failed_op": target_fail_op,
+            "initial_plan_status": initial_plan.status.value,
+            "alternate_witness_available": bool(recoverable),
+            "aas_status": status_aas.value,
+            "resynth_status": status_resynth.value,
+            "static_status": status_static.value,
             # AAS Incremental Repair
             "aas_admitted": admitted_aas,
             "aas_repairs": executor_aas.repair_count,
@@ -116,7 +121,7 @@ def run_adaptive_repair_experiment(
             "resynth_admitted": admitted_resynth,
             "resynth_repairs": executor_resynth.repair_count,
             "resynth_cost": cost_resynth,
-            "resynth_time_ms": round(total_time_resynth, 2),
+            "resynth_replan_time_ms": round(executor_resynth.total_repair_time_ms, 2),
             "resynth_exec_latency": round(executor_resynth.backend.current_time, 2),
             # Static Plan
             "static_admitted": admitted_static,
@@ -127,7 +132,7 @@ def run_adaptive_repair_experiment(
         if (i + 1) % 5 == 0 or (i + 1) == num_instances:
             print(f"  [{i+1}/{num_instances}] {sc}: AAS Admitted={admitted_aas} (Repairs: {executor_aas.repair_count}, Reused: {executor_aas.reused_receipts_count}, Replan: {executor_aas.total_repair_time_ms:.2f}ms), Resynth Admitted={admitted_resynth} (${cost_resynth}), Static Admitted={admitted_static}")
 
-    csv_path = os.path.join(RESULTS_RAW_DIR, "rq4_adaptive_repair.csv")
+    csv_path = os.path.join(RESULTS_RAW_DIR, "rq4_adaptive_repair_postfix.csv")
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(records[0].keys()))
         writer.writeheader()

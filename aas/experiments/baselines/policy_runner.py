@@ -131,8 +131,9 @@ def run_trial(
         backend=backend,
         gateway=gateway,
         enforce_gateway=enforce_gateway,
-        enable_incremental_repair=is_adaptive,
+        enable_incremental_repair=(pol_id != "B8_RESYNTHESIS"),
         enable_receipt_reuse=reuse_receipts,
+        enable_repair=is_adaptive,
     )
 
     # 5. Execute Simulation Loop

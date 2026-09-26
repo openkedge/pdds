@@ -94,3 +94,47 @@ def test_runtime_preserves_uncertified_initial_plan_status():
     assert status == SolutionStatus.INDETERMINATE
     assert decision is None
     assert plan.status == SolutionStatus.INDETERMINATE
+
+
+def test_timeout_repair_reuses_completed_receipt_and_static_control_stops():
+    obligations = {
+        name: Obligation(id=name, predicate=name, accepted_evidence_classes=frozenset({"ev"}), freshness_lifetime=100.0)
+        for name in ("a", "b")
+    }
+    operations = {
+        name: AssuranceOperation(
+            id=name, cost=cost, nominal_latency=latency, conservative_latency=latency,
+            evidence_lifetime=100.0, coverage=frozenset({(claim, "ev")}),
+        )
+        for name, cost, latency, claim in (
+            ("a", 1.0, 1.0, "a"), ("bcheap", 1.0, 3.0, "b"), ("balt", 2.0, 1.0, "b")
+        )
+    }
+    problem = ASPProblem(
+        obligations=obligations, operations=operations,
+        temporal=TemporalConstraints(t_dead=20.0),
+    )
+    outcomes = {}
+    for mode in ("reuse", "no_reuse", "resynthesis", "static"):
+        backend = VirtualExecutionBackend(seed=2, lognormal_sigma=0.0)
+        backend.injected_timeouts.add("bcheap")
+        executor = AdaptiveRuntimeExecutor(
+            problem, backend, CACAdmissionGateway(problem),
+            enable_repair=mode != "static",
+            enable_incremental_repair=mode != "resynthesis",
+            enable_receipt_reuse=mode == "reuse",
+        )
+        status, decision, _ = executor.run()
+        outcomes[mode] = (status, decision, executor)
+
+    assert outcomes["reuse"][1].is_admitted
+    assert outcomes["no_reuse"][1].is_admitted
+    assert outcomes["resynthesis"][1].is_admitted
+    assert outcomes["static"][1] is None
+    assert outcomes["static"][2].repair_count == 0
+    assert outcomes["reuse"][2].reused_receipts_count == 1
+    assert outcomes["reuse"][2].ledger.cost_commit == 4.0
+    assert outcomes["no_reuse"][2].ledger.cost_commit == 5.0
+    assert outcomes["resynthesis"][2].ledger.cost_commit == 5.0
+    launches = [r.time_point for r in outcomes["reuse"][2].trace if r.event_type == "OPERATION_LAUNCHED"]
+    assert 2.0 in launches  # Scheduled start is honored before the timeout event.
