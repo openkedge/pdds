@@ -1,19 +1,19 @@
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\begin{tabular}{lcccccc}
+\begin{tabularx}{\textwidth}{L{0.23\textwidth}YYYYYY}
 \toprule
 \textbf{Ablation Variant} & \textbf{Valid (\%)} & \textbf{Stale (\%)} & \textbf{Corr (\%)} & \textbf{Refusal (\%)} & \textbf{Lat (s)} & \textbf{Cost (\$)} \\
 \midrule
-A NO EFD SELECTION & 23.33% (7/30) & 10.0% (3/30) & 66.67% (20/30) & 0.0% (0/30) & 2.40 & $0.11 \\
-B NO JIT SCHEDULING & 43.33% (13/30) & 56.67% (17/30) & 0.0% (0/30) & 0.0% (0/30) & 4.13 & $0.14 \\
-C NO ADAPTIVE REPAIR & 43.33% (13/30) & 56.67% (17/30) & 0.0% (0/30) & 0.0% (0/30) & 4.13 & $0.14 \\
-D NO RECEIPT REUSE & 80.0% (24/30) & 13.33% (4/30) & 0.0% (0/30) & 6.67% (2/30) & 4.45 & $0.15 \\
-E SEPARATE SCHED NO REFINEMENT & 80.0% (24/30) & 13.33% (4/30) & 0.0% (0/30) & 6.67% (2/30) & 4.45 & $0.15 \\
-F GREEDY FORWARD & 20.0% (6/30) & 13.33% (4/30) & 66.67% (20/30) & 0.0% (0/30) & 7.70 & $0.11 \\
-G FULL AAS & 80.0% (24/30) & 13.33% (4/30) & 0.0% (0/30) & 6.67% (2/30) & 4.45 & $0.15 \\
+A: no EFD selection & 33.33\% (10/30) & 0.0\% (0/30) & 66.67\% (20/30) & 0.0\% (0/30) & 2.40 & \$0.11 \\
+B: no JIT scheduling & 63.33\% (19/30) & 36.67\% (11/30) & 0.0\% (0/30) & 0.0\% (0/30) & 4.19 & \$0.14 \\
+C: no adaptive repair & 63.33\% (19/30) & 36.67\% (11/30) & 0.0\% (0/30) & 0.0\% (0/30) & 4.19 & \$0.14 \\
+D: no receipt reuse & 93.33\% (28/30) & 6.67\% (2/30) & 0.0\% (0/30) & 0.0\% (0/30) & 5.15 & \$0.15 \\
+E: no refinement & 93.33\% (28/30) & 6.67\% (2/30) & 0.0\% (0/30) & 0.0\% (0/30) & 5.15 & \$0.15 \\
+F: greedy forward & 33.33\% (10/30) & 0.0\% (0/30) & 66.67\% (20/30) & 0.0\% (0/30) & 7.70 & \$0.11 \\
+G: full AAS & 93.33\% (28/30) & 6.67\% (2/30) & 0.0\% (0/30) & 0.0\% (0/30) & 5.15 & \$0.15 \\
 \bottomrule
-\end{tabular}
-\caption{Ablation study isolating individual AAS components across identical workloads.}
+\end{tabularx}
+\caption{General ablation study on the same 30 generated instances per policy. Latency and cost means condition on valid admission.}
 \label{tab:ablations}
-\end{table}
+\end{table*}
