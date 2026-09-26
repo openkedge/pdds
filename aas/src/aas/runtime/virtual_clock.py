@@ -45,11 +45,13 @@ class VirtualExecutionBackend:
         seed: int = 42,
         lognormal_sigma: float = 0.35,
         default_state_version: str = "v1",
+        latency_draws: Mapping[str, float] | None = None,
     ):
         self.rng = random.Random(seed)
         self.sigma = lognormal_sigma
         self.current_time = 0.0
         self.state_version = default_state_version
+        self.latency_draws = latency_draws
 
         self.event_queue: list[VirtualEvent] = []
         self.active_jobs: dict[str, JobHandle] = {}
@@ -89,7 +91,8 @@ class VirtualExecutionBackend:
             # Sample log-normal latency
             # mu = ln(nominal)
             mu = math.log(max(op.nominal_latency, 1e-3))
-            raw_lat = self.rng.lognormvariate(mu, self.sigma)
+            raw_lat = (self.latency_draws[op.id] if self.latency_draws is not None and op.id in self.latency_draws
+                       else self.rng.lognormvariate(mu, self.sigma))
             # Bound actual latency between 0.8 * nominal and conservative_latency
             completion_delay = min(max(raw_lat, 0.8 * op.nominal_latency), op.conservative_latency)
             is_timeout = False

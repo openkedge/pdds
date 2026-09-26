@@ -28,6 +28,7 @@ def run_trial(
     policy_name: str,
     evaluation_mode: EvaluationMode,
     experiment_id: str = "main_benchmark",
+    latency_draws: dict[str, float] | None = None,
 ) -> TrialOutcome:
     """Execute a single trial under a designated policy and evaluation mode."""
     problem = instance.problem
@@ -110,7 +111,7 @@ def run_trial(
         )
 
     # 3. Setup Virtual Execution Backend with Injected Faults
-    backend = VirtualExecutionBackend(seed=seed, default_state_version=instance.state_version)
+    backend = VirtualExecutionBackend(seed=seed, default_state_version=instance.state_version, latency_draws=latency_draws)
     if instance.injected_fault_domains:
         fault_set = set(instance.injected_fault_domains)
         for op_id, op in problem.operations.items():
