@@ -1,5 +1,9 @@
 # AAS Experimental Results and Evaluation Report (Phase 3)
 
+> Historical pre-fix report. Its numerical summaries are superseded by the
+> post-fix CSV/JSON records in `experiments/results/raw/` and the current
+> manuscript evidence audit. Do not cite this document for current results.
+
 ## Executive Summary
 
 This document reports quantitative empirical evidence from the complete Phase 3 experimental evaluation of **Assurance-Aware Semantic Scheduling (AAS)** for agentic distributed systems.

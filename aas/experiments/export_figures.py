@@ -46,6 +46,7 @@ def plot_freshness_sweep(csv_path: str) -> None:
     # Extract scale from seed: seed = base_seed + int(scale * 100) + i
     # We can group by policy and instance_index or reconstruct scale
     scales = [0.4, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0]
+    instances_per_point = len(df_sweep) // (len(scales) * 4)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
 
     policies = ["B1_SERIAL_FORWARD", "B3_STATIC_PARALLEL", "B5_CONSTRAINT_FORWARD", "B4_FULL_AAS"]
@@ -75,7 +76,7 @@ def plot_freshness_sweep(csv_path: str) -> None:
         lats = []
         for s in scales:
             base_s = 2000 + int(s * 100)
-            sub = pdf[(pdf["seed"] >= base_s) & (pdf["seed"] < base_s + 50)]
+            sub = pdf[(pdf["seed"] >= base_s) & (pdf["seed"] < base_s + instances_per_point)]
             if len(sub) > 0:
                 adm_rate = (sub["primary_category"] == "VALID_ADMISSION").mean() * 100.0
                 mean_lat = sub["execution_latency"].mean()
@@ -173,7 +174,7 @@ def plot_repair_vs_resynthesis(csv_path: str) -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4.5))
 
-    # Bar comparison of Replan Time and Cost
+    # These bars include attempts that did not achieve admission.
     categories = ["AAS Incremental Repair", "Full Resynthesis"]
     mean_times = [df["aas_replan_time_ms"].mean(), df["resynth_time_ms"].mean()]
     mean_costs = [df["aas_cost"].mean(), df["resynth_cost"].mean()]
@@ -185,8 +186,8 @@ def plot_repair_vs_resynthesis(csv_path: str) -> None:
         ax1.text(b.get_x() + b.get_width()/2, b.get_height() + 0.1, f"{b.get_height():.2f}ms", ha="center", va="bottom")
 
     bars2 = ax2.bar(categories, mean_costs, color=["#2ecc71", "#e67e22"], width=0.5)
-    ax2.set_ylabel("Total Financial Cost ($)")
-    ax2.set_title("(b) Financial Cost under Faults")
+    ax2.set_ylabel("Mean Cost of Attempted Plans ($)")
+    ax2.set_title("(b) Attempted-Plan Cost (Triggered Admissions: 0/14)")
     for b in bars2:
         ax2.text(b.get_x() + b.get_width()/2, b.get_height() + 0.005, f"${b.get_height():.3f}", ha="center", va="bottom")
 
@@ -196,21 +197,29 @@ def plot_repair_vs_resynthesis(csv_path: str) -> None:
 
 
 def plot_optimality_gap(csv_path: str) -> None:
-    """RQ3: Empirical Distribution of Optimality Gaps."""
+    """RQ3: Show convergence and cost agreement without hiding missing plans."""
     if not os.path.exists(csv_path):
         return
     df = pd.read_csv(csv_path)
-    gaps = df["optimality_gap_pct"].dropna().tolist()
-    if not gaps:
+    if df.empty:
         return
 
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    ax.hist(gaps, bins=10, color="#3498db", edgecolor="black", alpha=0.8)
-    ax.set_xlabel("Relative Optimality Gap vs Exact Oracle (%)")
-    ax.set_ylabel("Frequency (Instances)")
-    ax.set_title("Empirical Distribution of AAS Optimality Gaps")
-    ax.axvline(np.mean(gaps), color="#e74c3c", linestyle="--", label=f"Mean Gap: {np.mean(gaps):.2f}%")
-    ax.legend()
+    matched = df[(df["oracle_status"] == "OPTIMAL") & (df["aas_status"] == "OPTIMAL") & (df["optimality_gap_pct"].abs() < 1e-9)]
+    missed = df[(df["oracle_status"] == "OPTIMAL") & (df["aas_status"] != "OPTIMAL")]
+    other = len(df) - len(matched) - len(missed)
+    labels = ["Cost matches oracle", "No plan; oracle feasible", "Other outcomes"]
+    counts = [len(matched), len(missed), other]
+
+    fig, ax = plt.subplots(figsize=(5.5, 2.35))
+    ax.barh([2, 1, 0], counts, color=["#187a69", "#b74736", "#69788c"], height=0.55)
+    ax.set_yticks([2, 1, 0], labels)
+    ax.set_xlim(0, max(len(df) + 1, 2))
+    ax.set_xlabel("Instances")
+    ax.set_title(f"Exact-oracle comparison (N = {len(df)})")
+    for y, count in zip([2, 1, 0], counts):
+        ax.text(count + 0.2, y, str(count), va="center")
+    ax.grid(axis="x", alpha=0.2)
+    ax.set_axisbelow(True)
 
     fig.tight_layout()
     save_plot(fig, "fig4_optimality_gap")
