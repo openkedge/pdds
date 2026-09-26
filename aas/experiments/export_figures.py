@@ -283,11 +283,59 @@ def plot_ablation_waterfall(csv_path: str) -> None:
     print("Generated fig6_ablation_waterfall")
 
 
+def plot_paired_sensitivity(csv_path: str) -> None:
+    """Plot matched RQ1/RQ2 studies using the explicit parameter column."""
+    df = pd.read_csv(csv_path)
+    fresh = df[df["study"] == "freshness"]
+    fig, ax = plt.subplots(figsize=(6.2, 3.8))
+    for policy, label, color in (
+        ("B5_CONSTRAINT_FORWARD", "Constraint-aware forward", "#b74736"),
+        ("B4_FULL_AAS", "AAS", "#187a69"),
+    ):
+        part = fresh[fresh["policy"] == policy]
+        rates = part.groupby("parameter")["admitted"].mean() * 100
+        ax.plot(rates.index, rates.values, marker="o", color=color, label=label)
+    ax.set(xlabel="Evidence lifetime scale", ylabel="Valid admission (%)", ylim=(-5, 105))
+    ax.legend()
+    fig.tight_layout()
+    save_plot(fig, "fig1_freshness_vs_latency")
+
+    diversity = df[df["study"] == "diversity"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.7))
+    for policy, label, color in (
+        ("B2_GREEDY_PORTFOLIO", "Greedy cost", "#b74736"),
+        ("B4_FULL_AAS", "AAS", "#187a69"),
+    ):
+        part = diversity[diversity["policy"] == policy]
+        grouped = part.groupby("parameter")
+        ax1.plot(grouped["admitted"].mean().index, grouped["admitted"].mean().values * 100,
+                 marker="o", color=color, label=label)
+        ax2.plot(grouped["attempted_cost"].mean().index, grouped["attempted_cost"].mean().values,
+                 marker="s", color=color, label=label)
+    ax1.set(xlabel=r"Required diversity $\kappa_E$", ylabel="Valid admission (%)", xticks=[1, 2, 3], ylim=(-5, 105))
+    ax2.set(xlabel=r"Required diversity $\kappa_E$", ylabel="Mean attempted cost ($)", xticks=[1, 2, 3])
+    ax1.legend()
+    fig.tight_layout()
+    save_plot(fig, "fig2_efd_cost_frontier")
+
+
+def plot_postfix_repair(csv_path: str) -> None:
+    df = pd.read_csv(csv_path)
+    labels = ["Receipt reuse", "Full resynthesis"]
+    colors = ["#187a69", "#b74736"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.7))
+    ax1.bar(labels, [df["aas_replan_time_ms"].mean(), df["resynth_replan_time_ms"].mean()], color=colors)
+    ax1.set_ylabel("Mean repair computation (ms)")
+    ax2.bar(labels, [df["aas_cost"].mean(), df["resynth_cost"].mean()], color=colors)
+    ax2.set_ylabel("Mean committed cost ($)")
+    fig.tight_layout()
+    save_plot(fig, "fig3_repair_vs_resynthesis")
+
+
 def generate_all_figures() -> None:
     raw_dir = "/Users/joehe/openkedge/pdds/aas/experiments/results/raw"
-    plot_freshness_sweep(os.path.join(raw_dir, "rq1_freshness_sweep.csv"))
-    plot_efd_frontier(os.path.join(raw_dir, "rq2_efd_sweep.csv"))
-    plot_repair_vs_resynthesis(os.path.join(raw_dir, "rq4_adaptive_repair.csv"))
+    plot_paired_sensitivity(os.path.join(raw_dir, "paired_sensitivity.csv"))
+    plot_postfix_repair(os.path.join(raw_dir, "rq4_adaptive_repair_postfix.csv"))
     plot_optimality_gap(os.path.join(raw_dir, "rq3_optimality_gap.csv"))
     plot_solver_scaling(os.path.join(raw_dir, "rq6_scalability.csv"))
     plot_ablation_waterfall(os.path.join(raw_dir, "ablations.csv"))

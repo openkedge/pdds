@@ -75,7 +75,21 @@ def run_adaptive_repair_experiment(
         )
         status_resynth, dec_resynth, plan_resynth = executor_resynth.run(initial_plan=initial_plan)
 
-        # 3. Static Plan (No repair)
+        # 3. Same incremental controller, with receipt reuse disabled.
+        backend_no_reuse = VirtualExecutionBackend(seed=seed)
+        if target_fail_op:
+            backend_no_reuse.injected_timeouts.add(target_fail_op)
+        executor_no_reuse = AdaptiveRuntimeExecutor(
+            problem=inst.problem,
+            backend=backend_no_reuse,
+            gateway=CACAdmissionGateway(inst.problem),
+            enforce_gateway=True,
+            enable_incremental_repair=True,
+            enable_receipt_reuse=False,
+        )
+        status_no_reuse, dec_no_reuse, _ = executor_no_reuse.run(initial_plan=initial_plan)
+
+        # 4. Static Plan (No repair)
         backend_static = VirtualExecutionBackend(seed=seed)
         if target_fail_op:
             backend_static.injected_timeouts.add(target_fail_op)
@@ -108,6 +122,7 @@ def run_adaptive_repair_experiment(
             "alternate_witness_available": bool(recoverable),
             "aas_status": status_aas.value,
             "resynth_status": status_resynth.value,
+            "no_reuse_status": status_no_reuse.value,
             "static_status": status_static.value,
             # AAS Incremental Repair
             "aas_admitted": admitted_aas,
@@ -123,6 +138,9 @@ def run_adaptive_repair_experiment(
             "resynth_cost": cost_resynth,
             "resynth_replan_time_ms": round(executor_resynth.total_repair_time_ms, 2),
             "resynth_exec_latency": round(executor_resynth.backend.current_time, 2),
+            "no_reuse_admitted": dec_no_reuse.is_admitted if dec_no_reuse else False,
+            "no_reuse_cost": round(executor_no_reuse.ledger.cost_commit, 4),
+            "no_reuse_replan_time_ms": round(executor_no_reuse.total_repair_time_ms, 2),
             # Static Plan
             "static_admitted": admitted_static,
             "static_cost": cost_static,

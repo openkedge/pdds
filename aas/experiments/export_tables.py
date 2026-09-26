@@ -39,10 +39,8 @@ def export_main_comparison_table(csv_path: str, table_prefix: str = "tab1_main_c
         cost_str = f"${s["mean_cost_dollars"]:.2f}"
         replan_str = f"{s["mean_replan_ms"]:.2f}" if s["mean_replan_ms"] > 0 else "---"
         md_lines.append(f"| {dname} | {v_str} | {st_str} | {cr_str} | {sr_str} | {lat_str} | {cost_str} | {replan_str} |")
-        clean_dname = dname.replace("**", "\\textbf{")
-        if "**" in dname:
-            clean_dname += "}"
-        tex_rows.append(f"{clean_dname} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str} & {replan_str} \\\\")
+        clean_dname = "\\textbf{AAS (Proposed)}" if "**" in dname else dname
+        tex_rows.append(f"{clean_dname} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str.replace('$', r'\$')} & {replan_str} \\\\")
     md_content = "\n".join(md_lines) + "\n"
     tex_rows_str = "\n".join(tex_rows)
     tex_content = "\\begin{table*}[t]\n\\centering\n\\small\n\\begin{tabularx}{\\textwidth}{lYYYYYYY}\n\\toprule\n\\textbf{Scheduler Policy} & \\textbf{Valid Dispatch} & \\textbf{Stale Failures} & \\textbf{Correlated Failures} & \\textbf{Safe Refusal} & \\textbf{Mean Latency (s)} & \\textbf{Total Cost (\\$)} & \\textbf{Replan (ms)} \\\\\n\\midrule\n" + tex_rows_str + "\n\\bottomrule\n\\end{tabularx}\n\\caption{Comparative evaluation across empirical simulated distributed trials. Integer counts report exact trial outcomes out of total evaluated instances. All policies are evaluated against an identical, independent CAC admission oracle at gateway dispatch.}\n\\label{tab:evaluation-summary}\n\\end{table*}\n"
@@ -73,7 +71,7 @@ def export_ablation_table(csv_path: str, table_prefix: str = "tab3_ablations") -
         lat_str = f"{s["mean_latency_sec"]:.2f}"
         cost_str = f"${s["mean_cost_dollars"]:.2f}"
         md_lines.append(f"| {pol} | {v_str} | {st_str} | {cr_str} | {sr_str} | {lat_str} | {cost_str} |")
-        tex_rows.append(f"{pol.replace('_', ' ')} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str} \\\\")
+        tex_rows.append(f"{pol.replace('_', ' ')} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str.replace('$', r'\$')} \\\\")
     md_content = "\n".join(md_lines) + "\n"
     tex_rows_str = "\n".join(tex_rows)
     tex_content = "\\begin{table}[t]\n\\centering\n\\small\n\\begin{tabular}{lcccccc}\n\\toprule\n\\textbf{Ablation Variant} & \\textbf{Valid (\\%)} & \\textbf{Stale (\\%)} & \\textbf{Corr (\\%)} & \\textbf{Refusal (\\%)} & \\textbf{Lat (s)} & \\textbf{Cost (\\$)} \\\\\n\\midrule\n" + tex_rows_str + "\n\\bottomrule\n\\end{tabular}\n\\caption{Ablation study isolating individual AAS components across identical workloads.}\n\\label{tab:ablations}\n\\end{table}\n"
@@ -120,10 +118,8 @@ def export_mode_b_table(csv_path: str, table_prefix: str = "tab2_mode_b_enforced
         cost_str = f"${s["mean_cost_dollars"]:.2f}"
 
         md_lines.append(f"| {dname} | {v_str} | {st_str} | {cr_str} | {sr_str} | {lat_str} | {cost_str} |")
-        clean_dname = dname.replace("**", "\\textbf{")
-        if "**" in dname:
-            clean_dname += "}"
-        tex_rows.append(f"{clean_dname} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str} \\\\")
+        clean_dname = "\\textbf{AAS (Proposed)}" if "**" in dname else dname
+        tex_rows.append(f"{clean_dname} & {v_str} & {st_str} & {cr_str} & {sr_str} & {lat_str} & {cost_str.replace('$', r'\$')} \\\\")
 
     md_content = "\n".join(md_lines) + "\n"
     tex_rows_str = "\n".join(tex_rows)
@@ -159,7 +155,7 @@ def generate_all_tables() -> None:
         if f_name.startswith("main_comparative") and f_name.endswith("_mode_a_retrospective.csv"):
             export_main_comparison_table(os.path.join(raw_dir, f_name))
             break
-    for f_name in sorted(os.listdir(raw_dir), reverse=True):
+    for f_name in sorted(os.listdir(raw_dir), key=lambda x: os.path.getsize(os.path.join(raw_dir, x)), reverse=True):
         if f_name.startswith("main_comparative") and f_name.endswith("_mode_b_enforced_gateway.csv"):
             export_mode_b_table(os.path.join(raw_dir, f_name))
             break
