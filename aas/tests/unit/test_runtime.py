@@ -7,6 +7,7 @@ from aas.model import (
     TemporalConstraints,
     ResourceBudgets,
     SolutionStatus,
+    Plan,
 )
 from aas.runtime import (
     ResourceLedger,
@@ -80,3 +81,16 @@ def test_adaptive_runtime_execution_and_gateway():
     assert status == SolutionStatus.OPTIMAL
     assert decision.is_admitted
     assert plan.total_cost == 2.0
+
+
+def test_runtime_preserves_uncertified_initial_plan_status():
+    obl = Obligation(id="w", predicate="p", accepted_evidence_classes=frozenset(["ev"]), freshness_lifetime=10.0)
+    op = AssuranceOperation(id="a", cost=1.0, nominal_latency=1.0, conservative_latency=1.0, evidence_lifetime=10.0, coverage=frozenset([("w", "ev")]))
+    problem = ASPProblem(obligations={"w": obl}, operations={"a": op}, temporal=TemporalConstraints(t0=0.0, t_dead=10.0))
+    executor = AdaptiveRuntimeExecutor(problem, VirtualExecutionBackend(seed=1), CACAdmissionGateway(problem))
+
+    status, decision, plan = executor.run(initial_plan=Plan(status=SolutionStatus.INDETERMINATE))
+
+    assert status == SolutionStatus.INDETERMINATE
+    assert decision is None
+    assert plan.status == SolutionStatus.INDETERMINATE

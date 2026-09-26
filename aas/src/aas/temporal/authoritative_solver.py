@@ -18,12 +18,15 @@ def solve_authoritative_temporal(
     problem: ASPProblem,
     selected_operations: frozenset[str],
     witness_assignments: Mapping[str, frozenset[str]],
+    exact_fallback_max_ops: int = 6,
 ) -> TemporalScheduleResult:
-    """Solve temporal feasibility authoritatively.
+    """Find a valid temporal schedule, with bounded exhaustive fallback.
 
     1. Try fast backward-JIT first.
-    2. If backward-JIT fails (e.g. due to concurrency bound or avoidable collision),
-       systematically explore slack-aware scheduling and serialization under K_max.
+    2. If backward-JIT fails, explore slack-aware scheduling under K_max.
+    3. For small portfolios, search all bounded concurrency track orderings.
+
+    A failed heuristic search is not an infeasibility certificate.
     """
     # Fast path: try backward JIT
     fast_res = solve_backward_jit(problem, selected_operations, witness_assignments)
@@ -146,8 +149,27 @@ def solve_authoritative_temporal(
                         critical_path_latency=t_cp,
                     )
 
+    if len(v_set) <= exact_fallback_max_ops:
+        # The independent oracle's temporal search enumerates track orderings.
+        # Its positive result is validated by the caller; a negative result is
+        # still treated as an uncertified failure, since dispatch placement uses
+        # a finite grid.
+        from aas.optimization.exact_oracle import ExactOracle
+
+        found, schedule = ExactOracle(problem)._solve_temporal_stn(
+            v_set, dict(witness_assignments)
+        )
+        if found and schedule is not None:
+            start_times, dispatch_time = schedule
+            return TemporalScheduleResult(
+                is_feasible=True,
+                start_times=start_times,
+                dispatch_time=dispatch_time,
+                critical_path_latency=t_cp,
+            )
+
     return TemporalScheduleResult(
         is_feasible=False,
-        failure_reason="Authoritative solver found no schedule satisfying concurrency, precedence, and freshness.",
+        failure_reason="No schedule found by bounded temporal search; infeasibility is unproven.",
         critical_path_latency=t_cp,
     )

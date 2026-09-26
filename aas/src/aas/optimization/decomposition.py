@@ -105,7 +105,7 @@ def solve_decomposed_aas(
             # If validation failed unexpectedly, record violation and fallthrough to conflict cut
             temporal_res.failure_reason = f"Plan validation failure: {val_res.violations}"
 
-        # 4. Infeasible: Generate SOUND conflict cuts
+        # 4. Generate only conflicts that are independently certified.
         tc = problem.temporal
         # Check if critical path of selected operations exceeds deadline
         cp = compute_critical_path(cand.selected_operations, problem.operations, tc.epsilon_guard)
@@ -120,19 +120,41 @@ def solve_decomposed_aas(
                 "reason": temporal_res.failure_reason,
             })
         else:
-            # Assignment cut on the active witness assignments
-            active_pairs = set()
+            # Under this model receipts are observed at operation start. A
+            # witness whose lifetime is shorter than its own bounded execution
+            # plus the protected dispatch window cannot ever be assigned.
+            impossible_pairs = []
             for obl_id, witnesses in cand.witness_assignments.items():
                 for wid in witnesses:
-                    active_pairs.add((wid, obl_id))
-            a_cut = frozenset(active_pairs)
-            assignment_cuts.append(a_cut)
-            conflict_trace.append({
-                "iteration": iteration,
-                "cut_type": "ASSIGNMENT_FRESHNESS",
-                "violated_pairs": [f"{w}->{obl}" for w, obl in sorted(list(a_cut))],
-                "reason": temporal_res.failure_reason,
-            })
+                    op = problem.operations[wid]
+                    obl = problem.obligations[obl_id]
+                    lifespan = min(op.evidence_lifetime, obl.freshness_lifetime)
+                    required = (
+                        op.conservative_latency + tc.delta_ready
+                        + tc.delta_exec + tc.epsilon_skew
+                    )
+                    if lifespan + 1e-9 < required:
+                        impossible_pairs.append((wid, obl_id))
+
+            if impossible_pairs:
+                for pair in sorted(impossible_pairs):
+                    assignment_cuts.append(frozenset([pair]))
+                conflict_trace.append({
+                    "iteration": iteration,
+                    "cut_type": "CERTIFIED_WITNESS_LIFETIME",
+                    "violated_pairs": [f"{w}->{obl}" for w, obl in sorted(impossible_pairs)],
+                    "reason": temporal_res.failure_reason,
+                })
+            else:
+                return Plan(
+                    status=SolutionStatus.INDETERMINATE,
+                    conflict_trace=conflict_trace,
+                    metadata={
+                        "iterations": iteration,
+                        "reason": "Temporal search found no schedule but produced no infeasibility certificate.",
+                        "selected_operations": sorted(cand.selected_operations),
+                    },
+                )
 
     return Plan(
         status=SolutionStatus.TIMEOUT_NO_INCUMBENT,

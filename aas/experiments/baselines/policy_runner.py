@@ -67,10 +67,10 @@ def run_trial(
 
     plan_wallclock_ms = (time.perf_counter() - start_plan_wallclock) * 1000.0
 
-    # 2. Check for Immediate Safe Refusal if Planner Decided Infeasible
-    # (AAS, Constraint-Forward, Separate-Sched, Exact-Oracle can detect prospective infeasibility)
+    # 2. Do not dispatch without a feasible plan. Preserve the distinction
+    # between proven infeasibility and bounded search without a certificate.
     if not initial_plan.is_feasible:
-        # Safe refusal before dispatch
+        proven_infeasible = initial_plan.status == SolutionStatus.INFEASIBLE_PROVEN
         return TrialOutcome(
             experiment_id=experiment_id,
             scenario_name=instance.scenario_type,
@@ -87,8 +87,11 @@ def run_trial(
             deadline_valid=False,
             budget_valid=True,
             gateway_authorized=False,
-            all_violations=["Prospectively infeasible initial plan: safe refusal"],
-            primary_category=PrimaryOutcomeCategory.SAFE_REFUSAL,
+            all_violations=[f"Initial planner status: {initial_plan.status.value}"],
+            primary_category=(
+                PrimaryOutcomeCategory.SAFE_REFUSAL if proven_infeasible
+                else PrimaryOutcomeCategory.PLANNING_INDETERMINATE
+            ),
             dispatch_attempted=False,
             execution_latency=0.0,
             controller_wallclock_ms=plan_wallclock_ms,

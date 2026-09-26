@@ -7,6 +7,7 @@ from aas.model import (
     SolutionStatus,
 )
 from aas.optimization.decomposition import solve_decomposed_aas
+from aas.temporal.backward_jit import TemporalScheduleResult
 
 
 def test_alternative_witness_relief_counterexample():
@@ -60,3 +61,44 @@ def test_alternative_witness_relief_counterexample():
     assert plan.witness_assignments["w2"] == frozenset(["A2"])
     assert plan.witness_assignments["w3"] == frozenset(["A1"])
     assert len(plan.conflict_trace) > 0  # Confirms that initial infeasible assignment (A1->w1) was pruned via cut
+
+
+def test_uncertified_temporal_failure_is_indeterminate(monkeypatch):
+    """Heuristic failure alone must not eliminate a feasible portfolio."""
+    from aas.optimization import decomposition
+
+    problem = ASPProblem(
+        obligations={"w": Obligation(
+            id="w", predicate="p", accepted_evidence_classes=frozenset(["ev"]),
+            freshness_lifetime=20.0,
+        )},
+        operations={"a": AssuranceOperation(
+            id="a", cost=1.0, nominal_latency=1.0,
+            conservative_latency=1.0, evidence_lifetime=20.0,
+            coverage=frozenset([("w", "ev")]),
+        )},
+        temporal=TemporalConstraints(t0=0.0, t_dead=10.0),
+    )
+    monkeypatch.setattr(
+        decomposition, "solve_authoritative_temporal",
+        lambda **kwargs: TemporalScheduleResult(is_feasible=False, failure_reason="search exhausted"),
+    )
+
+    plan = solve_decomposed_aas(problem)
+    assert plan.status == SolutionStatus.INDETERMINATE
+    assert not plan.conflict_trace
+
+
+def test_previous_oracle_disagreements_now_find_plans():
+    """Three bounded PostgreSQL cases previously lost feasible orderings."""
+    from experiments.scenarios.benchmark import generate_benchmark_instance
+    from aas.model.validator import validate_prospective_plan
+
+    for index in (0, 9, 15):
+        problem = generate_benchmark_instance(
+            scenario_type="postgres", seed=4000 + index, instance_index=index,
+            kappa_E_target=2, inject_faults=False,
+        ).problem
+        plan = solve_decomposed_aas(problem)
+        assert plan.status == SolutionStatus.OPTIMAL
+        assert validate_prospective_plan(problem, plan).is_admissible

@@ -19,7 +19,7 @@
   - Strongly-typed Pydantic AST with domain invariants and cycle detection.
   - Epistemic Fault Domain (EFD) diversity cuts enforcing $\kappa_E(W) \ge \kappa_E^{\min}$.
   - Completion-Aware Freshness (Theorem 1) validating evidence validity through protected execution.
-  - Sound Logic-Based Benders Decomposition (LBBD) with HiGHS 0-1 Master ILP and Authoritative Temporal Solver.
+  - Logic-Based Benders Decomposition (LBBD) with HiGHS 0-1 Master ILP and temporal search. Small portfolios use exhaustive ordering fallback when the heuristic misses a schedule; an uncertified search failure returns `INDETERMINATE` and never generates a conflict cut.
   - Independent Exact Joint Oracle providing proven minimum-cost reference baselines.
 - **Phase 2 (Adaptive Runtime & Gateways)**:
   - Deterministic virtual-clock discrete-event execution backend with lognormal network jitter ($\sigma=0.35$).

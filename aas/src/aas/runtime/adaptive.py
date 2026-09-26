@@ -90,11 +90,11 @@ class AdaptiveRuntimeExecutor:
         if not initial_plan.is_feasible:
             self.trace.append(ExecutionTraceRecord(
                 self.backend.current_time,
-                "SAFE_REFUSAL_INITIAL_PLAN_INFEASIBLE",
+                "INITIAL_PLAN_UNAVAILABLE",
                 self.generation,
-                {"reason": "No initial prospectively feasible plan"},
+                {"status": initial_plan.status.value},
             ))
-            return SolutionStatus.INFEASIBLE_PROVEN, None, initial_plan
+            return initial_plan.status, None, initial_plan
 
         self.active_plan = initial_plan
         # Reserve cost for selected operations in initial plan
@@ -344,7 +344,7 @@ class AdaptiveRuntimeExecutor:
                 self.backend.current_time,
                 "REPAIR_ABORTED_GUARD_VIOLATION",
                 self.generation,
-                {"reason": "Subplan infeasible"},
+                {"reason": "Subplan unavailable", "status": sub_plan.status.value},
             ))
             return False
 
