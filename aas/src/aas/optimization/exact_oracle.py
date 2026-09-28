@@ -128,6 +128,7 @@ class ExactOracle:
                                 exposure_map=exposure_map,
                                 fault_domain_universe=self.problem.fault_domains,
                                 required_threshold=obl.efd_threshold,
+                                quorum_cardinality=obl.quorum_cardinality,
                             )
                             if efd_verdict.is_valid:
                                 choices_for_obl.append((obl_id, w_cand))

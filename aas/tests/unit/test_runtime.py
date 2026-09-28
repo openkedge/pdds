@@ -83,6 +83,41 @@ def test_adaptive_runtime_execution_and_gateway():
     assert plan.total_cost == 2.0
 
 
+def test_gateway_counts_distinct_witness_operations_and_decisive_cut():
+    obl = Obligation(
+        id="w", predicate="p", accepted_evidence_classes=frozenset({"ev"}),
+        quorum_cardinality=2, efd_threshold=2, freshness_lifetime=10.0,
+    )
+    ops = {
+        name: AssuranceOperation(
+            id=name, cost=1.0, nominal_latency=1.0, conservative_latency=1.0,
+            evidence_lifetime=10.0, exposure_set=frozenset({root}),
+            coverage=frozenset({("w", "ev")}),
+        ) for name, root in (("a", "f1"), ("b", "f2"), ("c", "f1"))
+    }
+    problem = ASPProblem(
+        obligations={"w": obl}, operations=ops,
+        fault_domains=frozenset({"f1", "f2"}), temporal=TemporalConstraints(t_dead=10.0),
+    )
+    def receipt(name: str, suffix: str, extra_roots: frozenset[str] = frozenset()) -> EvidenceReceipt:
+        return EvidenceReceipt(
+            receipt_id=name + suffix, operation_id=name, evidence_class="ev",
+            observation_time=0.0, emission_time=1.0, lifespan=10.0,
+            exposure_set=extra_roots,
+        )
+    gateway = CACAdmissionGateway(problem)
+    duplicate = gateway.evaluate_manifest({"w": [receipt("a", "1"), receipt("a", "2")]}, 1.0)
+    assert not duplicate.quorum_valid
+    correlated_extra = gateway.evaluate_manifest(
+        {"w": [receipt("a", "1"), receipt("b", "1"), receipt("c", "1")]}, 1.0,
+    )
+    assert not correlated_extra.efd_valid
+    discovered_root = gateway.evaluate_manifest(
+        {"w": [receipt("a", "1"), receipt("b", "1", frozenset({"f1"}))]}, 1.0,
+    )
+    assert not discovered_root.efd_valid
+
+
 def test_runtime_preserves_uncertified_initial_plan_status():
     obl = Obligation(id="w", predicate="p", accepted_evidence_classes=frozenset(["ev"]), freshness_lifetime=10.0)
     op = AssuranceOperation(id="a", cost=1.0, nominal_latency=1.0, conservative_latency=1.0, evidence_lifetime=10.0, coverage=frozenset([("w", "ev")]))

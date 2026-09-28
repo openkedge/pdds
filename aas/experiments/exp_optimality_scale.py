@@ -124,30 +124,30 @@ def run_scalability_sweep(
                     id=obl_id,
                     predicate=f"p_{o_idx} == true",
                     accepted_evidence_classes=frozenset([ev_class]),
-                    quorum_cardinality=1,
+                    quorum_cardinality=2,
                     efd_threshold=2,
                     freshness_lifetime=15.0,
                 )
                 for a_idx in range(ops_per_obl):
                     op_id = f"op_{o_idx}_{a_idx}"
                     # Assign fault domains to ensure diversity is possible
-                    fd1 = domain_list[(o_idx * 2 + a_idx) % len(domain_list)]
-                    fd2 = domain_list[(o_idx * 2 + a_idx + 1) % len(domain_list)]
+                    fd1 = domain_list[(o_idx * 3 + a_idx) % len(domain_list)]
                     ops[op_id] = AssuranceOperation(
                         id=op_id,
                         cost=0.01 * (a_idx + 1),
                         nominal_latency=0.5 + 0.2 * a_idx,
                         conservative_latency=0.7 + 0.2 * a_idx,
                         evidence_lifetime=15.0,
-                        exposure_set=frozenset([fd1, fd2]),
+                        exposure_set=frozenset([fd1]),
                         coverage=frozenset([(obl_id, ev_class)]),
                     )
 
-            tc = TemporalConstraints(t0=0.0, t_dead=30.0, delta_ready=0.2, delta_exec=0.5)
+            tc = TemporalConstraints(t0=0.0, t_dead=30.0, delta_verify=0.1, delta_mint=0.05, delta_disp=0.05, delta_exec=0.5)
             prob = ASPProblem(obligations=obls, operations=ops, fault_domains=FAULT_DOMAINS, temporal=tc)
 
             t0 = time.perf_counter()
             plan = solve_decomposed_aas(prob)
+            assert plan.is_feasible, f"Scaling fixture unexpectedly infeasible: {plan.status.value}"
             ms = (time.perf_counter() - t0) * 1000.0
             times.append(ms)
             cuts_list.append(len(plan.conflict_trace))
@@ -159,6 +159,7 @@ def run_scalability_sweep(
         rec = {
             "num_obligations": n_obls,
             "num_operations": total_ops,
+            "feasible_repetitions": len(times),
             "mean_solver_time_ms": mean_ms,
             "p95_solver_time_ms": p95_ms,
             "mean_cuts": mean_cuts,

@@ -84,6 +84,14 @@ class MasterILPSolver:
                     ),
                 )
 
+        # A completed local fault basis gives kappa_E <= m for m-of-q.
+        for obl in self.problem.obligations.values():
+            if obl.efd_threshold > obl.quorum_cardinality:
+                return MasterSolveResult(
+                    status=SolutionStatus.INFEASIBLE_PROVEN,
+                    explanation=f"Obligation {obl.id} requires kappa_E above its quorum cardinality.",
+                )
+
         start_t = time.perf_counter()
 
         # 1. Objective: min sum_a c(a) x_a
@@ -144,23 +152,25 @@ class MasterILPSolver:
 
         # Constraint 4: Epistemic diversity cuts
         # For each C subseteq F with |C| < kappa_E^min:
-        # sum_{a: X(a) cap C == emptyset} y_{a, omega} >= 1
+        # sum_{a: X(a) cap C != emptyset} y_{a, omega} <= m_omega - 1
         for j, obl_id in enumerate(self.obl_list):
             obl = self.problem.obligations[obl_id]
             if obl.efd_threshold > 1:
                 candidate_cuts = generate_efd_cuts_for_obligation(
-                    self.problem.fault_domains,
+                    frozenset(self.problem.fault_domains.union(
+                        *(self.problem.get_exposure_set(op_id) for op_id in self.op_list)
+                    )),
                     obl.efd_threshold,
                 )
                 for cut in candidate_cuts:
                     row = np.zeros(self.num_vars)
                     for i, op_id in enumerate(self.op_list):
                         exp = self.problem.get_exposure_set(op_id)
-                        if not exp.intersection(cut):
+                        if exp.intersection(cut):
                             row[self._y_idx(i, j)] = 1.0
                     rows.append(row)
-                    lhs.append(1.0)
-                    rhs.append(np.inf)
+                    lhs.append(-np.inf)
+                    rhs.append(float(obl.quorum_cardinality - 1))
 
         # Constraint 5: Resource budgets
         # Cost budget

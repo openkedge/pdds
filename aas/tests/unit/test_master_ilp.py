@@ -95,3 +95,24 @@ def test_master_consequential_unsupported():
     solver = MasterILPSolver(problem)
     res = solver.solve()
     assert res.status == SolutionStatus.UNSUPPORTED
+
+
+def test_cut_above_quorum_is_proven_infeasible():
+    obl = Obligation(
+        id="w", predicate="p", accepted_evidence_classes=frozenset({"ev"}),
+        quorum_cardinality=2, efd_threshold=3, freshness_lifetime=10.0,
+    )
+    ops = {
+        f"a{i}": AssuranceOperation(
+            id=f"a{i}", cost=1.0, nominal_latency=1.0,
+            conservative_latency=1.0, evidence_lifetime=10.0,
+            exposure_set=frozenset({f"f{i}"}), coverage=frozenset({("w", "ev")}),
+        ) for i in range(3)
+    }
+    problem = ASPProblem(
+        obligations={"w": obl}, operations=ops,
+        fault_domains=frozenset({"f0", "f1", "f2"}),
+        temporal=TemporalConstraints(t_dead=10.0),
+    )
+    result = MasterILPSolver(problem).solve()
+    assert result.status == SolutionStatus.INFEASIBLE_PROVEN

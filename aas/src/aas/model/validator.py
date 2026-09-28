@@ -66,6 +66,7 @@ def validate_prospective_plan(problem: ASPProblem, plan: Plan) -> AdmissibilityV
             exposure_map=exposure_map,
             fault_domain_universe=problem.fault_domains,
             required_threshold=obl.efd_threshold,
+            quorum_cardinality=obl.quorum_cardinality,
         )
         if not efd_res.is_valid:
             violations.append(

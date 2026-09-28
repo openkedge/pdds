@@ -22,10 +22,11 @@ def find_violated_efd_cuts(
     exposure_map: dict[str, frozenset[str]],
     fault_domain_universe: frozenset[str],
     threshold: int,
+    quorum_cardinality: int,
 ) -> list[frozenset[str]]:
-    """Find all fault cuts C of size < threshold that hit all assigned witnesses."""
+    """Find cuts below threshold exposing a decisive m-of-q coalition."""
     violated: list[frozenset[str]] = []
-    w_list = list(assigned_witnesses)
+    w_list = sorted(set(assigned_witnesses))
     if not w_list:
         return []
 
@@ -36,6 +37,6 @@ def find_violated_efd_cuts(
 
     candidate_cuts = generate_efd_cuts_for_obligation(fault_domain_universe, threshold)
     for cut in candidate_cuts:
-        if all(bool(cut.intersection(exp)) for exp in w_exposures):
+        if sum(bool(cut.intersection(exp)) for exp in w_exposures) >= quorum_cardinality:
             violated.append(cut)
     return violated

@@ -314,6 +314,10 @@ def plot_paired_sensitivity(csv_path: str) -> None:
                  marker="s", color=color, label=label)
     ax1.set(xlabel=r"Required diversity $\kappa_E$", ylabel="Valid admission (%)", xticks=[1, 2, 3], ylim=(-5, 105))
     ax2.set(xlabel=r"Required diversity $\kappa_E$", ylabel="Mean attempted cost ($)", xticks=[1, 2, 3])
+    for axis in (ax1, ax2):
+        axis.axvspan(2.5, 3.35, color="#f3e6da", alpha=0.65, zorder=0)
+    ax1.text(3, 0.94, "infeasible\nfor 2-of-q", ha="center", va="top",
+             transform=ax1.get_xaxis_transform(), fontsize=8)
     ax1.legend()
     fig.tight_layout()
     save_plot(fig, "fig2_efd_cost_frontier")

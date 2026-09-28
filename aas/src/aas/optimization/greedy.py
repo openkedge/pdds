@@ -27,7 +27,8 @@ def solve_greedy_heuristic(
         if not w_set:
             return 0.0
         exps = [exposure_map[w] for w in w_set]
-        k, _ = calculate_kappa_e(exps, problem.fault_domains)
+        partial_m = min(len(exps), problem.obligations[obl_id].quorum_cardinality)
+        k, _ = calculate_kappa_e(exps, problem.fault_domains, partial_m)
         return k
 
     # Check if satisfied
@@ -76,7 +77,8 @@ def solve_greedy_heuristic(
                 curr_k = get_curr_kappa(obl_id)
                 new_w = list(witness_assignments[obl_id]) + [op_id]
                 new_exps = [exposure_map[w] for w in new_w]
-                new_k, _ = calculate_kappa_e(new_exps, problem.fault_domains)
+                partial_m = min(len(new_exps), obl.quorum_cardinality)
+                new_k, _ = calculate_kappa_e(new_exps, problem.fault_domains, partial_m)
                 prog_k = max(0.0, min(new_k, float(obl.efd_threshold)) - curr_k)
                 delta_k_total += prog_k
 

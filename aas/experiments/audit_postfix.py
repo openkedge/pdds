@@ -50,6 +50,9 @@ def audit() -> None:
                and row["refined_status"] == row["oracle_status"] == "OPTIMAL"
                and abs(float(row["refined_cost"]) - float(row["oracle_cost"])) < 1e-9 for row in cuts)
 
+    scaling = read("rq6_scalability.csv")
+    assert len(scaling) == 7 and all(int(row["feasible_repetitions"]) == 5 for row in scaling)
+
     paired = read("paired_sensitivity.csv")
     assert len(paired) == 360
     by_base: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
@@ -58,9 +61,11 @@ def audit() -> None:
     assert len(by_base) == 60
     assert all(len(rows) == 6 and len({r["latency_draw_hash"] for r in rows}) == 1
                and len({r["fault_domains"] for r in rows}) == 1 for rows in by_base.values())
-    assert sum(row["category"] == "PLANNING_INDETERMINATE" for row in paired
-               if row["study"] == "diversity" and row["policy"] == "B4_FULL_AAS"
-               and row["parameter"] == "3") == 3
+    impossible_cut = [row for row in paired if row["study"] == "diversity"
+                      and row["policy"] == "B4_FULL_AAS" and row["parameter"] == "3"]
+    assert len(impossible_cut) == 30
+    assert all(row["category"] == "SAFE_REFUSAL" and row["admitted"] == "False"
+               for row in impossible_cut)
 
     assert len(read("ablations.csv")) == 210
     print("Evidence audit passed: 14,400 primary records, 360 paired sensitivity records, "

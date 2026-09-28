@@ -61,10 +61,13 @@ class CACAdmissionGateway:
                 violations.append(f"Obligation {obl_id} affirmative refutation encountered.")
 
             # Check eligibility
-            valid_w = []
+            valid_w: set[str] = set()
             for r in rcpts:
                 if self.problem.check_eligibility(r.operation_id, obl_id):
-                    valid_w.append(r.operation_id)
+                    valid_w.add(r.operation_id)
+                    # A receipt may reveal dependencies absent from the catalogue.
+                    # Include both; never let receipt metadata erase modeled roots.
+                    exposure_map[r.operation_id] = exposure_map[r.operation_id] | r.exposure_set
                 else:
                     violations.append(f"Receipt {r.receipt_id} ineligible for {obl_id}.")
 
@@ -80,6 +83,7 @@ class CACAdmissionGateway:
                 exposure_map=exposure_map,
                 fault_domain_universe=self.problem.fault_domains,
                 required_threshold=obl.efd_threshold,
+                quorum_cardinality=obl.quorum_cardinality,
             )
             if not efd_res.is_valid:
                 efd_valid = False

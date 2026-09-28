@@ -73,7 +73,7 @@ def test_scenario_04_unknown_exposure_metadata():
     and cannot provide diversity against any other witness sharing infrastructure."""
     universe = frozenset(["f1", "f2", "f3"])
     exposure_map = {"v_known": frozenset(["f1"]), "v_unmapped": frozenset()}
-    verdict = validate_efd_diversity(["v_known", "v_unmapped"], exposure_map, universe, required_threshold=2)
+    verdict = validate_efd_diversity(["v_known", "v_unmapped"], exposure_map, universe, required_threshold=2, quorum_cardinality=2)
     assert not verdict.is_valid
     assert verdict.kappa_e == 1.0
 
