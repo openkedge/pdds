@@ -1,8 +1,8 @@
-num_obligations,num_operations,mean_solver_time_ms,p95_solver_time_ms,mean_cuts
-2,4,0.37,0.42,0.0
-4,8,0.6,0.62,0.0
-6,12,1.0,1.12,0.0
-8,16,1.55,1.64,0.0
-10,20,2.26,2.41,0.0
-12,36,6.93,7.23,0.0
-16,48,12.68,14.11,0.0
+num_obligations,num_operations,feasible_repetitions,mean_solver_time_ms,p95_solver_time_ms,mean_cuts
+2,4,5,0.58,0.9,0.0
+4,8,5,0.81,0.94,0.0
+6,12,5,1.36,1.72,0.0
+8,16,5,2.07,2.16,0.0
+10,20,5,2.78,3.0,0.0
+12,36,5,5.53,6.11,0.0
+16,48,5,10.66,11.63,0.0

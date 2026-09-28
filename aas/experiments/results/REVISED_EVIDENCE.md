@@ -1,6 +1,8 @@
 # AAS revised evidence manifest
 
-Implementation revision: `a2c9488` (`pdds` repository). All raw records below were regenerated from that revision with the `aas/.venv` Python environment. The 1,200 main instances are generated from seeds 1000--2199. The controlled repair trials use seeds 5000--5019; the cut suite uses seeds 6000--6009 per cut type; the paired freshness and diversity studies use seeds 7000--7029 and 8000--8029, respectively.
+Decision-rule revision (2026-09-27): EFD cuts now expose a decisive $m$-of-$q$ coalition, with one implicit local root per witness. The corrected paired sweep admits 23/30, 25/30, and 0/30 AAS instances at required cuts 1, 2, and 3. The third arm is provably infeasible under the fixed 2-of-$q$ rule. The corrected scaling fixture uses 2-of-$q$ with separate roots and asserts feasibility in all five repetitions per size. Main workload admission counts are unchanged after rerun. Local timing fields were regenerated and vary across runs. This update supersedes the original results interpretation below where they conflict.
+
+Preceding implementation revision: `a2c9488` (`pdds` repository). Current records were regenerated after the decision-rule correction with the `aas/.venv` Python environment. The 1,200 main instances are generated from seeds 1000--2199. The controlled repair trials use seeds 5000--5019; the cut suite uses seeds 6000--6009 per cut type; the paired freshness and diversity studies use seeds 7000--7029 and 8000--8029, respectively.
 
 | Study | Raw record | Unit of pairing | Principal result |
 | --- | --- | --- | --- |
