@@ -1,0 +1,168 @@
+{
+  "panel_a": {
+    "D": 1.0,
+    "D_hat": 10.0,
+    "t_star": 3.1622776601683795,
+    "n_floor": 3,
+    "n_ceil": 4,
+    "peak_relaxed_over_M": 1.0389877065918312,
+    "peak_floor_over_M": 1.0384615384615385,
+    "peak_ceil_over_M": 1.0285714285714285,
+    "ratio_ceil_to_relaxed": 0.9899745897335293,
+    "theoretical_lower_ratio": 0.8888888888888888,
+    "grid_min_ratio": 0.8889186356738172
+  },
+  "panel_b": {
+    "L": 16,
+    "a": 1.0,
+    "b": 1.0,
+    "admissibility_condition": "M >= 2 + max_i |beta_i|",
+    "evaluated_kappa_range": [
+      0.2,
+      12.0
+    ],
+    "kappa_cross_observed": 7.832550051511274,
+    "eps_cross_observed": 0.19039414843220168,
+    "eps_plus_at_0_2": 1.4906559173998597e-06,
+    "eps_plus_at_1": 0.0008401575914125725,
+    "eps_minus_at_1": 0.026805017051732886,
+    "plotting_floor_y": 1e-06,
+    "exact_curves_clipped": false
+  },
+  "panel_c": {
+    "ratios_s_over_p": [
+      1,
+      3,
+      7
+    ],
+    "saturation_limits": {
+      "1": 2,
+      "3": 4,
+      "7": 8
+    },
+    "B_max": 32
+  },
+  "conditioning_examples": {
+    "key_spacing": "k_j^0 = j/(L+1) * K_max",
+    "L_values": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "rows": [
+      {
+        "regime": "fixed_budget",
+        "L": 2,
+        "K_max": 1.0,
+        "Q_max": 1.0,
+        "h": 0.5,
+        "rho": 1.0,
+        "mu": 0.024022652775117278,
+        "a_geom": 0.16666666666666666,
+        "a_max": 0.048045305550234556,
+        "eps_hm_over_M": 0.0002885439151691007,
+        "eps_phys_over_M": 0.00025648348015031177,
+        "H_star": 6
+      },
+      {
+        "regime": "fixed_budget",
+        "L": 3,
+        "K_max": 1.0,
+        "Q_max": 1.0,
+        "h": 0.3333333333333333,
+        "rho": 1.0,
+        "mu": 0.00032777697226029474,
+        "a_geom": 0.125,
+        "a_max": 0.0006555539445205895,
+        "eps_hm_over_M": 5.371887177206297e-08,
+        "eps_phys_over_M": 4.7750108241833745e-08,
+        "H_star": 9
+      },
+      {
+        "regime": "fixed_budget",
+        "L": 4,
+        "K_max": 1.0,
+        "Q_max": 1.0,
+        "h": 0.25,
+        "rho": 1.0,
+        "mu": 3.867387579997891e-06,
+        "a_geom": 0.1,
+        "a_max": 7.734775159995781e-06,
+        "eps_hm_over_M": 7.478343346960972e-12,
+        "eps_phys_over_M": 6.647416308409753e-12,
+        "H_star": 11
+      },
+      {
+        "regime": "fixed_budget",
+        "L": 6,
+        "K_max": 1.0,
+        "Q_max": 1.0,
+        "h": 0.16666666666666666,
+        "rho": 1.0,
+        "mu": 2.3054646104791577e-10,
+        "a_geom": 0.07142857142857142,
+        "a_max": 4.6109292209583154e-10,
+        "eps_hm_over_M": 2.657583535085907e-20,
+        "eps_phys_over_M": 2.3622964756319175e-20,
+        "H_star": 17
+      },
+      {
+        "regime": "fixed_step",
+        "L": 2,
+        "K_max": 1.0,
+        "Q_max": 2.0,
+        "h": 1.0,
+        "rho": 2.0,
+        "mu": 0.08212474414533799,
+        "a_geom": 0.16666666666666666,
+        "a_max": 0.041062372072668996,
+        "eps_hm_over_M": 0.0008430590003827677,
+        "eps_phys_over_M": 0.0007493857781180157,
+        "H_star": 15
+      },
+      {
+        "regime": "fixed_step",
+        "L": 3,
+        "K_max": 1.0,
+        "Q_max": 3.0,
+        "h": 1.0,
+        "rho": 3.0,
+        "mu": 0.008248381509896931,
+        "a_geom": 0.125,
+        "a_max": 0.0018329736688659846,
+        "eps_hm_over_M": 3.7797665295825323e-06,
+        "eps_phys_over_M": 3.3597924707400285e-06,
+        "H_star": 61
+      },
+      {
+        "regime": "fixed_step",
+        "L": 4,
+        "K_max": 1.0,
+        "Q_max": 4.0,
+        "h": 1.0,
+        "rho": 4.0,
+        "mu": 0.0007128962150370376,
+        "a_geom": 0.1,
+        "a_max": 8.91120268796297e-05,
+        "eps_hm_over_M": 1.5881906669191692e-08,
+        "eps_phys_over_M": 1.4117250372614838e-08,
+        "H_star": 219
+      },
+      {
+        "regime": "fixed_step",
+        "L": 6,
+        "K_max": 1.0,
+        "Q_max": 6.0,
+        "h": 1.0,
+        "rho": 6.0,
+        "mu": 6.285654440262027e-06,
+        "a_geom": 0.07142857142857142,
+        "a_max": 3.492030244590015e-07,
+        "eps_hm_over_M": 5.48742385310913e-13,
+        "eps_phys_over_M": 4.877710091652559e-13,
+        "H_star": 2421
+      }
+    ]
+  }
+}
