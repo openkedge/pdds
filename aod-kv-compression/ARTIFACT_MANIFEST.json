@@ -2,8 +2,9 @@
   "artifact": "aod-kv-compression",
   "paper": "Append-Observational Distortion for KV Cache Compression in LLM Inference",
   "baseline_gpu_commit": "e5a13ef97ba6af263b636ee04dffb7a292113812",
-  "total_files": 160,
-  "files_matching_e5a13ef_verbatim": 45,
+  "total_files": 114,
+  "files_matching_e5a13ef_verbatim": 72,
+  "output_json_files_matching_e5a13ef_verbatim": 45,
   "files": [
     {
       "path": "BASELINE_FIDELITY.md",
@@ -21,54 +22,6 @@
       "path": "README.md",
       "bytes": 5256,
       "sha256": "d2ab52d35eea79de3a497eb8347ac5a6bc4d72b806429477375b04a95731ede4",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_inference.pdf",
-      "bytes": 36680,
-      "sha256": "3211ce61d38dee634150060fe2b1924edc14d9adc9abcad839dcbdaa016ebe29",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_inference.png",
-      "bytes": 112223,
-      "sha256": "0d3f143ba22afb316780845580b83144c24eb6b4057b222bd39ded894e5bf077",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_mass.pdf",
-      "bytes": 35571,
-      "sha256": "06c5ffa757e00eb16e9c497243155e04369a7a65d9d6040bfe5853dea0d722e0",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_mass.png",
-      "bytes": 113228,
-      "sha256": "7baa3320e4adea4128ef60f10c2b2b17d7931cb4742282014bbaf9780f5b3f99",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_streaming.pdf",
-      "bytes": 30802,
-      "sha256": "9cc6e5ca443361d92f830da40c6350e2ebf04ef517475db492c1ec682f0a52d4",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_streaming.png",
-      "bytes": 116914,
-      "sha256": "4f5360f11bde4ebafca5c09af9a2c7af97ecf40b114986fe1ade600a1e5dde12",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_systems.pdf",
-      "bytes": 33104,
-      "sha256": "47f3eaf8c7ed66ff879e2e5b3c2239c25babc5ecd6353f816d058f4747fc688a",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/aod_systems.png",
-      "bytes": 78569,
-      "sha256": "c030ca436537e8c4419f0ce036813abdb91f5fa94b74429daaf036f910d023cb",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -96,18 +49,6 @@
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
-      "path": "figures/fig10_pass3_7b8b_gate_a_and_b.pdf",
-      "bytes": 39761,
-      "sha256": "bd04b1c0d163c87be45a6e830c0efad238089544c847ff37f4627ef23120356c",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig10_pass3_7b8b_gate_a_and_b.png",
-      "bytes": 252133,
-      "sha256": "368044d5540348418d50c0986958e64d66faf71db0c0eac06cf40af39edd3ae4",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
       "path": "figures/fig1_hidden_mass.pdf",
       "bytes": 59158,
       "sha256": "297b28fe78315b5d873861731f42cfb76ad99ab272e31584ccb33e9a9d7d0374",
@@ -117,54 +58,6 @@
       "path": "figures/fig1_hidden_mass.png",
       "bytes": 221443,
       "sha256": "a8f7c0168efcb3a519b7f779b184053569a68bfbcf8d03ca2b3e00b0ecbde575",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_llama8b_4k_geometry_heatmaps.pdf",
-      "bytes": 55598,
-      "sha256": "5fa08bbbb653fbc31964ea116ede9930be1ef0c6a289bfd157c9565b89799bd9",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_llama8b_4k_geometry_heatmaps.png",
-      "bytes": 358679,
-      "sha256": "630d30a25bc2176ebe25ad8166339bb61534a5fb0e5ed99428944cf6a08a502d",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_qwen05b_geometry_heatmaps.pdf",
-      "bytes": 51676,
-      "sha256": "1e926b51577a4585a3d373a9c77801caa9d5e2c74af16f581e2ff208ef063877",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_qwen05b_geometry_heatmaps.png",
-      "bytes": 215488,
-      "sha256": "3e888603a9d401f81e3e5ed76c0ca884432da1a7b8ad5d9e2434d179413712e6",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_qwen7b_4k_geometry_heatmaps.pdf",
-      "bytes": 54327,
-      "sha256": "43a5a601ea18128c83a02dc58fe5fc4e63d556f1b9d3bdd5dcd15c94f0cfdd9c",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig1_qwen7b_4k_geometry_heatmaps.png",
-      "bytes": 300708,
-      "sha256": "f84d3beb24033ec919233c91b11ddee276d92ac17de9c5b239e534260dc85afd",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig2_7b8b_rate_distortion_and_oracle.pdf",
-      "bytes": 49334,
-      "sha256": "0814030d47e2d9e5af9d0f1a9e86d163d68932caa35ccd18b045162369916aff",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig2_7b8b_rate_distortion_and_oracle.png",
-      "bytes": 297019,
-      "sha256": "9a828abf331ed36f31cd097a0ddeb6d06826ab4ca01417ea3c2e1eb389d58ace",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -180,30 +73,6 @@
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
-      "path": "figures/fig2_qwen05b_rate_distortion.pdf",
-      "bytes": 47310,
-      "sha256": "044d5440e4427bf25789a2a77d22af02e00c55840527aab852ddef2763b9907e",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig2_qwen05b_rate_distortion.png",
-      "bytes": 327001,
-      "sha256": "80145d629e419340f0b0aab44fd6c358cadd0edb6eaee9b9028023512d0ae7aa",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig3_calibrate_4096.pdf",
-      "bytes": 42724,
-      "sha256": "1dd831d653367c757b4cd97cdb24f5dfcf409f754b1827812794794fca810d2a",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig3_calibrate_4096.png",
-      "bytes": 137854,
-      "sha256": "2ae37731ea110ee64b10ac73c5f72faac5d9b779b651741ef2edac466688cd28",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
       "path": "figures/fig3_streaming_stability.pdf",
       "bytes": 58180,
       "sha256": "2e2b7754d42f51b807a076204d4762648322676a025908a769aa57fb53953257",
@@ -216,18 +85,6 @@
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
-      "path": "figures/fig4_central_prediction_and_inference.pdf",
-      "bytes": 46743,
-      "sha256": "5a29467c597debd4b06ccff9007cfae664462132489b28aa6d9602cf4082e0fe",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig4_central_prediction_and_inference.png",
-      "bytes": 173229,
-      "sha256": "6be6ec8f353e8ec3672e20ecfa515322c88af49a2b16d2bcfa41b7dc437cecf7",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
       "path": "figures/fig4_memory_runtime.pdf",
       "bytes": 68214,
       "sha256": "a6db1777ebcb85e7f86989dc53da5882c13b6f4b43544566ed9d43514ee217f9",
@@ -237,138 +94,6 @@
       "path": "figures/fig4_memory_runtime.png",
       "bytes": 221115,
       "sha256": "34c85f58c09abc3642875e86107fb46c7365741d4b3b9ecbd1c877f5fb49047a",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig5_pass2_matched_byte_and_cast_quant.pdf",
-      "bytes": 42609,
-      "sha256": "27e0f44af295f09b561f8829fbd96ff24cbf3b02226b540c0096aa40b92a032f",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig5_pass2_matched_byte_and_cast_quant.png",
-      "bytes": 351725,
-      "sha256": "047509321904eb859145f13912de553ccedfe2e7f8f8cee872e68e899fde595a",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig6_pass2_safe_calibrate_and_allocator.pdf",
-      "bytes": 33506,
-      "sha256": "23df8f9040f28310bef7136c7f5eb8d0c4cb2fda7a3659fcf7be5acee69f439f",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig6_pass2_safe_calibrate_and_allocator.png",
-      "bytes": 240573,
-      "sha256": "56db48b5c014ce04b69056c2ef7a9377f72f085c9ffefc1cf3b7f072d582e1cb",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig7_pass2_sensitivity_and_inference.pdf",
-      "bytes": 34050,
-      "sha256": "399b42a8a523d234237bc994109e5b6c844f8c3c151b8782e09fd44ed59fa6c4",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig7_pass2_sensitivity_and_inference.png",
-      "bytes": 197613,
-      "sha256": "dc976e6a7da0d39798ea0444977d590b49873528e04f415112b38ece575b0b6e",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig8_pass2_live_inference_and_amortization.pdf",
-      "bytes": 29862,
-      "sha256": "03904ec628ec331f49fc041ec8e9da92407df127826d4301f0536fe6c2879f9e",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig8_pass2_live_inference_and_amortization.png",
-      "bytes": 202962,
-      "sha256": "18d584ec8786ca5d82442dd662d272d6fd8de9f468d0b00d130a527678208dc7",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig9_pass3_p0_p1_p6_validation.pdf",
-      "bytes": 46145,
-      "sha256": "3a8dd4ef4183ff8c381337ac42d304ee690537932010e51a629c01a25dfb1bd8",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/fig9_pass3_p0_p1_p6_validation.png",
-      "bytes": 317823,
-      "sha256": "3478770b44786058ffdb9ff2db0984f1eebcf416f5bcb546be783d5e48829282",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_app_fig_baselines_and_prot.pdf",
-      "bytes": 62391,
-      "sha256": "7255a1ece8b4305145314288e7fc9da5593cd49f20f52811c8effcc697cd1119",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_app_fig_baselines_and_prot.png",
-      "bytes": 257581,
-      "sha256": "493fdad81d9b65425cb232fbaddfe10d168446c54b1aa6a76b421c4ddcab26c0",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_app_fig_sensitivity.pdf",
-      "bytes": 44007,
-      "sha256": "1c0680d5494b4b5e6de06858ac4cb09c119ecd11eca3d1b0d918d048439a36fc",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_app_fig_sensitivity.png",
-      "bytes": 163960,
-      "sha256": "2ddb0620b62d5bd14523f2dcffec198c631043a44a537eb13a05ecd695d731bc",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig1_hidden_mass.pdf",
-      "bytes": 58618,
-      "sha256": "a77e8644caccd8154882efc58b777bc3024ef3aedd64c8e3864d6cc5411dc70a",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig1_hidden_mass.png",
-      "bytes": 220229,
-      "sha256": "9e31bf873db1ee6caee0fe22993c6f2488ebe904c1ed8809d00b9446a63788f1",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig2_live_inference.pdf",
-      "bytes": 69898,
-      "sha256": "8de6fbae66cdc7d354176701149baf25329b9d044ae809bde946db2b764a31a6",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig2_live_inference.png",
-      "bytes": 211928,
-      "sha256": "fae6af0926d2d4fdb626c0a2526cacda5b98eeb1870e1d6c5c57ba3c2c484a3c",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig3_streaming.pdf",
-      "bytes": 58795,
-      "sha256": "cb5c8f775b2fc9b24367393918ad7e758894d391ca5b546896914f8bc9b57f79",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig3_streaming.png",
-      "bytes": 231309,
-      "sha256": "751fa1d679fe0cb273488f68b38c26e5b9aba74b308aa023c21d10b305856fc5",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig4_systems_capacity.pdf",
-      "bytes": 66858,
-      "sha256": "17082a19a2f4c6e5f9eb0d03c70136173a47f633619d49164b96df03f673c1eb",
-      "matches_e5a13ef_raw_gpu_baseline": false
-    },
-    {
-      "path": "figures/pub1_fig4_systems_capacity.png",
-      "bytes": 221272,
-      "sha256": "75d306ee8aa4ae1333045bc1075d9c149c669fcaeac842dd275b7ab8a964fbdf",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -747,7 +472,7 @@
       "path": "scripts/cast3_geometry_diagnostic.py",
       "bytes": 42914,
       "sha256": "fb438b4c9599465f21a89f355aac5dc59d47add85f456334ff62b1a245d05108",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/generate_pub2_figures.py",
@@ -765,61 +490,61 @@
       "path": "scripts/run_calibrate_benchmark.py",
       "bytes": 13974,
       "sha256": "ab3efe8eff87024a193792b3540b66611cb9f44dd8b608c3e8c148b247cd0151",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_central_prediction.py",
       "bytes": 5041,
       "sha256": "7ab10b2e52b3cf09073547d948f2023827bd38b77237c97065666dfc588056cc",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_inference_eval.py",
       "bytes": 12599,
       "sha256": "778c5fdcbbca3299ed68ba94053decb87ba04504e7ce2d108a02040155e91cb0",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_layer_sensitivity.py",
       "bytes": 4301,
       "sha256": "02814b2483d882c6a750829cca07ee755257a368a000bfb81dd233e18bbd5652",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass2_ablation_and_frontier.py",
       "bytes": 22950,
       "sha256": "679098d4c2eff6af1bf26df3c5402fd07bb6b4dcad9c817c9da0a7113ae2b929",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass2_confound_audit.py",
       "bytes": 10312,
       "sha256": "b01266bd6c8dcf4dfb1563a355ec2a3e9808c15cdb90a1591a4ebfece445849c",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass2_inference.py",
       "bytes": 12997,
       "sha256": "865e0b126c7f4106d79b9641166d315340f560836d51b796868f49c74c9ead4c",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass3_p0_audit.py",
       "bytes": 26019,
       "sha256": "03c77b4b471cfcec770af86fc7bc07fb3cf098694c2c95704e8ef0db59cd1b5e",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass3_p1_p3_p4_offline.py",
       "bytes": 18885,
       "sha256": "3bd451ff0843d733bf87786393548058ac35eb6da5874a25c8c9385d0566432e",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass3_p5_live_quality.py",
       "bytes": 22081,
       "sha256": "06dd9cbed699ec1cd65ab4eb1e226a7d5d883f64029b7afad64c61fb084f03bf",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass3_p6_streaming.py",
@@ -831,13 +556,13 @@
       "path": "scripts/run_pass3_p7_runtime_gate.py",
       "bytes": 12799,
       "sha256": "efa48e2787348be9e5ff306ffefefadd51960fa77dbdfd4e398edeb8d387f733",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pass3_workmachine.sh",
       "bytes": 6392,
       "sha256": "264a9b3760269f0adddfcf3b322b2b806bd41332f24a99cc47a7f45f71ef3023",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "scripts/run_pub1_attribution_2x2.py",
@@ -879,79 +604,79 @@
       "path": "src/cast3/__init__.py",
       "bytes": 122,
       "sha256": "ec686eedaa639be47b88b316dd7221af0a8a23ade66104c145a6b58d1500b34e",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/allocator.py",
       "bytes": 32880,
       "sha256": "bea8229ceda17d43befbc6556aeca269a58d4f15e2c4a3fa860ccb877a8a86aa",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/benchmarks_p5.py",
       "bytes": 16508,
       "sha256": "14ee561054e296f1c4704b791b71f2f42108522939a18ad802791e7736447478",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/calibrate.py",
       "bytes": 34053,
       "sha256": "8cc3091c910585bd595cd3ca24f54774ba3e928a09e3d1ec684d1329d14bd615",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/cast_quant.py",
       "bytes": 48241,
       "sha256": "0b83b38a7c6b677ba3d41b9acf697a7b20c221a92f76e1f7e299e37d0c1c1ced",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/central_prediction.py",
       "bytes": 14886,
       "sha256": "caeb5f2d3a7715f0f7cad9e74c5f70c879feaa3b763f3b39f452c903236b5a2f",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/eval_corpus.py",
       "bytes": 51246,
       "sha256": "9ea7b405dcf0bd35182a8199d6e76fc9fab7d216f215de431815265fcb712ee4",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/inference_integration.py",
       "bytes": 62438,
       "sha256": "601e21cb13182fd20687f8d159d7ededd621dd17a52b8b1077619e8c283da605",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/layer_sensitivity.py",
       "bytes": 19095,
       "sha256": "58faf2353812d5ebffcb9b22923704eb92185bce49c28b9bc25ce144592e2348",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/matched_byte_bench.py",
       "bytes": 28593,
       "sha256": "12ef255795bceff4c86ca5e84955543014372d55c8c8bb6c43fb3194da1fd3d0",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/memory_atlas.py",
       "bytes": 66602,
       "sha256": "c0784ffc152624b00a8a185964cd255aeaaa457fee43386e57e7539a322f3ec4",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/oracle_hybrid.py",
       "bytes": 69493,
       "sha256": "0b8def2e9af8743f57587af9868c870bf58cb4d004e76eaf42cee0f3e5eac28b",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/packed_cache.py",
       "bytes": 34891,
       "sha256": "f0746c0667b92dbc5f796b3b16b261de9b02d6d463a7c5644854404482108859",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
       "path": "src/cast3/pass3_allocator_and_baselines.py",
@@ -963,7 +688,7 @@
       "path": "src/cast3/trace_capture.py",
       "bytes": 29520,
       "sha256": "b85af141300497d6d67e5bfe8be61ff8c89398eed84a498e8c20b7bdcc1af388",
-      "matches_e5a13ef_raw_gpu_baseline": false
+      "matches_e5a13ef_raw_gpu_baseline": true
     }
   ]
 }
