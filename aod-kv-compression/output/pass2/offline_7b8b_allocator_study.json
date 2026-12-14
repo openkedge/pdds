@@ -1,0 +1,1184 @@
+{
+  "note": "Offline MCKP objective comparison on real Pass 1 7B/8B GPU head profiles (non-oracle candidate menu).",
+  "results": {
+    "qwen7b_4k": {
+      "20pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1999,
+          "out_err": 1.3672,
+          "lse_err": 0.1579,
+          "dapp95": 10.3573,
+          "suffix_err": 0.7474,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 32
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.1999,
+          "out_err": 1.4665,
+          "lse_err": 0.1882,
+          "dapp95": 10.8026,
+          "suffix_err": 0.8198,
+          "doc0_mix": {
+            "balancekv": 30,
+            "geometry_adaptive_capped_hybrid": 2
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1998,
+          "out_err": 0.9265,
+          "lse_err": 0.2786,
+          "dapp95": 7.4221,
+          "suffix_err": 0.6197,
+          "doc0_mix": {
+            "quantized_kv_2bit": 19,
+            "haverbeck_protected_clustering": 5,
+            "balancekv": 2,
+            "geometry_adaptive_capped_hybrid": 3,
+            "quantized_kv_4bit": 2,
+            "attn_eviction": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.1996,
+          "out_err": 1.1412,
+          "lse_err": 0.1771,
+          "dapp95": 6.8513,
+          "suffix_err": 0.7706,
+          "doc0_mix": {
+            "quantized_kv_2bit": 10,
+            "haverbeck_protected_clustering": 16,
+            "balancekv": 5,
+            "quantized_kv_4bit": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1996,
+          "out_err": 1.1577,
+          "lse_err": 0.338,
+          "dapp95": 12.0104,
+          "suffix_err": 0.5333,
+          "doc0_mix": {
+            "quantized_kv_2bit": 10,
+            "haverbeck_protected_clustering": 5,
+            "geometry_adaptive_capped_hybrid": 10,
+            "balancekv": 3,
+            "attn_eviction": 3,
+            "quantized_kv_4bit": 1
+          }
+        }
+      },
+      "25pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1999,
+          "out_err": 1.3672,
+          "lse_err": 0.1579,
+          "dapp95": 10.3573,
+          "suffix_err": 0.7474,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 32
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.2493,
+          "out_err": 1.3035,
+          "lse_err": 0.153,
+          "dapp95": 10.0417,
+          "suffix_err": 0.7296,
+          "doc0_mix": {
+            "quantized_kv_4bit": 14,
+            "geometry_adaptive_capped_hybrid": 2,
+            "balancekv": 16
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.2492,
+          "out_err": 0.427,
+          "lse_err": 0.1963,
+          "dapp95": 4.3976,
+          "suffix_err": 0.2354,
+          "doc0_mix": {
+            "snapkv": 4,
+            "geometry_adaptive_capped_hybrid": 5,
+            "haverbeck_protected_clustering": 5,
+            "balancekv": 4,
+            "quantized_kv_4bit": 14
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.2496,
+          "out_err": 0.5045,
+          "lse_err": 0.0836,
+          "dapp95": 2.0861,
+          "suffix_err": 0.3186,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 17,
+            "balancekv": 7,
+            "quantized_kv_4bit": 7,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.2487,
+          "out_err": 0.6403,
+          "lse_err": 0.2274,
+          "dapp95": 8.3419,
+          "suffix_err": 0.2213,
+          "doc0_mix": {
+            "balancekv": 5,
+            "haverbeck_protected_clustering": 3,
+            "snapkv": 2,
+            "geometry_adaptive_capped_hybrid": 6,
+            "quantized_kv_4bit": 14,
+            "attn_eviction": 1,
+            "quantized_kv_2bit": 1
+          }
+        }
+      },
+      "31pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3128,
+          "out_err": 0.2907,
+          "lse_err": 0.0601,
+          "dapp95": 3.5359,
+          "suffix_err": 0.1781,
+          "doc0_mix": {
+            "quantized_kv_4bit": 32
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.3093,
+          "out_err": 0.3011,
+          "lse_err": 0.0676,
+          "dapp95": 3.6082,
+          "suffix_err": 0.1829,
+          "doc0_mix": {
+            "quantized_kv_4bit": 31,
+            "geometry_adaptive_capped_hybrid": 1
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.3096,
+          "out_err": 0.2435,
+          "lse_err": 0.0999,
+          "dapp95": 1.119,
+          "suffix_err": 0.1829,
+          "doc0_mix": {
+            "quantized_kv_4bit": 24,
+            "snapkv": 2,
+            "geometry_adaptive_capped_hybrid": 1,
+            "balancekv": 2,
+            "haverbeck_protected_clustering": 2,
+            "full_kv": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.3096,
+          "out_err": 0.2584,
+          "lse_err": 0.0473,
+          "dapp95": 1.0764,
+          "suffix_err": 0.1921,
+          "doc0_mix": {
+            "quantized_kv_4bit": 24,
+            "haverbeck_protected_clustering": 3,
+            "balancekv": 4,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.3095,
+          "out_err": 0.3015,
+          "lse_err": 0.1245,
+          "dapp95": 3.689,
+          "suffix_err": 0.1496,
+          "doc0_mix": {
+            "balancekv": 5,
+            "haverbeck_protected_clustering": 3,
+            "snapkv": 2,
+            "geometry_adaptive_capped_hybrid": 3,
+            "quantized_kv_4bit": 17,
+            "full_kv": 2
+          }
+        }
+      },
+      "50pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3128,
+          "out_err": 0.2907,
+          "lse_err": 0.0601,
+          "dapp95": 3.5359,
+          "suffix_err": 0.1781,
+          "doc0_mix": {
+            "quantized_kv_4bit": 32
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.4846,
+          "out_err": 0.2715,
+          "lse_err": 0.0467,
+          "dapp95": 3.4259,
+          "suffix_err": 0.1661,
+          "doc0_mix": {
+            "full_kv": 8,
+            "quantized_kv_4bit": 24
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.49,
+          "out_err": 0.1045,
+          "lse_err": 0.0342,
+          "dapp95": 0.4101,
+          "suffix_err": 0.073,
+          "doc0_mix": {
+            "quantized_kv_4bit": 21,
+            "haverbeck_protected_clustering": 1,
+            "balancekv": 1,
+            "full_kv": 9
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.4973,
+          "out_err": 0.1064,
+          "lse_err": 0.0303,
+          "dapp95": 0.388,
+          "suffix_err": 0.0724,
+          "doc0_mix": {
+            "quantized_kv_4bit": 20,
+            "full_kv": 9,
+            "balancekv": 2,
+            "haverbeck_protected_clustering": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.499,
+          "out_err": 0.1605,
+          "lse_err": 0.0497,
+          "dapp95": 2.9511,
+          "suffix_err": 0.0645,
+          "doc0_mix": {
+            "quantized_kv_4bit": 21,
+            "haverbeck_protected_clustering": 1,
+            "balancekv": 1,
+            "full_kv": 9
+          }
+        }
+      }
+    },
+    "qwen7b_32k": {
+      "15pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 1.3532,
+          "lse_err": 0.1524,
+          "dapp95": 13.9464,
+          "suffix_err": 0.5747,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 20
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.1481,
+          "out_err": 1.5365,
+          "lse_err": 0.3716,
+          "dapp95": 15.9305,
+          "suffix_err": 0.6892,
+          "doc0_mix": {
+            "quantized_kv_2bit": 11,
+            "attn_eviction": 9
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1425,
+          "out_err": 0.5213,
+          "lse_err": 0.3359,
+          "dapp95": 6.5763,
+          "suffix_err": 0.238,
+          "doc0_mix": {
+            "snapkv": 3,
+            "haverbeck_protected_clustering": 9,
+            "geometry_adaptive_capped_hybrid": 1,
+            "quantized_kv_4bit": 4,
+            "balancekv": 2,
+            "attn_eviction": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.145,
+          "out_err": 0.9583,
+          "lse_err": 0.0899,
+          "dapp95": 4.0939,
+          "suffix_err": 0.5693,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 16,
+            "balancekv": 3,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1425,
+          "out_err": 0.6133,
+          "lse_err": 0.1694,
+          "dapp95": 7.9925,
+          "suffix_err": 0.2296,
+          "doc0_mix": {
+            "snapkv": 1,
+            "haverbeck_protected_clustering": 10,
+            "geometry_adaptive_capped_hybrid": 2,
+            "attn_eviction": 2,
+            "quantized_kv_4bit": 4,
+            "balancekv": 1
+          }
+        }
+      },
+      "20pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 1.3532,
+          "lse_err": 0.1524,
+          "dapp95": 13.9464,
+          "suffix_err": 0.5747,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 20
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.2,
+          "out_err": 1.6523,
+          "lse_err": 0.448,
+          "dapp95": 19.2187,
+          "suffix_err": 0.8942,
+          "doc0_mix": {
+            "quantized_kv_4bit": 2,
+            "quantized_kv_2bit": 18
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1956,
+          "out_err": 0.3689,
+          "lse_err": 0.3244,
+          "dapp95": 5.9533,
+          "suffix_err": 0.1579,
+          "doc0_mix": {
+            "snapkv": 3,
+            "haverbeck_protected_clustering": 5,
+            "quantized_kv_4bit": 9,
+            "geometry_adaptive_capped_hybrid": 1,
+            "balancekv": 1,
+            "attn_eviction": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.1981,
+          "out_err": 0.3997,
+          "lse_err": 0.0759,
+          "dapp95": 2.0559,
+          "suffix_err": 0.2108,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_4bit": 5,
+            "balancekv": 2,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1981,
+          "out_err": 0.4682,
+          "lse_err": 0.1501,
+          "dapp95": 7.0559,
+          "suffix_err": 0.1455,
+          "doc0_mix": {
+            "snapkv": 1,
+            "haverbeck_protected_clustering": 9,
+            "geometry_adaptive_capped_hybrid": 1,
+            "quantized_kv_4bit": 5,
+            "attn_eviction": 2,
+            "balancekv": 1,
+            "full_kv": 1
+          }
+        }
+      },
+      "25pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 1.3532,
+          "lse_err": 0.1524,
+          "dapp95": 13.9464,
+          "suffix_err": 0.5747,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 20
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.25,
+          "out_err": 1.4433,
+          "lse_err": 0.342,
+          "dapp95": 18.3002,
+          "suffix_err": 0.7888,
+          "doc0_mix": {
+            "quantized_kv_4bit": 10,
+            "quantized_kv_2bit": 10
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.2406,
+          "out_err": 0.271,
+          "lse_err": 0.3022,
+          "dapp95": 2.0964,
+          "suffix_err": 0.1549,
+          "doc0_mix": {
+            "snapkv": 3,
+            "haverbeck_protected_clustering": 5,
+            "quantized_kv_4bit": 9,
+            "geometry_adaptive_capped_hybrid": 1,
+            "balancekv": 1,
+            "full_kv": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.2431,
+          "out_err": 0.3059,
+          "lse_err": 0.0723,
+          "dapp95": 1.5825,
+          "suffix_err": 0.1512,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_4bit": 5,
+            "balancekv": 1,
+            "full_kv": 2
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.2431,
+          "out_err": 0.4207,
+          "lse_err": 0.1446,
+          "dapp95": 6.6986,
+          "suffix_err": 0.1128,
+          "doc0_mix": {
+            "snapkv": 1,
+            "haverbeck_protected_clustering": 9,
+            "geometry_adaptive_capped_hybrid": 1,
+            "quantized_kv_4bit": 5,
+            "balancekv": 1,
+            "attn_eviction": 1,
+            "full_kv": 2
+          }
+        }
+      },
+      "31pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3125,
+          "out_err": 0.3039,
+          "lse_err": 0.0601,
+          "dapp95": 5.4619,
+          "suffix_err": 0.1427,
+          "doc0_mix": {
+            "quantized_kv_4bit": 20
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.3062,
+          "out_err": 0.4656,
+          "lse_err": 0.0838,
+          "dapp95": 7.0941,
+          "suffix_err": 0.2792,
+          "doc0_mix": {
+            "quantized_kv_4bit": 19,
+            "quantized_kv_2bit": 1
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.3069,
+          "out_err": 0.2052,
+          "lse_err": 0.1971,
+          "dapp95": 1.6047,
+          "suffix_err": 0.1172,
+          "doc0_mix": {
+            "snapkv": 2,
+            "quantized_kv_4bit": 11,
+            "haverbeck_protected_clustering": 3,
+            "geometry_adaptive_capped_hybrid": 1,
+            "balancekv": 1,
+            "full_kv": 2
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.3094,
+          "out_err": 0.232,
+          "lse_err": 0.0456,
+          "dapp95": 1.086,
+          "suffix_err": 0.1172,
+          "doc0_mix": {
+            "quantized_kv_4bit": 7,
+            "haverbeck_protected_clustering": 9,
+            "balancekv": 1,
+            "full_kv": 3
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.3094,
+          "out_err": 0.2828,
+          "lse_err": 0.1248,
+          "dapp95": 4.8625,
+          "suffix_err": 0.0774,
+          "doc0_mix": {
+            "snapkv": 1,
+            "haverbeck_protected_clustering": 6,
+            "quantized_kv_4bit": 7,
+            "geometry_adaptive_capped_hybrid": 1,
+            "balancekv": 1,
+            "full_kv": 3,
+            "attn_eviction": 1
+          }
+        }
+      },
+      "50pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3125,
+          "out_err": 0.3039,
+          "lse_err": 0.0601,
+          "dapp95": 5.4619,
+          "suffix_err": 0.1427,
+          "doc0_mix": {
+            "quantized_kv_4bit": 20
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.4844,
+          "out_err": 0.2854,
+          "lse_err": 0.0508,
+          "dapp95": 5.3644,
+          "suffix_err": 0.137,
+          "doc0_mix": {
+            "full_kv": 5,
+            "quantized_kv_4bit": 15
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.4764,
+          "out_err": 0.0959,
+          "lse_err": 0.0328,
+          "dapp95": 0.4941,
+          "suffix_err": 0.0547,
+          "doc0_mix": {
+            "quantized_kv_4bit": 14,
+            "full_kv": 5,
+            "balancekv": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.4789,
+          "out_err": 0.1089,
+          "lse_err": 0.0258,
+          "dapp95": 0.4493,
+          "suffix_err": 0.0521,
+          "doc0_mix": {
+            "quantized_kv_4bit": 10,
+            "haverbeck_protected_clustering": 3,
+            "full_kv": 6,
+            "balancekv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.5,
+          "out_err": 0.2023,
+          "lse_err": 0.0899,
+          "dapp95": 4.7637,
+          "suffix_err": 0.0341,
+          "doc0_mix": {
+            "snapkv": 1,
+            "quantized_kv_4bit": 8,
+            "haverbeck_protected_clustering": 3,
+            "full_kv": 7,
+            "balancekv": 1
+          }
+        }
+      }
+    },
+    "llama8b_4k": {
+      "20pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1438,
+          "lse_err": 0.0466,
+          "dapp95": 0.634,
+          "suffix_err": 0.0902,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 64
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1577,
+          "lse_err": 0.1179,
+          "dapp95": 0.7771,
+          "suffix_err": 0.0929,
+          "doc0_mix": {
+            "balancekv": 52,
+            "geometry_adaptive_capped_hybrid": 12
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1165,
+          "lse_err": 0.1006,
+          "dapp95": 0.5739,
+          "suffix_err": 0.081,
+          "doc0_mix": {
+            "quantized_kv_2bit": 19,
+            "haverbeck_protected_clustering": 14,
+            "balancekv": 17,
+            "geometry_adaptive_capped_hybrid": 8,
+            "attn_eviction": 4,
+            "quantized_kv_4bit": 2
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1308,
+          "lse_err": 0.0534,
+          "dapp95": 0.5391,
+          "suffix_err": 0.0865,
+          "doc0_mix": {
+            "quantized_kv_2bit": 9,
+            "haverbeck_protected_clustering": 30,
+            "balancekv": 21,
+            "geometry_adaptive_capped_hybrid": 1,
+            "attn_eviction": 2,
+            "quantized_kv_4bit": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1267,
+          "lse_err": 0.0931,
+          "dapp95": 0.6928,
+          "suffix_err": 0.071,
+          "doc0_mix": {
+            "quantized_kv_2bit": 9,
+            "haverbeck_protected_clustering": 11,
+            "balancekv": 19,
+            "attn_eviction": 7,
+            "geometry_adaptive_capped_hybrid": 17,
+            "quantized_kv_4bit": 1
+          }
+        }
+      },
+      "25pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1999,
+          "out_err": 0.1438,
+          "lse_err": 0.0466,
+          "dapp95": 0.634,
+          "suffix_err": 0.0902,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 64
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.2493,
+          "out_err": 0.1213,
+          "lse_err": 0.0853,
+          "dapp95": 0.6025,
+          "suffix_err": 0.0736,
+          "doc0_mix": {
+            "quantized_kv_4bit": 28,
+            "geometry_adaptive_capped_hybrid": 12,
+            "balancekv": 24
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.2495,
+          "out_err": 0.0537,
+          "lse_err": 0.0487,
+          "dapp95": 0.2394,
+          "suffix_err": 0.0384,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_2bit": 1,
+            "snapkv": 1,
+            "balancekv": 16,
+            "quantized_kv_4bit": 28,
+            "geometry_adaptive_capped_hybrid": 4,
+            "attn_eviction": 2
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.2494,
+          "out_err": 0.0578,
+          "lse_err": 0.0305,
+          "dapp95": 0.2387,
+          "suffix_err": 0.0388,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 24,
+            "balancekv": 17,
+            "quantized_kv_4bit": 21,
+            "attn_eviction": 1,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.2493,
+          "out_err": 0.0641,
+          "lse_err": 0.0508,
+          "dapp95": 0.3388,
+          "suffix_err": 0.0344,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 13,
+            "snapkv": 1,
+            "balancekv": 14,
+            "attn_eviction": 2,
+            "geometry_adaptive_capped_hybrid": 6,
+            "quantized_kv_4bit": 28
+          }
+        }
+      },
+      "31pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3128,
+          "out_err": 0.0469,
+          "lse_err": 0.0453,
+          "dapp95": 0.2221,
+          "suffix_err": 0.0377,
+          "doc0_mix": {
+            "quantized_kv_4bit": 64
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.3092,
+          "out_err": 0.0476,
+          "lse_err": 0.0453,
+          "dapp95": 0.223,
+          "suffix_err": 0.0377,
+          "doc0_mix": {
+            "quantized_kv_4bit": 62,
+            "geometry_adaptive_capped_hybrid": 2
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.3095,
+          "out_err": 0.0379,
+          "lse_err": 0.0367,
+          "dapp95": 0.1855,
+          "suffix_err": 0.0304,
+          "doc0_mix": {
+            "quantized_kv_4bit": 41,
+            "quantized_kv_2bit": 1,
+            "haverbeck_protected_clustering": 7,
+            "balancekv": 8,
+            "geometry_adaptive_capped_hybrid": 3,
+            "full_kv": 3,
+            "attn_eviction": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.3087,
+          "out_err": 0.0449,
+          "lse_err": 0.025,
+          "dapp95": 0.1688,
+          "suffix_err": 0.0304,
+          "doc0_mix": {
+            "quantized_kv_4bit": 26,
+            "haverbeck_protected_clustering": 17,
+            "balancekv": 16,
+            "full_kv": 5
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.3098,
+          "out_err": 0.0416,
+          "lse_err": 0.0454,
+          "dapp95": 0.188,
+          "suffix_err": 0.0276,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 11,
+            "quantized_kv_2bit": 1,
+            "snapkv": 1,
+            "balancekv": 11,
+            "attn_eviction": 2,
+            "geometry_adaptive_capped_hybrid": 6,
+            "quantized_kv_4bit": 27,
+            "full_kv": 5
+          }
+        }
+      },
+      "50pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3128,
+          "out_err": 0.0469,
+          "lse_err": 0.0453,
+          "dapp95": 0.2221,
+          "suffix_err": 0.0377,
+          "doc0_mix": {
+            "quantized_kv_4bit": 64
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.4953,
+          "out_err": 0.0426,
+          "lse_err": 0.0361,
+          "dapp95": 0.1993,
+          "suffix_err": 0.0338,
+          "doc0_mix": {
+            "full_kv": 17,
+            "quantized_kv_4bit": 47
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.4992,
+          "out_err": 0.0186,
+          "lse_err": 0.0243,
+          "dapp95": 0.1056,
+          "suffix_err": 0.0153,
+          "doc0_mix": {
+            "quantized_kv_4bit": 28,
+            "haverbeck_protected_clustering": 7,
+            "balancekv": 5,
+            "geometry_adaptive_capped_hybrid": 3,
+            "full_kv": 20,
+            "attn_eviction": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.4977,
+          "out_err": 0.0233,
+          "lse_err": 0.0127,
+          "dapp95": 0.0795,
+          "suffix_err": 0.0163,
+          "doc0_mix": {
+            "quantized_kv_4bit": 20,
+            "haverbeck_protected_clustering": 13,
+            "balancekv": 10,
+            "full_kv": 21
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.4995,
+          "out_err": 0.0211,
+          "lse_err": 0.0273,
+          "dapp95": 0.1019,
+          "suffix_err": 0.0138,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 9,
+            "quantized_kv_4bit": 21,
+            "balancekv": 8,
+            "geometry_adaptive_capped_hybrid": 4,
+            "full_kv": 21,
+            "attn_eviction": 1
+          }
+        }
+      }
+    },
+    "llama8b_32k": {
+      "15pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 0.1094,
+          "lse_err": 0.0375,
+          "dapp95": 0.5607,
+          "suffix_err": 0.0568,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 40
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.1481,
+          "out_err": 0.2088,
+          "lse_err": 0.1984,
+          "dapp95": 1.3276,
+          "suffix_err": 0.116,
+          "doc0_mix": {
+            "quantized_kv_2bit": 22,
+            "attn_eviction": 18
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1478,
+          "out_err": 0.0582,
+          "lse_err": 0.0664,
+          "dapp95": 0.2688,
+          "suffix_err": 0.0378,
+          "doc0_mix": {
+            "snapkv": 1,
+            "balancekv": 15,
+            "haverbeck_protected_clustering": 15,
+            "quantized_kv_4bit": 9
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.1491,
+          "out_err": 0.0624,
+          "lse_err": 0.0269,
+          "dapp95": 0.2611,
+          "suffix_err": 0.0403,
+          "doc0_mix": {
+            "balancekv": 13,
+            "haverbeck_protected_clustering": 21,
+            "quantized_kv_4bit": 5,
+            "full_kv": 1
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1478,
+          "out_err": 0.07,
+          "lse_err": 0.0375,
+          "dapp95": 0.4093,
+          "suffix_err": 0.0312,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 17,
+            "balancekv": 14,
+            "quantized_kv_4bit": 9
+          }
+        }
+      },
+      "20pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 0.1094,
+          "lse_err": 0.0375,
+          "dapp95": 0.5607,
+          "suffix_err": 0.0568,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 40
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.2,
+          "out_err": 0.2435,
+          "lse_err": 0.2779,
+          "dapp95": 1.5318,
+          "suffix_err": 0.2122,
+          "doc0_mix": {
+            "quantized_kv_4bit": 4,
+            "quantized_kv_2bit": 36
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.1969,
+          "out_err": 0.0402,
+          "lse_err": 0.0672,
+          "dapp95": 0.2145,
+          "suffix_err": 0.0272,
+          "doc0_mix": {
+            "snapkv": 1,
+            "balancekv": 12,
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_4bit": 14,
+            "full_kv": 1
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.1991,
+          "out_err": 0.0476,
+          "lse_err": 0.0245,
+          "dapp95": 0.1991,
+          "suffix_err": 0.0296,
+          "doc0_mix": {
+            "balancekv": 13,
+            "haverbeck_protected_clustering": 18,
+            "quantized_kv_4bit": 6,
+            "full_kv": 3
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.1972,
+          "out_err": 0.0613,
+          "lse_err": 0.0334,
+          "dapp95": 0.3535,
+          "suffix_err": 0.0253,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 13,
+            "quantized_kv_4bit": 14,
+            "balancekv": 12,
+            "full_kv": 1
+          }
+        }
+      },
+      "25pct": {
+        "uniform_best": {
+          "byte_ratio": 0.1,
+          "out_err": 0.1094,
+          "lse_err": 0.0375,
+          "dapp95": 0.5607,
+          "suffix_err": 0.0568,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 40
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.25,
+          "out_err": 0.1881,
+          "lse_err": 0.1904,
+          "dapp95": 1.2211,
+          "suffix_err": 0.1666,
+          "doc0_mix": {
+            "quantized_kv_4bit": 20,
+            "quantized_kv_2bit": 20
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.2459,
+          "out_err": 0.0341,
+          "lse_err": 0.0333,
+          "dapp95": 0.1953,
+          "suffix_err": 0.0264,
+          "doc0_mix": {
+            "quantized_kv_4bit": 19,
+            "balancekv": 8,
+            "haverbeck_protected_clustering": 11,
+            "full_kv": 2
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.2494,
+          "out_err": 0.0402,
+          "lse_err": 0.0205,
+          "dapp95": 0.1647,
+          "suffix_err": 0.024,
+          "doc0_mix": {
+            "quantized_kv_4bit": 7,
+            "balancekv": 12,
+            "haverbeck_protected_clustering": 16,
+            "full_kv": 5
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.2484,
+          "out_err": 0.0459,
+          "lse_err": 0.0295,
+          "dapp95": 0.2555,
+          "suffix_err": 0.0212,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "balancekv": 13,
+            "quantized_kv_4bit": 11,
+            "full_kv": 4
+          }
+        }
+      },
+      "31pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3125,
+          "out_err": 0.0478,
+          "lse_err": 0.0475,
+          "dapp95": 0.2646,
+          "suffix_err": 0.0397,
+          "doc0_mix": {
+            "quantized_kv_4bit": 40
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.3094,
+          "out_err": 0.0519,
+          "lse_err": 0.0546,
+          "dapp95": 0.3003,
+          "suffix_err": 0.0435,
+          "doc0_mix": {
+            "quantized_kv_4bit": 39,
+            "quantized_kv_2bit": 1
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.3094,
+          "out_err": 0.027,
+          "lse_err": 0.0464,
+          "dapp95": 0.152,
+          "suffix_err": 0.0201,
+          "doc0_mix": {
+            "quantized_kv_4bit": 14,
+            "balancekv": 9,
+            "haverbeck_protected_clustering": 11,
+            "full_kv": 6
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.3063,
+          "out_err": 0.034,
+          "lse_err": 0.0176,
+          "dapp95": 0.1359,
+          "suffix_err": 0.0193,
+          "doc0_mix": {
+            "quantized_kv_4bit": 5,
+            "balancekv": 12,
+            "haverbeck_protected_clustering": 15,
+            "full_kv": 8
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.3053,
+          "out_err": 0.0421,
+          "lse_err": 0.0243,
+          "dapp95": 0.23,
+          "suffix_err": 0.0179,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_4bit": 9,
+            "balancekv": 12,
+            "full_kv": 7
+          }
+        }
+      },
+      "50pct": {
+        "uniform_best": {
+          "byte_ratio": 0.3125,
+          "out_err": 0.0478,
+          "lse_err": 0.0475,
+          "dapp95": 0.2646,
+          "suffix_err": 0.0397,
+          "doc0_mix": {
+            "quantized_kv_4bit": 40
+          }
+        },
+        "addressability_only": {
+          "byte_ratio": 0.4844,
+          "out_err": 0.0444,
+          "lse_err": 0.0431,
+          "dapp95": 0.2525,
+          "suffix_err": 0.0374,
+          "doc0_mix": {
+            "full_kv": 10,
+            "quantized_kv_4bit": 30
+          }
+        },
+        "output_error_only": {
+          "byte_ratio": 0.4966,
+          "out_err": 0.0129,
+          "lse_err": 0.0157,
+          "dapp95": 0.0766,
+          "suffix_err": 0.0093,
+          "doc0_mix": {
+            "quantized_kv_4bit": 7,
+            "balancekv": 7,
+            "haverbeck_protected_clustering": 10,
+            "full_kv": 16
+          }
+        },
+        "cast_observability_dapp": {
+          "byte_ratio": 0.4984,
+          "out_err": 0.0157,
+          "lse_err": 0.0094,
+          "dapp95": 0.055,
+          "suffix_err": 0.0094,
+          "doc0_mix": {
+            "quantized_kv_4bit": 3,
+            "balancekv": 8,
+            "haverbeck_protected_clustering": 12,
+            "full_kv": 17
+          }
+        },
+        "oracle_suffix_opt": {
+          "byte_ratio": 0.4984,
+          "out_err": 0.0163,
+          "lse_err": 0.0138,
+          "dapp95": 0.0694,
+          "suffix_err": 0.0077,
+          "doc0_mix": {
+            "haverbeck_protected_clustering": 12,
+            "quantized_kv_4bit": 3,
+            "full_kv": 17,
+            "balancekv": 8
+          }
+        }
+      }
+    }
+  }
+}

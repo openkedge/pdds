@@ -18,3 +18,7 @@ output/
 /bin/**/*.js.map
 /bin/**/*.d.ts
 /bin/**/*.d.ts.map
+
+# Keep archived CAST Paper III raw GPU JSONs tracked
+!aod-kv-compression/output/
+!aod-kv-compression/output/**

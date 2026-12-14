@@ -1,0 +1,103 @@
+{
+  "chunked_vs_dense_F_err": 1.8041124150158794e-16,
+  "chunked_vs_dense_logD_err": 8.881784197001252e-16,
+  "zero_future_leakage_verified": true,
+  "physical_vs_continuous_gap_example": {
+    "continuous_relaxation_exact": 1.038988,
+    "physical_attainable_exact": 0.162016,
+    "ratio": 6.413
+  },
+  "four_way_dH_audit": {
+    "rep_vs_phys_H1": {
+      "repeated_key_witness": 1.373355,
+      "phys_connected_exact": 1.397324
+    },
+    "interior_gap_H2": {
+      "repeated_key_witness": 1.258731,
+      "phys_connected_exact": 1.258731,
+      "cont_relax_exact": 1.268303,
+      "triangle_upper": 2.318034
+    }
+  },
+  "dummy_qwen2_post_rope_replay_err": 2.6381091200455842e-08,
+  "dummy_qwen2_pre_rope_bug_err": 0.004952365045477199,
+  "synthetic_4096_reproduced": {
+    "T": 4096,
+    "k_keep": 410,
+    "H": 256,
+    "M_val_norm": 3.4734,
+    "M_hist_val_norm": 3.4734,
+    "tail_fracs": {
+      "frac_le_1.0": 0.0,
+      "frac_le_1.5": 0.018310546875,
+      "frac_le_2.0": 0.123779296875,
+      "frac_le_3.0": 0.639404296875
+    },
+    "d_eff": {
+      "K_95": 11,
+      "K_99": 12,
+      "Q_99": 99,
+      "QK_99": 12
+    },
+    "dH_uncalibrated": {
+      "max_e": 1.4169809190019567,
+      "mean_e": 0.5231811770738303,
+      "max_delta_H": 0.4893515830014321,
+      "max_dH_upper": 3.5792427556583393,
+      "mean_dH_upper": 1.8589502088792043,
+      "max_dH_cont_relax_exact": 1.743928800043846,
+      "mean_dH_cont_relax_exact": 0.8506499061869629,
+      "max_log_mass_err": 2.1408296019640334,
+      "mean_log_mass_err": 0.7929056488960138,
+      "max_dH_repeated_key_witness": 1.743924791278558,
+      "mean_dH_repeated_key_witness": 0.8483493376007222,
+      "max_dH_phys_attainable_exact": 1.7439288000438458,
+      "mean_dH_phys_attainable_exact": 0.8506499061869646,
+      "max_relaxation_minus_physical_gap": 1.7208456881689926e-15,
+      "max_physical_minus_repkey_gap": 0.04109432025540438
+    },
+    "dH_uniform_scale": {
+      "max_e": 1.4169809190019567,
+      "mean_e": 0.5231811770738303,
+      "max_delta_H": 0.5192487292141763,
+      "max_dH_upper": 3.8703167393707716,
+      "mean_dH_upper": 2.9887623084817045,
+      "max_dH_cont_relax_exact": 3.3957103071439727,
+      "mean_dH_cont_relax_exact": 1.9913939783238637,
+      "max_log_mass_err": 2.301242413506884,
+      "mean_log_mass_err": 1.508703358124976,
+      "max_dH_repeated_key_witness": 3.39376744375023,
+      "mean_dH_repeated_key_witness": 1.9904656124598068,
+      "max_dH_phys_attainable_exact": 3.3957103071439727,
+      "mean_dH_phys_attainable_exact": 1.9913939783238637,
+      "max_relaxation_minus_physical_gap": 8.881784197001252e-16,
+      "max_physical_minus_repkey_gap": 0.011116591347880789
+    },
+    "dH_minimax_calibrated": {
+      "max_e": 1.4169809190019567,
+      "mean_e": 0.5231811770738303,
+      "max_delta_H": 0.2903496458614359,
+      "max_dH_upper": 2.1968045869636263,
+      "mean_dH_upper": 1.3230499026089322,
+      "max_dH_cont_relax_exact": 1.5159194298483436,
+      "mean_dH_cont_relax_exact": 0.8922782390912096,
+      "max_log_mass_err": 1.1957922283114044,
+      "mean_log_mass_err": 0.46532764837137885,
+      "max_dH_repeated_key_witness": 1.498823925955973,
+      "mean_dH_repeated_key_witness": 0.8902082539035774,
+      "max_dH_phys_attainable_exact": 1.5159194298483436,
+      "mean_dH_phys_attainable_exact": 0.8922782390912096,
+      "max_relaxation_minus_physical_gap": 6.661338147750939e-16,
+      "max_physical_minus_repkey_gap": 0.017095503892370578
+    },
+    "log_c_minimax": 0.945,
+    "log_c_uniform": 2.3016,
+    "metric_labels": {
+      "dH_upper": "continuous mass-capped relaxation upper bound: e + 2 M Delta_H^{cont}",
+      "dH_cont_relax_exact": "exact Paper II Lemma 1 continuous mass-capped relaxation over [0, s_max(q)]",
+      "dH_phys_attainable_exact": "exact Paper II Lemma 1 physical attainable set A_H(q) = {0} U_{h=1}^H [h w_min, h w_max]",
+      "calibration_objective": "minimax log-partition calibration on Q_cal (sampled empirical; NOT uniform domain certificate)"
+    }
+  },
+  "status": "ALL_AUDIT_TESTS_PASSED"
+}

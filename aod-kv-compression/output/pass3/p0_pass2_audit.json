@@ -1,0 +1,1804 @@
+{
+  "audit_date": "2026-12-12",
+  "pass2_git_commit": "3e9eefe",
+  "p0_1_raw_metric_and_sig_audit": {
+    "reproduced_runs": {
+      "inference_llama8b_32768_k020.json": {
+        "n_prompts": 5,
+        "max_length": 32768,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 2.6e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 4277403648,
+            "pytorch_working_kv_bytes": 4277403648,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 4277403648,
+            "packed_logical_bytes": 855506944,
+            "pytorch_working_kv_bytes": 855506944,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 4277403648,
+            "packed_logical_bytes": 1342685184,
+            "pytorch_working_kv_bytes": 4277403648,
+            "working_to_packed_ratio": 3.19
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 4277403648,
+            "packed_logical_bytes": 1075871744,
+            "pytorch_working_kv_bytes": 4277403648,
+            "working_to_packed_ratio": 3.98
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 4277403648,
+            "packed_logical_bytes": 854193496,
+            "pytorch_working_kv_bytes": 3576102912,
+            "working_to_packed_ratio": 4.19
+          }
+        }
+      },
+      "inference_llama8b_4096_k020.json": {
+        "n_prompts": 10,
+        "max_length": 4096,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 4.8e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 536870912,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 107347968,
+            "pytorch_working_kv_bytes": 107347968,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 173547520,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 3.09
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 140517376,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 3.82
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 107278100,
+            "pytorch_working_kv_bytes": 444882944,
+            "working_to_packed_ratio": 4.15
+          }
+        }
+      },
+      "inference_llama8b_4096_k031.json": {
+        "n_prompts": 10,
+        "max_length": 4096,
+        "keep_ratio": 0.31,
+        "max_kl_reproduction_discrepancy": 4.7e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 536870912,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 166461440,
+            "pytorch_working_kv_bytes": 166461440,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 173547520,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 3.09
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 140517376,
+            "pytorch_working_kv_bytes": 536870912,
+            "working_to_packed_ratio": 3.82
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 536870912,
+            "packed_logical_bytes": 166424204,
+            "pytorch_working_kv_bytes": 522395648,
+            "working_to_packed_ratio": 3.14
+          }
+        }
+      },
+      "inference_llama8b_8192_k020.json": {
+        "n_prompts": 10,
+        "max_length": 8192,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 4.9e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 1073741824,
+            "pytorch_working_kv_bytes": 1073741824,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 1073741824,
+            "packed_logical_bytes": 214695936,
+            "pytorch_working_kv_bytes": 214695936,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 1073741824,
+            "packed_logical_bytes": 341319680,
+            "pytorch_working_kv_bytes": 1073741824,
+            "working_to_packed_ratio": 3.15
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 1073741824,
+            "packed_logical_bytes": 274735104,
+            "pytorch_working_kv_bytes": 1073741824,
+            "working_to_packed_ratio": 3.91
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 1073741824,
+            "packed_logical_bytes": 214703816,
+            "pytorch_working_kv_bytes": 934154240,
+            "working_to_packed_ratio": 4.35
+          }
+        }
+      },
+      "inference_qwen7b_32768_k020.json": {
+        "n_prompts": 5,
+        "max_length": 32768,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 3.4e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 1879048192,
+            "pytorch_working_kv_bytes": 1879048192,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 1879048192,
+            "packed_logical_bytes": 375832576,
+            "pytorch_working_kv_bytes": 375832576,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 1879048192,
+            "packed_logical_bytes": 589729280,
+            "pytorch_working_kv_bytes": 1879048192,
+            "working_to_packed_ratio": 3.19
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 1879048192,
+            "packed_logical_bytes": 472518144,
+            "pytorch_working_kv_bytes": 1879048192,
+            "working_to_packed_ratio": 3.98
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 1879048192,
+            "packed_logical_bytes": 375268144,
+            "pytorch_working_kv_bytes": 1091207168,
+            "working_to_packed_ratio": 2.91
+          }
+        }
+      },
+      "inference_qwen7b_4096_k020.json": {
+        "n_prompts": 10,
+        "max_length": 4096,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 4.6e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 234881024,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 46964736,
+            "pytorch_working_kv_bytes": 46964736,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 75927040,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 3.09
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 61476352,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 3.82
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 46971004,
+            "pytorch_working_kv_bytes": 153204736,
+            "working_to_packed_ratio": 3.26
+          }
+        }
+      },
+      "inference_qwen7b_4096_k031.json": {
+        "n_prompts": 10,
+        "max_length": 4096,
+        "keep_ratio": 0.31,
+        "max_kl_reproduction_discrepancy": 4.6e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 234881024,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 72826880,
+            "pytorch_working_kv_bytes": 72826880,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 75927040,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 3.09
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 61476352,
+            "pytorch_working_kv_bytes": 234881024,
+            "working_to_packed_ratio": 3.82
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 234881024,
+            "packed_logical_bytes": 72673232,
+            "pytorch_working_kv_bytes": 220405760,
+            "working_to_packed_ratio": 3.03
+          }
+        }
+      },
+      "inference_qwen7b_8192_k020.json": {
+        "n_prompts": 10,
+        "max_length": 8192,
+        "keep_ratio": 0.2,
+        "max_kl_reproduction_discrepancy": 3.8e-06,
+        "working_vs_packed_bytes_prompt0": {
+          "full_kv": {
+            "full_bf16_ref_bytes": 0,
+            "packed_logical_bytes": 469762048,
+            "pytorch_working_kv_bytes": 469762048,
+            "working_to_packed_ratio": 1.0
+          },
+          "snapkv_uncalibrated": {
+            "full_bf16_ref_bytes": 469762048,
+            "packed_logical_bytes": 93929472,
+            "pytorch_working_kv_bytes": 93929472,
+            "working_to_packed_ratio": 1.0
+          },
+          "quant_4bit_kv": {
+            "full_bf16_ref_bytes": 469762048,
+            "packed_logical_bytes": 149327360,
+            "pytorch_working_kv_bytes": 469762048,
+            "working_to_packed_ratio": 3.15
+          },
+          "mixed_k4v2_kv": {
+            "full_bf16_ref_bytes": 469762048,
+            "packed_logical_bytes": 120196608,
+            "pytorch_working_kv_bytes": 469762048,
+            "working_to_packed_ratio": 3.91
+          },
+          "cast_observability_alloc": {
+            "full_bf16_ref_bytes": 469762048,
+            "packed_logical_bytes": 93839712,
+            "pytorch_working_kv_bytes": 289552384,
+            "working_to_packed_ratio": 3.09
+          }
+        }
+      }
+    },
+    "sig_audit_summary": {
+      "total_comparisons_audited": 64,
+      "unadjusted_bootstrap_ci_sig_count": 36,
+      "unadjusted_exact_sign_p_lt_005_count": 22,
+      "holm_bonferroni_sign_p_lt_005_count": 0,
+      "critical_n5_caveat": "At n=5 prompts (32K runs), the minimum possible two-sided exact sign-test p-value is 2/2^5 = 0.0625 (>0.05), so unadjusted bootstrap CIs on n=5 CANNOT be interpreted as multiplicity-controlled confirmatory hypothesis tests. Pass 3 P5 targets n>=100 prompts."
+    },
+    "key_cast_vs_output_error_rows": [
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 5,
+        "mean_delta_kl": -0.005613,
+        "boot_ci95": [
+          -0.049167,
+          0.035557
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.243,
+        "exact_sign_test_p": 1.0,
+        "wins": "2/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.001347,
+        "boot_ci95": [
+          -0.006985,
+          0.009785
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.295,
+        "exact_sign_test_p": 1.0,
+        "wins": "5/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000165,
+        "boot_ci95": [
+          -0.001781,
+          0.002074
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.169,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": -0.007338,
+        "boot_ci95": [
+          -0.022866,
+          0.000735
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.956,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 5,
+        "mean_delta_kl": 0.000569,
+        "boot_ci95": [
+          0.000105,
+          0.001145
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": 1.901,
+        "exact_sign_test_p": 0.0625,
+        "wins": "0/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000174,
+        "boot_ci95": [
+          3e-05,
+          0.000348
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": 2.01,
+        "exact_sign_test_p": 0.17969,
+        "wins": "2/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": -0.000578,
+        "boot_ci95": [
+          -0.001676,
+          2e-05
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.072,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000151,
+        "boot_ci95": [
+          -6.2e-05,
+          0.000457
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 1.054,
+        "exact_sign_test_p": 0.10938,
+        "wins": "2/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      }
+    ],
+    "key_cast_vs_2bit_rows": [
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": 0.031051,
+        "boot_ci95": [
+          -0.030842,
+          0.123741
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.687,
+        "exact_sign_test_p": 1.0,
+        "wins": "3/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.021268,
+        "boot_ci95": [
+          -0.05163,
+          0.005976
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.364,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.04047,
+        "boot_ci95": [
+          -0.066554,
+          -0.017726
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.092,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.027557,
+        "boot_ci95": [
+          -0.043963,
+          -0.011226
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.103,
+        "exact_sign_test_p": 0.02148,
+        "wins": "9/10",
+        "holm_sign_p_adj": 0.9666,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": -0.00767,
+        "boot_ci95": [
+          -0.023961,
+          0.004336
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.907,
+        "exact_sign_test_p": 1.0,
+        "wins": "3/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": 0.000172,
+        "boot_ci95": [
+          -0.000945,
+          0.001735
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.229,
+        "exact_sign_test_p": 0.34375,
+        "wins": "7/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.000912,
+        "boot_ci95": [
+          -0.001561,
+          -0.000392
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.785,
+        "exact_sign_test_p": 0.02148,
+        "wins": "9/10",
+        "holm_sign_p_adj": 0.9666,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -8e-06,
+        "boot_ci95": [
+          -0.0004,
+          0.00061
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.027,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      }
+    ],
+    "all_sig_rows": [
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": 1.7e-05,
+        "boot_ci95": [
+          -0.001267,
+          0.001302
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.024,
+        "exact_sign_test_p": 1.0,
+        "wins": "2/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.000116,
+        "boot_ci95": [
+          -0.001273,
+          0.000665
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.201,
+        "exact_sign_test_p": 1.0,
+        "wins": "2/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": 0.000159,
+        "boot_ci95": [
+          -0.001695,
+          0.001938
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.165,
+        "exact_sign_test_p": 0.375,
+        "wins": "1/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.042147,
+        "boot_ci95": [
+          -0.075113,
+          -0.013849
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.381,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.079359,
+        "boot_ci95": [
+          -0.142536,
+          -0.021394
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.273,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 5,
+        "mean_delta_kl": -0.005613,
+        "boot_ci95": [
+          -0.049167,
+          0.035557
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.243,
+        "exact_sign_test_p": 1.0,
+        "wins": "2/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": 0.031051,
+        "boot_ci95": [
+          -0.030842,
+          0.123741
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.687,
+        "exact_sign_test_p": 1.0,
+        "wins": "3/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_32768_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": -0.063233,
+        "boot_ci95": [
+          -0.099661,
+          -0.028127
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.076,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": 0.001179,
+        "boot_ci95": [
+          -0.008021,
+          0.011462
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.224,
+        "exact_sign_test_p": 0.75391,
+        "wins": "6/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.001769,
+        "boot_ci95": [
+          -0.003149,
+          -0.000583
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.546,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.004893,
+        "boot_ci95": [
+          -0.008986,
+          -0.000774
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.184,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.131412,
+        "boot_ci95": [
+          -0.197741,
+          -0.070008
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.851,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.177423,
+        "boot_ci95": [
+          -0.280164,
+          -0.085304
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.347,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.001347,
+        "boot_ci95": [
+          -0.006985,
+          0.009785
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.295,
+        "exact_sign_test_p": 1.0,
+        "wins": "5/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.021268,
+        "boot_ci95": [
+          -0.05163,
+          0.005976
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.364,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.036079,
+        "boot_ci95": [
+          -0.060356,
+          -0.016113
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.009,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000119,
+        "boot_ci95": [
+          -0.004521,
+          0.004239
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.051,
+        "exact_sign_test_p": 1.0,
+        "wins": "5/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": 0.00063,
+        "boot_ci95": [
+          0.000124,
+          0.001151
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": 2.274,
+        "exact_sign_test_p": 0.10938,
+        "wins": "2/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.00167,
+        "boot_ci95": [
+          -0.004905,
+          0.000838
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.078,
+        "exact_sign_test_p": 0.34375,
+        "wins": "7/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.144345,
+        "boot_ci95": [
+          -0.227935,
+          -0.066255
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.263,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.145705,
+        "boot_ci95": [
+          -0.22984,
+          -0.066708
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.268,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000165,
+        "boot_ci95": [
+          -0.001781,
+          0.002074
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.169,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.04047,
+        "boot_ci95": [
+          -0.066554,
+          -0.017726
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.092,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_4096_k031",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.036079,
+        "boot_ci95": [
+          -0.060356,
+          -0.016113
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.009,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": 0.001461,
+        "boot_ci95": [
+          -0.002331,
+          0.00466
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.779,
+        "exact_sign_test_p": 0.02148,
+        "wins": "1/10",
+        "holm_sign_p_adj": 0.9666,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000913,
+        "boot_ci95": [
+          -0.002178,
+          0.000244
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.388,
+        "exact_sign_test_p": 0.75391,
+        "wins": "6/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000516,
+        "boot_ci95": [
+          -0.002467,
+          0.001514
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.477,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.081361,
+        "boot_ci95": [
+          -0.135421,
+          -0.030998
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.805,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.144015,
+        "boot_ci95": [
+          -0.252644,
+          -0.048598
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.564,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": -0.007338,
+        "boot_ci95": [
+          -0.022866,
+          0.000735
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.956,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.027557,
+        "boot_ci95": [
+          -0.043963,
+          -0.011226
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.103,
+        "exact_sign_test_p": 0.02148,
+        "wins": "9/10",
+        "holm_sign_p_adj": 0.9666,
+        "survives_holm_005": false
+      },
+      {
+        "run": "llama8b_8192_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.034273,
+        "boot_ci95": [
+          -0.047155,
+          -0.02054
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -4.797,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.00553,
+        "boot_ci95": [
+          -0.014837,
+          -0.000281
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.194,
+        "exact_sign_test_p": 0.375,
+        "wins": "4/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.000322,
+        "boot_ci95": [
+          -0.000737,
+          -3.2e-05
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.52,
+        "exact_sign_test_p": 0.375,
+        "wins": "4/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": 0.000444,
+        "boot_ci95": [
+          -0.000536,
+          0.002014
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.583,
+        "exact_sign_test_p": 1.0,
+        "wins": "3/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.027493,
+        "boot_ci95": [
+          -0.076801,
+          -0.001477
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.122,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 5,
+        "mean_delta_kl": -0.027037,
+        "boot_ci95": [
+          -0.07551,
+          -0.00154
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.122,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 5,
+        "mean_delta_kl": 0.000569,
+        "boot_ci95": [
+          0.000105,
+          0.001145
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": 1.901,
+        "exact_sign_test_p": 0.0625,
+        "wins": "0/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": -0.00767,
+        "boot_ci95": [
+          -0.023961,
+          0.004336
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.907,
+        "exact_sign_test_p": 1.0,
+        "wins": "3/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_32768_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 5,
+        "mean_delta_kl": -0.010331,
+        "boot_ci95": [
+          -0.025745,
+          -0.000895
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.368,
+        "exact_sign_test_p": 0.0625,
+        "wins": "5/5",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.005271,
+        "boot_ci95": [
+          -0.014653,
+          0.003122
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.075,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000577,
+        "boot_ci95": [
+          -0.001307,
+          3.8e-05
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.588,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.003558,
+        "boot_ci95": [
+          -0.008325,
+          0.000264
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.456,
+        "exact_sign_test_p": 1.0,
+        "wins": "5/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.032152,
+        "boot_ci95": [
+          -0.05623,
+          -0.00943
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.571,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.032803,
+        "boot_ci95": [
+          -0.056815,
+          -0.010571
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.633,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000174,
+        "boot_ci95": [
+          3e-05,
+          0.000348
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": 2.01,
+        "exact_sign_test_p": 0.17969,
+        "wins": "2/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": 0.000172,
+        "boot_ci95": [
+          -0.000945,
+          0.001735
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.229,
+        "exact_sign_test_p": 0.34375,
+        "wins": "7/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.000899,
+        "boot_ci95": [
+          -0.001556,
+          -0.000387
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.771,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000906,
+        "boot_ci95": [
+          -0.001983,
+          -0.000166
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.733,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000181,
+        "boot_ci95": [
+          -0.000721,
+          0.000164
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.704,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.00026,
+        "boot_ci95": [
+          -0.000561,
+          -2.3e-05
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -1.762,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.010358,
+        "boot_ci95": [
+          -0.018413,
+          -0.003487
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.527,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.010377,
+        "boot_ci95": [
+          -0.018435,
+          -0.003493
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.522,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": -0.000578,
+        "boot_ci95": [
+          -0.001676,
+          2e-05
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -1.072,
+        "exact_sign_test_p": 0.75391,
+        "wins": "4/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.000912,
+        "boot_ci95": [
+          -0.001561,
+          -0.000392
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.785,
+        "exact_sign_test_p": 0.02148,
+        "wins": "9/10",
+        "holm_sign_p_adj": 0.9666,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_4096_k031",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.000899,
+        "boot_ci95": [
+          -0.001556,
+          -0.000387
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -2.771,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "snapkv_cast_logpart - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000576,
+        "boot_ci95": [
+          -0.00213,
+          0.001052
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.684,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "snapkv_safe_conservative - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.000117,
+        "boot_ci95": [
+          -0.000357,
+          0.000104
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.943,
+        "exact_sign_test_p": 0.34375,
+        "wins": "7/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "snapkv_val_gated - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": 0.000155,
+        "boot_ci95": [
+          -0.000883,
+          0.001705
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 0.211,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "quant_4bit_snapkv_safe_cal - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.008244,
+        "boot_ci95": [
+          -0.013704,
+          -0.003967
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.112,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "cast_observability_alloc - snapkv_uncalibrated",
+        "n": 10,
+        "mean_delta_kl": -0.008287,
+        "boot_ci95": [
+          -0.013764,
+          -0.004018
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -3.129,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "cast_observability_alloc - output_error_alloc",
+        "n": 10,
+        "mean_delta_kl": 0.000151,
+        "boot_ci95": [
+          -6.2e-05,
+          0.000457
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": 1.054,
+        "exact_sign_test_p": 0.10938,
+        "wins": "2/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "cast_observability_alloc - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -8e-06,
+        "boot_ci95": [
+          -0.0004,
+          0.00061
+        ],
+        "boot_unadjusted_sig": false,
+        "t_stat": -0.027,
+        "exact_sign_test_p": 0.10938,
+        "wins": "8/10",
+        "holm_sign_p_adj": 1.0,
+        "survives_holm_005": false
+      },
+      {
+        "run": "qwen7b_8192_k020",
+        "comparison": "mixed_k4v2_kv - quant_2bit_kv",
+        "n": 10,
+        "mean_delta_kl": -0.000423,
+        "boot_ci95": [
+          -0.000573,
+          -0.00029
+        ],
+        "boot_unadjusted_sig": true,
+        "t_stat": -5.486,
+        "exact_sign_test_p": 0.00195,
+        "wins": "10/10",
+        "holm_sign_p_adj": 0.1248,
+        "survives_holm_005": false
+      }
+    ]
+  },
+  "p0_2_rope_causal_gqa_and_storage_audit": {
+    "full_kv_logical_rope_parity_max_abs_err": 2.384185791015625e-07,
+    "compressed_logical_seq_len_before": 96,
+    "compressed_physical_slots_before": 24,
+    "compressed_logical_seq_len_after_1tok": 97,
+    "compressed_physical_slots_after_1tok": 25,
+    "gqa_4to1_shared_kv_shape_verified": true,
+    "pass2_quant_4bit_working_kv_bytes_allocated": 49152,
+    "pass2_quant_4bit_estimated_packed_bytes": 17536,
+    "pass2_live_storage_finding": "CRITICAL AUDIT FINDING: In Pass 2 `WeightedKVCache`, `quant_4bit_kv` / `quant_2bit_kv` / `mixed_k4v2_kv` / `cast_observability_alloc` packed into uint8 during compression then immediately unpacked back to dense BF16 in VRAM. Pass 2 `retained_byte_ratio` reported `packed_logical_bytes`, whereas actual GPU `pytorch_working_kv_bytes` remained expanded. Pass 3 P2 replaces this with a physically packed uint8+overlay GPU cache."
+  },
+  "p0_3_split_disjointness_audit": {
+    "counts": {
+      "calibration": 10,
+      "validation": 10,
+      "test": 10
+    },
+    "doc_id_overlaps": {
+      "cal_val": 0,
+      "cal_test": 0,
+      "val_test": 0
+    },
+    "expected_answer_overlaps": {
+      "cal_val": 0,
+      "cal_test": 0,
+      "val_test": 0
+    },
+    "strictly_disjoint": true
+  },
+  "p0_4_finite_horizon_scope_audit": {
+    "connected_domain_exactness": "Exact ONLY for the specified admissible connected key domain K_adm where single-token suffix scores sweep [w_min(q), w_max(q)] continuously; NOT established as equivalent to the discrete set of realizable future LLM key states generated by a pretrained vocabulary + RoPE.",
+    "label_correction_applied": true
+  },
+  "p0_5_mckp_optimality_audit": {
+    "counterexample_1_lp_dominated_interior": {
+      "description": "LP-dominated interior candidate (3, 5.1) on Head 0 is dropped by lower convex hull yet strictly optimal for discrete MCKP at B=5.",
+      "lp_lower_bound": 11.66667,
+      "hull_greedy_risk": 19.0,
+      "hull_greedy_bytes": 2,
+      "exact_dp_risk": 14.1,
+      "exact_dp_bytes": 5,
+      "exact_dp_choices": [
+        "h0_mid_lp_dom",
+        "h1_high"
+      ],
+      "greedy_suboptimality_gap_pct": 34.75
+    },
+    "counterexample_2_hull_boundary_packing": {
+      "description": "All candidates lie on lower convex hulls, yet greedy picks slope-2.0 item (4 bytes) leaving 2 unusable bytes instead of two slope-1.97 items (3+3=6 bytes).",
+      "lp_lower_bound": 18.06667,
+      "hull_greedy_risk": 22.0,
+      "exact_dp_risk": 18.2,
+      "exact_dp_choices": [
+        "h0_0",
+        "h1_1",
+        "h2_1"
+      ],
+      "greedy_suboptimality_gap_pct": 20.88
+    },
+    "medium_scale_synthetic_benchmarks": [
+      {
+        "n_heads": 24,
+        "budget_frac": 0.2,
+        "lp_lower_bound": 11.87121,
+        "exact_dp_risk": 11.91004,
+        "hull_greedy_risk": 11.91004,
+        "greedy_vs_exact_gap_pct": 0.0,
+        "integrality_gap_pct": 0.3271,
+        "dp_exact": true,
+        "dp_peak_states": 173,
+        "greedy_ms": 0.215,
+        "dp_ms": 4.282,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 24,
+        "budget_frac": 0.25,
+        "lp_lower_bound": 7.14788,
+        "exact_dp_risk": 7.168,
+        "hull_greedy_risk": 7.20388,
+        "greedy_vs_exact_gap_pct": 0.5006,
+        "integrality_gap_pct": 0.2814,
+        "dp_exact": true,
+        "dp_peak_states": 281,
+        "greedy_ms": 0.26,
+        "dp_ms": 6.597,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 24,
+        "budget_frac": 0.31,
+        "lp_lower_bound": 3.54917,
+        "exact_dp_risk": 3.56245,
+        "hull_greedy_risk": 3.56314,
+        "greedy_vs_exact_gap_pct": 0.0194,
+        "integrality_gap_pct": 0.3744,
+        "dp_exact": true,
+        "dp_peak_states": 418,
+        "greedy_ms": 0.305,
+        "dp_ms": 8.921,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 32,
+        "budget_frac": 0.2,
+        "lp_lower_bound": 13.85239,
+        "exact_dp_risk": 13.85239,
+        "hull_greedy_risk": 13.85239,
+        "greedy_vs_exact_gap_pct": -0.0,
+        "integrality_gap_pct": 0.0,
+        "dp_exact": true,
+        "dp_peak_states": 258,
+        "greedy_ms": 0.305,
+        "dp_ms": 9.646,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 32,
+        "budget_frac": 0.25,
+        "lp_lower_bound": 7.99711,
+        "exact_dp_risk": 8.01099,
+        "hull_greedy_risk": 8.01099,
+        "greedy_vs_exact_gap_pct": -0.0,
+        "integrality_gap_pct": 0.1736,
+        "dp_exact": true,
+        "dp_peak_states": 415,
+        "greedy_ms": 0.402,
+        "dp_ms": 15.309,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 32,
+        "budget_frac": 0.31,
+        "lp_lower_bound": 3.99632,
+        "exact_dp_risk": 4.01178,
+        "hull_greedy_risk": 4.02557,
+        "greedy_vs_exact_gap_pct": 0.3438,
+        "integrality_gap_pct": 0.3868,
+        "dp_exact": true,
+        "dp_peak_states": 596,
+        "greedy_ms": 0.516,
+        "dp_ms": 19.129,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 64,
+        "budget_frac": 0.2,
+        "lp_lower_bound": 28.44119,
+        "exact_dp_risk": 28.44385,
+        "hull_greedy_risk": 28.50329,
+        "greedy_vs_exact_gap_pct": 0.209,
+        "integrality_gap_pct": 0.0093,
+        "dp_exact": true,
+        "dp_peak_states": 557,
+        "greedy_ms": 1.055,
+        "dp_ms": 54.016,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 64,
+        "budget_frac": 0.25,
+        "lp_lower_bound": 16.74921,
+        "exact_dp_risk": 16.75462,
+        "hull_greedy_risk": 16.79373,
+        "greedy_vs_exact_gap_pct": 0.2334,
+        "integrality_gap_pct": 0.0323,
+        "dp_exact": true,
+        "dp_peak_states": 873,
+        "greedy_ms": 1.431,
+        "dp_ms": 76.226,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      },
+      {
+        "n_heads": 64,
+        "budget_frac": 0.31,
+        "lp_lower_bound": 8.08744,
+        "exact_dp_risk": 8.08978,
+        "hull_greedy_risk": 8.11318,
+        "greedy_vs_exact_gap_pct": 0.2892,
+        "integrality_gap_pct": 0.0289,
+        "dp_exact": true,
+        "dp_peak_states": 1249,
+        "greedy_ms": 1.837,
+        "dp_ms": 91.948,
+        "budget_feasible_exact": true,
+        "budget_feasible_greedy": true
+      }
+    ],
+    "real_pass2_7b8b_head_profile_benchmarks": [],
+    "conclusion": "Lower-convex-hull marginal-slope greedy is exact ONLY for the continuous LP relaxation (LMCKP). For discrete MCKP it is an approximation that can suffer >20% worst-case suboptimality on small instances, though on 24-64 head real/realistic instances its empirical optimality gap is small (<2%) and exact Pareto-pruned DP solves discrete MCKP to certified optimality in milliseconds."
+  }
+}

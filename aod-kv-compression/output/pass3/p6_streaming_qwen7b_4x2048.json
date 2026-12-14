@@ -1,0 +1,362 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "n_blocks": 4,
+  "tokens_per_block": 2048,
+  "total_stream_tokens": 8192,
+  "target_byte_ratio": 0.25,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "elapsed_sec": 49.2,
+  "policies": {
+    "full_kv": {
+      "mode": "full_kv",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 0,
+      "final_physical_byte_ratio": 1.0,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 0.0,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079\n\nCHECKPOINT RECORD: The verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 0,
+          "sealed_len": 0,
+          "persistent_byte_ratio": 1.0,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 0.0
+        }
+      ],
+      "final_last_logits_norm": 1058.662,
+      "final_step_kl_vs_full": 0.0
+    },
+    "one_shot_cast": {
+      "mode": "one_shot_cast",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.25,
+      "cumulative_max_tau_cert": 1.09234,
+      "total_maintenance_ms": 2418.76,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079\n\nThe security code is extracted directly from the"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 8144,
+          "persistent_byte_ratio": 0.25,
+          "cumulative_max_tau_cert": 1.09234,
+          "maintenance_ms": 2418.76
+        }
+      ],
+      "final_last_logits_norm": 1058.662,
+      "final_step_kl_vs_full": 0.0
+    },
+    "streaming_single_seal_cast": {
+      "mode": "streaming_single_seal_cast",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 4,
+      "final_physical_byte_ratio": 0.2544,
+      "cumulative_max_tau_cert": 1.39415,
+      "total_maintenance_ms": 5820.0,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616\n\nThe security code is extracted directly from the"
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079\n\nThe security code is extracted directly from the"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 2000,
+          "total_logical_len": 2048,
+          "persistent_byte_ratio": 0.2676,
+          "cumulative_max_tau_cert": 0.93567,
+          "maintenance_ms": 1652.24
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 1.02115,
+          "maintenance_ms": 1425.07
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 6096,
+          "total_logical_len": 6144,
+          "persistent_byte_ratio": 0.2558,
+          "cumulative_max_tau_cert": 1.39415,
+          "maintenance_ms": 1376.99
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 1.39415,
+          "maintenance_ms": 1365.7
+        }
+      ],
+      "final_last_logits_norm": 1064.6193,
+      "final_step_kl_vs_full": 1.8e-05
+    },
+    "streaming_single_seal_out_err": {
+      "mode": "streaming_single_seal_out_err",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 4,
+      "final_physical_byte_ratio": 0.2544,
+      "cumulative_max_tau_cert": 1.82507,
+      "total_maintenance_ms": 5746.59,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616\n\nCHECKPOINT RECORD: The verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079\n\nThe security code is extracted directly from the"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 2000,
+          "total_logical_len": 2048,
+          "persistent_byte_ratio": 0.2676,
+          "cumulative_max_tau_cert": 1.64651,
+          "maintenance_ms": 1623.65
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 1.6508,
+          "maintenance_ms": 1393.17
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 6096,
+          "total_logical_len": 6144,
+          "persistent_byte_ratio": 0.2558,
+          "cumulative_max_tau_cert": 1.82507,
+          "maintenance_ms": 1380.46
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 1.82507,
+          "maintenance_ms": 1349.31
+        }
+      ],
+      "final_last_logits_norm": 1060.9495,
+      "final_step_kl_vs_full": 6.2e-05
+    },
+    "forbidden_requantize_control": {
+      "mode": "forbidden_requantize_control",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.1925,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 2113.33,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917\n\nThe question asks for the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616\n\nThe question asks for the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079\n\nThe task involved analyzing a series of records"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 2000,
+          "total_logical_len": 2048,
+          "persistent_byte_ratio": 0.2676,
+          "cumulative_max_tau_cert": 0.93567,
+          "maintenance_ms": 1615.04
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.1974,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 167.15
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 6096,
+          "total_logical_len": 6144,
+          "persistent_byte_ratio": 0.1941,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 158.23
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.1925,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 172.92
+        }
+      ],
+      "final_last_logits_norm": 1144.7859,
+      "final_step_kl_vs_full": 0.000368
+    }
+  }
+}

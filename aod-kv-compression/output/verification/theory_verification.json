@@ -1,0 +1,155 @@
+{
+  "seed": 20261207,
+  "workstream_a": {
+    "random_matrix_trials": 400,
+    "strict_dd_trials": 5,
+    "max_bound_to_rank_quad": 0.536738,
+    "max_bound_to_rank_diag": 0.882462,
+    "max_bound_to_rank_spec": 0.732624,
+    "tight_block_cases": 4,
+    "spread_refinement_checks": 12,
+    "l1_signed_rank_checks": 100,
+    "a2_boundary_alpha_half_sharpness": {
+      "exact_bounded_r1_gamma_sweep": [
+        {
+          "gamma": 0.0,
+          "theta": 0.0,
+          "R": 2,
+          "rank": 1
+        },
+        {
+          "gamma": 0.2,
+          "theta": 0.2027,
+          "R": 2,
+          "rank": 1
+        },
+        {
+          "gamma": 0.5,
+          "theta": 0.5493,
+          "R": 2,
+          "rank": 1
+        },
+        {
+          "gamma": 0.8,
+          "theta": 1.0986,
+          "R": 2,
+          "rank": 1
+        }
+      ],
+      "bounded_r4_k2_alpha_045": {
+        "rho": 3.2958,
+        "R_0.45": 8,
+        "exact_rank": 4,
+        "centered_witness": 0.468722,
+        "max_p_strictly_lt_half": 0.45
+      }
+    },
+    "a3_orthogonal": {
+      "d": 64,
+      "rho": 6.0,
+      "alpha": 0.5,
+      "R_alpha": 64
+    },
+    "a3_low_coherence": {
+      "d": 32,
+      "m": 128,
+      "mu_emp": 0.625,
+      "rho": 10.0382,
+      "alpha": 0.25,
+      "min_diag": 0.9404,
+      "R_alpha": 128
+    },
+    "a3_high_selectivity_rank2_counterexample": {
+      "L": 500,
+      "rho": 12.0,
+      "single_query_selectivity": 0.996943,
+      "exact_kernel_rank": 2
+    }
+  },
+  "workstream_b": {
+    "b1_merge_trials": 500,
+    "b1_max_exact_minus_bound": -0.0006021110397648743,
+    "b1_max_b1_minus_denom_box": -0.001577962242970972,
+    "b1_max_gain_over_maxlaw_factor": 12.519,
+    "b2_ellipsoid_support_exact": true,
+    "b2_delayed_needle_counterexample": {
+      "hist_weight": 6.150362678217293e-09,
+      "future_weight": 0.993899,
+      "eviction_output_error": 1.987799
+    },
+    "b3_taylor_checks": 60,
+    "b3_max_rel_to_bound_ratio": 14.133633,
+    "b4_calibration_checks": 200,
+    "b4_sampled_cal_worsens_counterexample": {
+      "uncalibrated_tau": 1.0,
+      "sampled_calibrated_tau": 1.1
+    },
+    "b4_dyadic_schedule_sum_for_tau_0.1": 0.099939
+  },
+  "workstream_c": {
+    "c1_thompson_closed_form_trials": 120,
+    "c1_max_err_vs_ball_sampling": 1.9984014443252818e-15,
+    "c2_dH_direct_trials": 100,
+    "c2_flat_plateau_cases_solved": 90,
+    "c2_max_gap_above_brute_grid": 1.0036416142611415e-13,
+    "c2_quasiconvexity_violations": 0,
+    "c3_safe_monotonicity_trials": 400,
+    "c3_pointwise_violations": 0,
+    "c3_fixed_suffix_counterexample": {
+      "err_c1": 0.416667,
+      "err_c2_exact_mass": 0.666667
+    },
+    "pub2_scalar_hidden_mass_example": {
+      "e0": 0.0,
+      "post_append_err": 1.038462
+    },
+    "pub2_calib_edge_cases_passed": true,
+    "pub2_geom_mean_not_phi_maximizer": {
+      "phi_at_0": 1.8,
+      "phi_at_sqrt_DD": 1.4195
+    },
+    "pub2_5pt_grid_vs_dense_min_ratio": 0.95177,
+    "pub2_5pt_grid_vs_dense_mean_ratio": 0.99327
+  },
+  "workstream_d_quant": {
+    "d1_cert_trials": 200,
+    "d1_cert_violations": 0,
+    "d1_max_actual_to_cert_ratio": 0.53073,
+    "d1_exact_sharpness_witness": {
+      "expected": 0.371564,
+      "actual": 0.371564
+    },
+    "d2_biased_residual_cert_reduction": {
+      "uncorrected_tau_cert": 0.9666,
+      "cB_corrected_tau_cert": 0.1328
+    },
+    "d3a_contrib_weighted_trials": 300,
+    "d3a_decoded_violations": 0,
+    "d3a_exact_weight_violations": 0,
+    "d3a_max_tightening_over_d1": 14.99,
+    "d3a_closed_form_vs_sphere_mc_max_gap": 0.01008,
+    "d3b_frozen_sandwich_violations": 0,
+    "pub1_pointwise_min_cert_trials": 800,
+    "pub1_pointwise_min_violations": 0,
+    "pub1_strictly_better_than_maxweight_count": 800,
+    "pub1_maxweight_over_pmin_max_ratio": 1.537,
+    "pub1_maxweight_exceeds_d1_witness": {
+      "t_const": 0.5,
+      "b_true_and_dec": 0.5,
+      "b_maxweight": 0.592003
+    },
+    "pub1_exact_weight_modularity_max_drift": 5.551115123125783e-16,
+    "pub1_mean_vs_minimax_protection_witness": {
+      "mean_greedy_worst_q": 0.8,
+      "minimax_opt_worst_q": 0.55
+    },
+    "pub2_supremum_nonstrictness_witness": {
+      "q1_pmin": 0.2,
+      "q1_maxw": 0.303244,
+      "sup_pmin": 1.0,
+      "sup_maxw": 1.0
+    },
+    "bit_pack_roundtrip_checks": 8
+  },
+  "status": "ALL_PASSED"
+}

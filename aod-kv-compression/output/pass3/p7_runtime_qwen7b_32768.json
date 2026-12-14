@@ -1,0 +1,308 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "seq_len": 32768,
+  "target_byte_ratio": 0.25,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "dtype": "bfloat16",
+  "offline_calibration_ms_separate": 22095.56,
+  "measured_gen_lens": [
+    128,
+    512
+  ],
+  "elapsed_sec": 404.12,
+  "policies": {
+    "full_kv": {
+      "policy": "full_kv",
+      "physical_persistent_bytes": 1908465664,
+      "physical_persistent_mb": 1820.05,
+      "physical_byte_ratio": 1.0,
+      "transient_single_layer_mb": 0.0,
+      "cuda_live_cache_delta_mb": 1792.29,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 16386.7,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 13953.35,
+      "profile_ms": 0.0,
+      "pack_ms": 0.0,
+      "total_compression_ms": 0.0,
+      "ttft_ms": 13953.63,
+      "tpot_ms_mean": 30.019,
+      "tpot_ms_p50": 30.027,
+      "dequant_ms_per_tok": 0.0,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 17798.66,
+        "G_512_measured_wall_ms": 29355.62
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 17796.12,
+        "G_512_projected_ms": 29323.58,
+        "G_2048_projected_ms": 75433.4
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 2,
+        "projected_aggregate_tok_per_sec_at_max_batch": 66.6
+      },
+      "rep_counts": {},
+      "capacity_multiplier_vs_full": 1.0,
+      "projected_e2e_speedup_G2048": 1.0
+    },
+    "uniform_k4v2": {
+      "policy": "uniform_k4v2",
+      "physical_persistent_bytes": 501935616,
+      "physical_persistent_mb": 478.68,
+      "physical_byte_ratio": 0.2515,
+      "transient_single_layer_mb": 128.88,
+      "cuda_live_cache_delta_mb": 450.92,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 15141.7,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 13984.89,
+      "profile_ms": 0.09,
+      "pack_ms": 168.29,
+      "total_compression_ms": 168.37,
+      "ttft_ms": 14153.8,
+      "tpot_ms_mean": 101.862,
+      "tpot_ms_p50": 101.864,
+      "dequant_ms_per_tok": 61.114,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 27189.27,
+        "G_512_measured_wall_ms": 66338.97
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 27192.13,
+        "G_512_projected_ms": 66307.1,
+        "G_2048_projected_ms": 222766.99
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 10,
+        "projected_aggregate_tok_per_sec_at_max_batch": 98.2
+      },
+      "rep_counts": {
+        "mixed_k4v2": 112
+      },
+      "capacity_multiplier_vs_full": 5.0,
+      "projected_e2e_speedup_G2048": 0.339
+    },
+    "uniform_4bit": {
+      "policy": "uniform_4bit",
+      "physical_persistent_bytes": 619146752,
+      "physical_persistent_mb": 590.46,
+      "physical_byte_ratio": 0.3138,
+      "transient_single_layer_mb": 128.88,
+      "cuda_live_cache_delta_mb": 562.7,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 15253.4,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 14006.17,
+      "profile_ms": 0.09,
+      "pack_ms": 160.14,
+      "total_compression_ms": 160.23,
+      "ttft_ms": 14166.95,
+      "tpot_ms_mean": 100.023,
+      "tpot_ms_p50": 100.029,
+      "dequant_ms_per_tok": 50.263,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 26972.42,
+        "G_512_measured_wall_ms": 65410.49
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 26969.96,
+        "G_512_projected_ms": 65378.98,
+        "G_2048_projected_ms": 219015.04
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 8,
+        "projected_aggregate_tok_per_sec_at_max_batch": 80.0
+      },
+      "rep_counts": {
+        "quant_4bit": 112
+      },
+      "capacity_multiplier_vs_full": 4.0,
+      "projected_e2e_speedup_G2048": 0.344
+    },
+    "alloc_cast_offline_cached": {
+      "policy": "alloc_cast_offline_cached",
+      "physical_persistent_bytes": 499062656,
+      "physical_persistent_mb": 475.94,
+      "physical_byte_ratio": 0.2499,
+      "transient_single_layer_mb": 128.88,
+      "cuda_live_cache_delta_mb": 448.2,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 15138.9,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 14025.38,
+      "profile_ms": 10.55,
+      "pack_ms": 172.09,
+      "total_compression_ms": 182.63,
+      "ttft_ms": 14208.73,
+      "tpot_ms_mean": 103.493,
+      "tpot_ms_p50": 103.495,
+      "dequant_ms_per_tok": 60.336,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 27463.26,
+        "G_512_measured_wall_ms": 67230.56
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 27455.82,
+        "G_512_projected_ms": 67197.07,
+        "G_2048_projected_ms": 226162.07
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 10,
+        "projected_aggregate_tok_per_sec_at_max_batch": 96.6
+      },
+      "rep_counts": {
+        "quant_2bit_prot": 40,
+        "quant_2bit": 3,
+        "mixed_k4v2_prot": 46,
+        "quant_4bit_prot": 22,
+        "quant_4bit": 1
+      },
+      "capacity_multiplier_vs_full": 5.0,
+      "projected_e2e_speedup_G2048": 0.334
+    },
+    "alloc_cast_offline_plus_online_prot": {
+      "policy": "alloc_cast_offline_plus_online_prot",
+      "physical_persistent_bytes": 499062656,
+      "physical_persistent_mb": 475.94,
+      "physical_byte_ratio": 0.2499,
+      "transient_single_layer_mb": 128.88,
+      "cuda_live_cache_delta_mb": 448.2,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 15138.9,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 14025.66,
+      "profile_ms": 847.3,
+      "pack_ms": 170.05,
+      "total_compression_ms": 1017.35,
+      "ttft_ms": 15043.72,
+      "tpot_ms_mean": 103.958,
+      "tpot_ms_p50": 103.542,
+      "dequant_ms_per_tok": 60.514,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 28297.89,
+        "G_512_measured_wall_ms": 68303.6
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 28350.3,
+        "G_512_projected_ms": 68270.06,
+        "G_2048_projected_ms": 227949.11
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 10,
+        "projected_aggregate_tok_per_sec_at_max_batch": 96.2
+      },
+      "rep_counts": {
+        "quant_2bit_prot": 40,
+        "quant_2bit": 3,
+        "mixed_k4v2_prot": 46,
+        "quant_4bit_prot": 22,
+        "quant_4bit": 1
+      },
+      "capacity_multiplier_vs_full": 5.0,
+      "projected_e2e_speedup_G2048": 0.331
+    },
+    "alloc_cast_online_vectorized": {
+      "policy": "alloc_cast_online_vectorized",
+      "physical_persistent_bytes": 499062656,
+      "physical_persistent_mb": 475.94,
+      "physical_byte_ratio": 0.2499,
+      "transient_single_layer_mb": 128.88,
+      "cuda_live_cache_delta_mb": 448.2,
+      "peak_prefill_device_mb": 17086.2,
+      "peak_decode_device_mb": 15138.9,
+      "verified_sdpa_backend": "flash_attention",
+      "sdpa_profiler_events": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward",
+        "void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 6, true>(pytorch_flash::Flash_fwd_params)"
+      ],
+      "prefill_ms": 14025.84,
+      "profile_ms": 7841.96,
+      "pack_ms": 182.39,
+      "total_compression_ms": 8024.35,
+      "ttft_ms": 22051.13,
+      "tpot_ms_mean": 103.542,
+      "tpot_ms_p50": 103.538,
+      "dequant_ms_per_tok": 60.555,
+      "measured_wall_clock_e2e": {
+        "G_128_measured_wall_ms": 35313.63,
+        "G_512_measured_wall_ms": 75096.7
+      },
+      "projected_e2e": {
+        "G_128_projected_ms": 35304.53,
+        "G_512_projected_ms": 75064.71,
+        "G_2048_projected_ms": 234105.43
+      },
+      "serving_capacity_estimate": {
+        "device_total_vram_mb": 24115.2,
+        "model_base_alloc_mb": 14534.0,
+        "available_kv_vram_mb": 5151.4,
+        "max_sustainable_batch_size": 10,
+        "projected_aggregate_tok_per_sec_at_max_batch": 96.6
+      },
+      "rep_counts": {
+        "quant_2bit_prot": 40,
+        "quant_2bit": 3,
+        "mixed_k4v2_prot": 46,
+        "quant_4bit_prot": 22,
+        "quant_4bit": 1
+      },
+      "capacity_multiplier_vs_full": 5.0,
+      "projected_e2e_speedup_G2048": 0.322
+    }
+  }
+}

@@ -1,0 +1,2406 @@
+{
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "seed": 20261210,
+  "device": "cuda",
+  "retrieval_audit": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "max_length": 4096,
+    "dtype": "bfloat16",
+    "n_tasks": 10,
+    "all_prompt_guards_passed": true,
+    "overall_full_kv_em": 0.8,
+    "overall_full_kv_f1": 0.8,
+    "per_category_em": {
+      "retrieval": 1.0,
+      "qa": 1.0,
+      "code": 1.0,
+      "reasoning": 0.5,
+      "multi_turn": 0.5
+    },
+    "records": [
+      {
+        "doc_id": "test_retrieval_4096tok_1",
+        "category": "retrieval",
+        "token_len": 4093,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "13.03 Hz",
+        "generated_text": "13.03 Hz",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1321.2
+      },
+      {
+        "doc_id": "test_qa_4096tok_1",
+        "category": "qa",
+        "token_len": 3866,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "$78.5 million",
+        "generated_text": "$78.5 million.",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1133.0
+      },
+      {
+        "doc_id": "test_code_4096tok_1",
+        "category": "code",
+        "token_len": 4092,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "0xDE2CCD",
+        "generated_text": "0xDE2CCD",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1124.3
+      },
+      {
+        "doc_id": "test_reasoning_4096tok_1",
+        "category": "reasoning",
+        "token_len": 3963,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "CLU-TST-037",
+        "generated_text": "CLU-TST-037",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1111.4
+      },
+      {
+        "doc_id": "test_multiturn_4096tok_1",
+        "category": "multi_turn",
+        "token_len": 4016,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "SKU-22012",
+        "generated_text": "SKU-22012",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1089.8
+      },
+      {
+        "doc_id": "test_retrieval_4096tok_2",
+        "category": "retrieval",
+        "token_len": 4093,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "18.84 Hz",
+        "generated_text": "18.84 Hz.",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1126.4
+      },
+      {
+        "doc_id": "test_qa_4096tok_2",
+        "category": "qa",
+        "token_len": 3866,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "$78.3 million",
+        "generated_text": "$78.3 million.",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1136.9
+      },
+      {
+        "doc_id": "test_code_4096tok_2",
+        "category": "code",
+        "token_len": 4092,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "0xD763AD",
+        "generated_text": "0xD763AD",
+        "exact_match": true,
+        "token_f1": 1.0,
+        "gen_ms": 1095.4
+      },
+      {
+        "doc_id": "test_reasoning_4096tok_2",
+        "category": "reasoning",
+        "token_len": 3963,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "CLU-TST-015",
+        "generated_text": "CLU-TST-037",
+        "exact_match": false,
+        "token_f1": 0.0,
+        "gen_ms": 1114.7
+      },
+      {
+        "doc_id": "test_multiturn_4096tok_2",
+        "category": "multi_turn",
+        "token_len": 4016,
+        "used_chat_template": true,
+        "answer_in_context": true,
+        "question_preserved": true,
+        "chat_boundaries_preserved": true,
+        "expected_answer": "SKU-70100",
+        "generated_text": "70100",
+        "exact_match": false,
+        "token_f1": 0.0,
+        "gen_ms": 1029.5
+      }
+    ]
+  },
+  "sensitivity_audit": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "max_length": 1024,
+    "device": "cuda",
+    "dtypes_tested": [
+      "bfloat16",
+      "float16",
+      "float32"
+    ],
+    "n_directions": 8,
+    "by_dtype": {
+      "bfloat16": {
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "sub_ulp_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.5625,
+          "clean_greedy_margin_p50": 2.75,
+          "clean_greedy_margin_min": 0.125,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 2.88058,
+              "empirical_w_l2": 146.94891,
+              "empirical_w_linf_min_eps_ratio": 311.21719,
+              "ulp_intercept_linf": 0.29906,
+              "linearity_r2": 0.9809,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.311217,
+                  "logit_linf_std": 0.016595,
+                  "logit_linf_structured_dir": 0.333771,
+                  "logit_l2_mean": 19.933201,
+                  "kl_mean": 0.0007558,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.10156,
+                  "downstream_dK_per_eps": 377.0636,
+                  "downstream_dV_per_eps": 187.4926
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.316496,
+                  "logit_linf_std": 0.017628,
+                  "logit_linf_structured_dir": 0.351913,
+                  "logit_l2_mean": 20.891979,
+                  "kl_mean": 0.0008577,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.07812,
+                  "downstream_dK_per_eps": 44.6279,
+                  "downstream_dV_per_eps": 19.9878
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.445174,
+                  "logit_linf_std": 0.014691,
+                  "logit_linf_structured_dir": 0.704041,
+                  "logit_l2_mean": 27.006994,
+                  "kl_mean": 0.0011391,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.21875,
+                  "downstream_dK_per_eps": 14.8956,
+                  "downstream_dV_per_eps": 5.5094
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.28978,
+              "empirical_w_l2": 17.69445,
+              "empirical_w_linf_min_eps_ratio": 305.22156,
+              "ulp_intercept_linf": 0.29973,
+              "linearity_r2": 0.623,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.305222,
+                  "logit_linf_std": 0.021421,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 19.579822,
+                  "kl_mean": 0.0007327,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 350.6653,
+                  "downstream_dV_per_eps": 182.483
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.296248,
+                  "logit_linf_std": 0.019184,
+                  "logit_linf_structured_dir": 0.299467,
+                  "logit_l2_mean": 19.661093,
+                  "kl_mean": 0.0006547,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 37.8359,
+                  "downstream_dV_per_eps": 19.0303
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.315387,
+                  "logit_linf_std": 0.021092,
+                  "logit_linf_structured_dir": 0.281158,
+                  "logit_l2_mean": 20.419689,
+                  "kl_mean": 0.0007507,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 9.3361,
+                  "downstream_dV_per_eps": 4.2702
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.0,
+              "empirical_w_l2": 0.0,
+              "empirical_w_linf_min_eps_ratio": 279.20723,
+              "ulp_intercept_linf": 0.27336,
+              "linearity_r2": 0.0176,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.279207,
+                  "logit_linf_std": 0.017793,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 18.156322,
+                  "kl_mean": 0.0005816,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 330.488,
+                  "downstream_dV_per_eps": 175.7165
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.265821,
+                  "logit_linf_std": 0.01839,
+                  "logit_linf_structured_dir": 0.284546,
+                  "logit_l2_mean": 17.734891,
+                  "kl_mean": 0.0005941,
+                  "greedy_flip_rate": 0.01562,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 35.0322,
+                  "downstream_dV_per_eps": 18.0712
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.272983,
+                  "logit_linf_std": 0.02143,
+                  "logit_linf_structured_dir": 0.292465,
+                  "logit_l2_mean": 17.684007,
+                  "kl_mean": 0.0005605,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 8.1105,
+                  "downstream_dV_per_eps": 4.0142
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.22181,
+              "empirical_w_l2": 13.21615,
+              "empirical_w_linf_min_eps_ratio": 205.22022,
+              "ulp_intercept_linf": 0.20225,
+              "linearity_r2": 0.7761,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.20522,
+                  "logit_linf_std": 0.012812,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 13.637441,
+                  "kl_mean": 0.000371,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 261.4624,
+                  "downstream_dV_per_eps": 129.8214
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.201094,
+                  "logit_linf_std": 0.014014,
+                  "logit_linf_structured_dir": 0.193848,
+                  "logit_l2_mean": 13.708908,
+                  "kl_mean": 0.0004066,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 28.6931,
+                  "downstream_dV_per_eps": 13.7388
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.213956,
+                  "logit_linf_std": 0.013774,
+                  "logit_linf_structured_dir": 0.219479,
+                  "logit_l2_mean": 14.268495,
+                  "kl_mean": 0.0004556,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 6.4713,
+                  "downstream_dV_per_eps": 3.0198
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.20771,
+              "empirical_w_l2": 12.08129,
+              "empirical_w_linf_min_eps_ratio": 147.89009,
+              "ulp_intercept_linf": 0.14932,
+              "linearity_r2": 0.8953,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.14789,
+                  "logit_linf_std": 0.003356,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 9.610958,
+                  "kl_mean": 0.0003369,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 194.8044,
+                  "downstream_dV_per_eps": 94.3194
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.153409,
+                  "logit_linf_std": 0.00701,
+                  "logit_linf_structured_dir": 0.147217,
+                  "logit_l2_mean": 9.773221,
+                  "kl_mean": 0.0003018,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 21.0414,
+                  "downstream_dV_per_eps": 10.118
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.159339,
+                  "logit_linf_std": 0.009969,
+                  "logit_linf_structured_dir": 0.167007,
+                  "logit_l2_mean": 10.221587,
+                  "kl_mean": 0.0003194,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 4.7685,
+                  "downstream_dV_per_eps": 2.2955
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.17664,
+              "empirical_w_l2": 31.27572,
+              "empirical_w_linf_min_eps_ratio": 73.24219,
+              "ulp_intercept_linf": 0.07915,
+              "linearity_r2": 0.3098,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.073242,
+                  "logit_linf_std": 0.007994,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 2.228624,
+                  "kl_mean": 2.54e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.088379,
+                  "logit_linf_std": 0.006459,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 3.109987,
+                  "kl_mean": 8.2e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.086616,
+                  "logit_linf_std": 0.005123,
+                  "logit_linf_structured_dir": 0.086426,
+                  "logit_l2_mean": 3.970082,
+                  "kl_mean": 0.0001446,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        },
+        "compression_scale_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.5625,
+          "clean_greedy_margin_p50": 2.75,
+          "clean_greedy_margin_min": 0.125,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 6.23756,
+              "empirical_w_l2": 351.98533,
+              "empirical_w_linf_min_eps_ratio": 6.70677,
+              "ulp_intercept_linf": -0.19623,
+              "linearity_r2": 0.9914,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.670677,
+                  "logit_linf_std": 0.07681,
+                  "logit_linf_structured_dir": 1.05426,
+                  "logit_l2_mean": 37.315773,
+                  "kl_mean": 0.0023759,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.36719,
+                  "downstream_dK_per_eps": 13.9144,
+                  "downstream_dV_per_eps": 4.2597
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 1.243103,
+                  "logit_linf_std": 0.114602,
+                  "logit_linf_structured_dir": 2.498199,
+                  "logit_l2_mean": 71.5728,
+                  "kl_mean": 0.0060376,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.55469,
+                  "downstream_dK_per_eps": 11.8422,
+                  "downstream_dV_per_eps": 3.4312
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 2.664968,
+                  "logit_linf_std": 0.279889,
+                  "logit_linf_structured_dir": 4.840118,
+                  "logit_l2_mean": 146.974054,
+                  "kl_mean": 0.0588053,
+                  "greedy_flip_rate": 0.04688,
+                  "per_step_margin_cert_violation_rate": 0.63281,
+                  "downstream_dK_per_eps": 11.2665,
+                  "downstream_dV_per_eps": 3.4445
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 6.175823,
+                  "logit_linf_std": 0.95901,
+                  "logit_linf_structured_dir": 12.558853,
+                  "logit_l2_mean": 348.944767,
+                  "kl_mean": 0.4864611,
+                  "greedy_flip_rate": 0.1875,
+                  "per_step_margin_cert_violation_rate": 0.78906,
+                  "downstream_dK_per_eps": 13.1557,
+                  "downstream_dV_per_eps": 4.1074
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 1.28856,
+              "empirical_w_l2": 67.91697,
+              "empirical_w_linf_min_eps_ratio": 3.62318,
+              "ulp_intercept_linf": 0.21583,
+              "linearity_r2": 0.9991,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.362318,
+                  "logit_linf_std": 0.037349,
+                  "logit_linf_structured_dir": 0.367676,
+                  "logit_l2_mean": 22.037015,
+                  "kl_mean": 0.0009394,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.125,
+                  "downstream_dK_per_eps": 6.053,
+                  "downstream_dV_per_eps": 2.5774
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.526629,
+                  "logit_linf_std": 0.08424,
+                  "logit_linf_structured_dir": 0.587402,
+                  "logit_l2_mean": 30.745885,
+                  "kl_mean": 0.0017331,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.23438,
+                  "downstream_dK_per_eps": 4.3123,
+                  "downstream_dV_per_eps": 1.6282
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.845398,
+                  "logit_linf_std": 0.056619,
+                  "logit_linf_structured_dir": 1.080933,
+                  "logit_l2_mean": 47.684958,
+                  "kl_mean": 0.003814,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.5,
+                  "downstream_dK_per_eps": 3.9207,
+                  "downstream_dV_per_eps": 1.3989
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 1.512827,
+                  "logit_linf_std": 0.111036,
+                  "logit_linf_structured_dir": 1.664978,
+                  "logit_l2_mean": 82.683657,
+                  "kl_mean": 0.0106044,
+                  "greedy_flip_rate": 0.03906,
+                  "per_step_margin_cert_violation_rate": 0.57031,
+                  "downstream_dK_per_eps": 3.724,
+                  "downstream_dV_per_eps": 1.291
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.77179,
+              "empirical_w_l2": 41.98169,
+              "empirical_w_linf_min_eps_ratio": 2.80329,
+              "ulp_intercept_linf": 0.19423,
+              "linearity_r2": 0.9978,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.280329,
+                  "logit_linf_std": 0.018853,
+                  "logit_linf_structured_dir": 0.329956,
+                  "logit_l2_mean": 18.576276,
+                  "kl_mean": 0.0006528,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 4.8737,
+                  "downstream_dV_per_eps": 2.3147
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.390366,
+                  "logit_linf_std": 0.032085,
+                  "logit_linf_structured_dir": 0.43335,
+                  "logit_l2_mean": 23.738493,
+                  "kl_mean": 0.0008694,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14062,
+                  "downstream_dK_per_eps": 3.1026,
+                  "downstream_dV_per_eps": 1.3971
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.559267,
+                  "logit_linf_std": 0.028223,
+                  "logit_linf_structured_dir": 0.662949,
+                  "logit_l2_mean": 32.195831,
+                  "kl_mean": 0.0016566,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.25781,
+                  "downstream_dK_per_eps": 2.6609,
+                  "downstream_dV_per_eps": 1.1513
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.974749,
+                  "logit_linf_std": 0.060294,
+                  "logit_linf_structured_dir": 1.148628,
+                  "logit_l2_mean": 56.132442,
+                  "kl_mean": 0.0057541,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.53906,
+                  "downstream_dK_per_eps": 2.5331,
+                  "downstream_dV_per_eps": 1.0767
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.68326,
+              "empirical_w_l2": 36.71957,
+              "empirical_w_linf_min_eps_ratio": 2.27046,
+              "ulp_intercept_linf": 0.14195,
+              "linearity_r2": 0.9968,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.227046,
+                  "logit_linf_std": 0.005721,
+                  "logit_linf_structured_dir": 0.216064,
+                  "logit_l2_mean": 14.775073,
+                  "kl_mean": 0.0006562,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 3.601,
+                  "downstream_dV_per_eps": 1.6914
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.303173,
+                  "logit_linf_std": 0.024292,
+                  "logit_linf_structured_dir": 0.306274,
+                  "logit_l2_mean": 18.973968,
+                  "kl_mean": 0.0007526,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 2.0257,
+                  "downstream_dV_per_eps": 0.9676
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.467798,
+                  "logit_linf_std": 0.037083,
+                  "logit_linf_structured_dir": 0.521179,
+                  "logit_l2_mean": 28.215306,
+                  "kl_mean": 0.0010836,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14844,
+                  "downstream_dK_per_eps": 1.5935,
+                  "downstream_dV_per_eps": 0.782
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.833826,
+                  "logit_linf_std": 0.081674,
+                  "logit_linf_structured_dir": 0.968018,
+                  "logit_l2_mean": 47.392202,
+                  "kl_mean": 0.0035865,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.42188,
+                  "downstream_dK_per_eps": 1.4547,
+                  "downstream_dV_per_eps": 0.7144
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.40731,
+              "empirical_w_l2": 23.39116,
+              "empirical_w_linf_min_eps_ratio": 1.63712,
+              "ulp_intercept_linf": 0.10774,
+              "linearity_r2": 0.9908,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.163712,
+                  "logit_linf_std": 0.004707,
+                  "logit_linf_structured_dir": 0.178223,
+                  "logit_l2_mean": 10.57406,
+                  "kl_mean": 0.0004047,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 2.6712,
+                  "downstream_dV_per_eps": 1.3003
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.203991,
+                  "logit_linf_std": 0.013661,
+                  "logit_linf_structured_dir": 0.221375,
+                  "logit_l2_mean": 13.179,
+                  "kl_mean": 0.000429,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 1.4367,
+                  "downstream_dV_per_eps": 0.7523
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.292302,
+                  "logit_linf_std": 0.016452,
+                  "logit_linf_structured_dir": 0.435059,
+                  "logit_l2_mean": 18.656862,
+                  "kl_mean": 0.0004994,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 1.0749,
+                  "downstream_dV_per_eps": 0.6022
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.524452,
+                  "logit_linf_std": 0.044617,
+                  "logit_linf_structured_dir": 0.786987,
+                  "logit_l2_mean": 31.357673,
+                  "kl_mean": 0.0009569,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.15625,
+                  "downstream_dK_per_eps": 0.9424,
+                  "downstream_dV_per_eps": 0.5521
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.19314,
+              "empirical_w_l2": 14.12867,
+              "empirical_w_linf_min_eps_ratio": 0.89874,
+              "ulp_intercept_linf": 0.06356,
+              "linearity_r2": 0.991,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.089874,
+                  "logit_linf_std": 0.007847,
+                  "logit_linf_structured_dir": 0.090088,
+                  "logit_l2_mean": 4.581601,
+                  "kl_mean": 0.0001754,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.109544,
+                  "logit_linf_std": 0.00499,
+                  "logit_linf_structured_dir": 0.127197,
+                  "logit_l2_mean": 6.221075,
+                  "kl_mean": 0.0001891,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.150978,
+                  "logit_linf_std": 0.00843,
+                  "logit_linf_structured_dir": 0.219421,
+                  "logit_l2_mean": 9.628551,
+                  "kl_mean": 0.0004162,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.261154,
+                  "logit_linf_std": 0.016604,
+                  "logit_linf_structured_dir": 0.423096,
+                  "logit_l2_mean": 17.149884,
+                  "kl_mean": 0.0005528,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        }
+      },
+      "float16": {
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "sub_ulp_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.float16",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.46094,
+          "clean_greedy_margin_p50": 2.8125,
+          "clean_greedy_margin_min": 0.14062,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 5.32014,
+              "empirical_w_l2": 279.32241,
+              "empirical_w_linf_min_eps_ratio": 53.60222,
+              "ulp_intercept_linf": 0.03767,
+              "linearity_r2": 0.9926,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.053602,
+                  "logit_linf_std": 0.007713,
+                  "logit_linf_structured_dir": 0.0569,
+                  "logit_l2_mean": 2.812683,
+                  "kl_mean": 2.04e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 56.8649,
+                  "downstream_dV_per_eps": 27.2825
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.077879,
+                  "logit_linf_std": 0.008178,
+                  "logit_linf_structured_dir": 0.128937,
+                  "logit_l2_mean": 4.26192,
+                  "kl_mean": 3.14e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 14.2676,
+                  "downstream_dV_per_eps": 4.7772
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.306067,
+                  "logit_linf_std": 0.029725,
+                  "logit_linf_structured_dir": 0.602089,
+                  "logit_l2_mean": 16.128643,
+                  "kl_mean": 0.0003544,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14844,
+                  "downstream_dK_per_eps": 11.3442,
+                  "downstream_dV_per_eps": 3.6502
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 1.36263,
+              "empirical_w_l2": 62.42893,
+              "empirical_w_linf_min_eps_ratio": 38.76126,
+              "ulp_intercept_linf": 0.03582,
+              "linearity_r2": 0.9975,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.038761,
+                  "logit_linf_std": 0.001788,
+                  "logit_linf_structured_dir": 0.037735,
+                  "logit_l2_mean": 2.411261,
+                  "kl_mean": 1.06e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 47.3518,
+                  "downstream_dV_per_eps": 24.117
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.047503,
+                  "logit_linf_std": 0.005732,
+                  "logit_linf_structured_dir": 0.042793,
+                  "logit_l2_mean": 2.716585,
+                  "kl_mean": 1.44e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 6.9449,
+                  "downstream_dV_per_eps": 3.0698
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.104303,
+                  "logit_linf_std": 0.015134,
+                  "logit_linf_structured_dir": 0.098145,
+                  "logit_l2_mean": 5.380923,
+                  "kl_mean": 4.76e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.02344,
+                  "downstream_dK_per_eps": 4.0549,
+                  "downstream_dV_per_eps": 1.5064
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.54232,
+              "empirical_w_l2": 30.68267,
+              "empirical_w_linf_min_eps_ratio": 35.27018,
+              "ulp_intercept_linf": 0.03382,
+              "linearity_r2": 0.9948,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.03527,
+                  "logit_linf_std": 0.001107,
+                  "logit_linf_structured_dir": 0.036255,
+                  "logit_l2_mean": 2.184919,
+                  "kl_mean": 1.2e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 44.0873,
+                  "downstream_dV_per_eps": 23.2576
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.038139,
+                  "logit_linf_std": 0.002383,
+                  "logit_linf_structured_dir": 0.039795,
+                  "logit_l2_mean": 2.284568,
+                  "kl_mean": 1.12e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 5.7271,
+                  "downstream_dV_per_eps": 2.8126
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.061143,
+                  "logit_linf_std": 0.002844,
+                  "logit_linf_structured_dir": 0.078579,
+                  "logit_l2_mean": 3.626894,
+                  "kl_mean": 2.05e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.7883,
+                  "downstream_dV_per_eps": 1.2214
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.4702,
+              "empirical_w_l2": 26.33594,
+              "empirical_w_linf_min_eps_ratio": 26.94273,
+              "ulp_intercept_linf": 0.02522,
+              "linearity_r2": 0.9868,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.026943,
+                  "logit_linf_std": 0.001224,
+                  "logit_linf_structured_dir": 0.02607,
+                  "logit_l2_mean": 1.675504,
+                  "kl_mean": 5.9e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 35.2985,
+                  "downstream_dV_per_eps": 17.6875
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.028385,
+                  "logit_linf_std": 0.001231,
+                  "logit_linf_structured_dir": 0.027969,
+                  "logit_l2_mean": 1.805997,
+                  "kl_mean": 7.6e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 4.2277,
+                  "downstream_dV_per_eps": 2.0405
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.049011,
+                  "logit_linf_std": 0.002661,
+                  "logit_linf_structured_dir": 0.062866,
+                  "logit_l2_mean": 2.928859,
+                  "kl_mean": 1.36e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.6751,
+                  "downstream_dV_per_eps": 0.8231
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.27845,
+              "empirical_w_l2": 15.51889,
+              "empirical_w_linf_min_eps_ratio": 19.454,
+              "ulp_intercept_linf": 0.01868,
+              "linearity_r2": 0.994,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.019454,
+                  "logit_linf_std": 0.001073,
+                  "logit_linf_structured_dir": 0.01828,
+                  "logit_l2_mean": 1.244152,
+                  "kl_mean": 5.1e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 25.5724,
+                  "downstream_dV_per_eps": 12.9363
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.020849,
+                  "logit_linf_std": 0.000783,
+                  "logit_linf_structured_dir": 0.022213,
+                  "logit_l2_mean": 1.312626,
+                  "kl_mean": 3.9e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 3.1079,
+                  "downstream_dV_per_eps": 1.5647
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.032711,
+                  "logit_linf_std": 0.002635,
+                  "logit_linf_structured_dir": 0.040665,
+                  "logit_l2_mean": 1.979779,
+                  "kl_mean": 7e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.142,
+                  "downstream_dV_per_eps": 0.6344
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.14073,
+              "empirical_w_l2": 12.31661,
+              "empirical_w_linf_min_eps_ratio": 9.76849,
+              "ulp_intercept_linf": 0.00977,
+              "linearity_r2": 0.9981,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.009768,
+                  "logit_linf_std": 0.000488,
+                  "logit_linf_structured_dir": 0.0,
+                  "logit_l2_mean": 0.455545,
+                  "kl_mean": 1.2e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.011354,
+                  "logit_linf_std": 0.0007,
+                  "logit_linf_structured_dir": 0.013306,
+                  "logit_l2_mean": 0.604605,
+                  "kl_mean": 2e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.016775,
+                  "logit_linf_std": 0.000883,
+                  "logit_linf_structured_dir": 0.023376,
+                  "logit_l2_mean": 1.072368,
+                  "kl_mean": 2.7e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        },
+        "compression_scale_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.float16",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.46094,
+          "clean_greedy_margin_p50": 2.8125,
+          "clean_greedy_margin_min": 0.14062,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 6.33232,
+              "empirical_w_l2": 356.99535,
+              "empirical_w_linf_min_eps_ratio": 5.46404,
+              "ulp_intercept_linf": -0.28266,
+              "linearity_r2": 0.9939,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.546404,
+                  "logit_linf_std": 0.049408,
+                  "logit_linf_structured_dir": 1.053579,
+                  "logit_l2_mean": 31.306245,
+                  "kl_mean": 0.0014271,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.23438,
+                  "downstream_dK_per_eps": 12.6792,
+                  "downstream_dV_per_eps": 3.6293
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 1.223335,
+                  "logit_linf_std": 0.111367,
+                  "logit_linf_structured_dir": 2.460449,
+                  "logit_l2_mean": 70.125113,
+                  "kl_mean": 0.0057395,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.5625,
+                  "downstream_dK_per_eps": 11.6503,
+                  "downstream_dV_per_eps": 3.3384
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 2.646618,
+                  "logit_linf_std": 0.288543,
+                  "logit_linf_structured_dir": 4.781332,
+                  "logit_l2_mean": 146.116615,
+                  "kl_mean": 0.0589904,
+                  "greedy_flip_rate": 0.04688,
+                  "per_step_margin_cert_violation_rate": 0.625,
+                  "downstream_dK_per_eps": 11.2048,
+                  "downstream_dV_per_eps": 3.4148
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 6.167782,
+                  "logit_linf_std": 0.987803,
+                  "logit_linf_structured_dir": 12.573013,
+                  "logit_l2_mean": 348.731037,
+                  "kl_mean": 0.4940041,
+                  "greedy_flip_rate": 0.1875,
+                  "per_step_margin_cert_violation_rate": 0.79688,
+                  "downstream_dK_per_eps": 13.1651,
+                  "downstream_dV_per_eps": 4.1095
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 1.41363,
+              "empirical_w_l2": 77.47909,
+              "empirical_w_linf_min_eps_ratio": 2.03833,
+              "ulp_intercept_linf": 0.06622,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.203833,
+                  "logit_linf_std": 0.030629,
+                  "logit_linf_structured_dir": 0.209717,
+                  "logit_l2_mean": 10.6441,
+                  "kl_mean": 0.000189,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.08594,
+                  "downstream_dK_per_eps": 4.0369,
+                  "downstream_dV_per_eps": 1.4995
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.425423,
+                  "logit_linf_std": 0.080461,
+                  "logit_linf_structured_dir": 0.530243,
+                  "logit_l2_mean": 22.734637,
+                  "kl_mean": 0.0009529,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.17188,
+                  "downstream_dK_per_eps": 3.8055,
+                  "downstream_dV_per_eps": 1.3578
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.77111,
+                  "logit_linf_std": 0.034432,
+                  "logit_linf_structured_dir": 1.003281,
+                  "logit_l2_mean": 43.090036,
+                  "kl_mean": 0.0026752,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.46094,
+                  "downstream_dK_per_eps": 3.7604,
+                  "downstream_dV_per_eps": 1.3174
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 1.479744,
+                  "logit_linf_std": 0.140137,
+                  "logit_linf_structured_dir": 1.675385,
+                  "logit_l2_mean": 80.459105,
+                  "kl_mean": 0.0095812,
+                  "greedy_flip_rate": 0.03125,
+                  "per_step_margin_cert_violation_rate": 0.57812,
+                  "downstream_dK_per_eps": 3.6867,
+                  "downstream_dV_per_eps": 1.2701
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.92286,
+              "empirical_w_l2": 53.55043,
+              "empirical_w_linf_min_eps_ratio": 1.0378,
+              "ulp_intercept_linf": 0.02049,
+              "linearity_r2": 0.9994,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.10378,
+                  "logit_linf_std": 0.00709,
+                  "logit_linf_structured_dir": 0.150162,
+                  "logit_l2_mean": 5.929109,
+                  "kl_mean": 5.35e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.564,
+                  "downstream_dV_per_eps": 1.1001
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.255371,
+                  "logit_linf_std": 0.029201,
+                  "logit_linf_structured_dir": 0.352222,
+                  "logit_l2_mean": 13.982218,
+                  "kl_mean": 0.0002807,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07812,
+                  "downstream_dK_per_eps": 2.4819,
+                  "downstream_dV_per_eps": 1.0592
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.491879,
+                  "logit_linf_std": 0.025443,
+                  "logit_linf_structured_dir": 0.640152,
+                  "logit_l2_mean": 27.404009,
+                  "kl_mean": 0.0012333,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.22656,
+                  "downstream_dK_per_eps": 2.4774,
+                  "downstream_dV_per_eps": 1.0523
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.938231,
+                  "logit_linf_std": 0.074302,
+                  "logit_linf_structured_dir": 1.112263,
+                  "logit_l2_mean": 54.1288,
+                  "kl_mean": 0.0050536,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.53125,
+                  "downstream_dK_per_eps": 2.4804,
+                  "downstream_dV_per_eps": 1.0523
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.8092,
+              "empirical_w_l2": 44.00404,
+              "empirical_w_linf_min_eps_ratio": 0.87255,
+              "ulp_intercept_linf": 0.00668,
+              "linearity_r2": 0.9997,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.087255,
+                  "logit_linf_std": 0.005865,
+                  "logit_linf_structured_dir": 0.111572,
+                  "logit_l2_mean": 5.108016,
+                  "kl_mean": 3.17e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.5027,
+                  "downstream_dV_per_eps": 0.7431
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.204304,
+                  "logit_linf_std": 0.020917,
+                  "logit_linf_structured_dir": 0.245152,
+                  "logit_l2_mean": 11.512744,
+                  "kl_mean": 0.0001515,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 1.416,
+                  "downstream_dV_per_eps": 0.701
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.418938,
+                  "logit_linf_std": 0.040984,
+                  "logit_linf_structured_dir": 0.479469,
+                  "logit_l2_mean": 23.084391,
+                  "kl_mean": 0.0005491,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14062,
+                  "downstream_dK_per_eps": 1.4035,
+                  "downstream_dV_per_eps": 0.7018
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.813267,
+                  "logit_linf_std": 0.085901,
+                  "logit_linf_structured_dir": 0.922485,
+                  "logit_l2_mean": 44.608066,
+                  "kl_mean": 0.0032503,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.375,
+                  "downstream_dK_per_eps": 1.4034,
+                  "downstream_dV_per_eps": 0.6927
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.49526,
+              "empirical_w_l2": 28.81289,
+              "empirical_w_linf_min_eps_ratio": 0.52548,
+              "ulp_intercept_linf": -0.00058,
+              "linearity_r2": 0.9996,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.052548,
+                  "logit_linf_std": 0.003731,
+                  "logit_linf_structured_dir": 0.076416,
+                  "logit_l2_mean": 3.249619,
+                  "kl_mean": 1.05e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.9672,
+                  "downstream_dV_per_eps": 0.5629
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.122184,
+                  "logit_linf_std": 0.011276,
+                  "logit_linf_structured_dir": 0.187195,
+                  "logit_l2_mean": 7.409108,
+                  "kl_mean": 2.93e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.9054,
+                  "downstream_dV_per_eps": 0.5392
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.242132,
+                  "logit_linf_std": 0.009899,
+                  "logit_linf_structured_dir": 0.375687,
+                  "logit_l2_mean": 14.821074,
+                  "kl_mean": 9.76e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.8949,
+                  "downstream_dV_per_eps": 0.5351
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.497041,
+                  "logit_linf_std": 0.047027,
+                  "logit_linf_structured_dir": 0.759109,
+                  "logit_l2_mean": 29.113769,
+                  "kl_mean": 0.0004467,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.16406,
+                  "downstream_dK_per_eps": 0.8909,
+                  "downstream_dV_per_eps": 0.5338
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.25104,
+              "empirical_w_l2": 16.16037,
+              "empirical_w_linf_min_eps_ratio": 0.26519,
+              "ulp_intercept_linf": 0.00061,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.026519,
+                  "logit_linf_std": 0.00076,
+                  "logit_linf_structured_dir": 0.041338,
+                  "logit_l2_mean": 1.764558,
+                  "kl_mean": 6.6e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.062016,
+                  "logit_linf_std": 0.001843,
+                  "logit_linf_structured_dir": 0.102783,
+                  "logit_l2_mean": 4.090848,
+                  "kl_mean": 1.39e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.126701,
+                  "logit_linf_std": 0.005764,
+                  "logit_linf_structured_dir": 0.205811,
+                  "logit_l2_mean": 8.244457,
+                  "kl_mean": 3.46e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.251616,
+                  "logit_linf_std": 0.014624,
+                  "logit_linf_structured_dir": 0.414429,
+                  "logit_l2_mean": 16.269143,
+                  "kl_mean": 0.0001304,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07812,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        }
+      },
+      "float32": {
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "sub_ulp_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.4687,
+          "clean_greedy_margin_p50": 2.79317,
+          "clean_greedy_margin_min": 0.14927,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 6.35965,
+              "empirical_w_l2": 322.67896,
+              "empirical_w_linf_min_eps_ratio": 5.97736,
+              "ulp_intercept_linf": -0.00317,
+              "linearity_r2": 0.9996,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.005977,
+                  "logit_linf_std": 0.00054,
+                  "logit_linf_structured_dir": 0.011674,
+                  "logit_l2_mean": 0.329892,
+                  "kl_mean": 1e-07,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 12.8633,
+                  "downstream_dV_per_eps": 3.7871
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.057013,
+                  "logit_linf_std": 0.007934,
+                  "logit_linf_structured_dir": 0.115479,
+                  "logit_l2_mean": 3.018353,
+                  "kl_mean": 1.15e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 12.2387,
+                  "downstream_dV_per_eps": 3.6348
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.31544,
+                  "logit_linf_std": 0.038302,
+                  "logit_linf_structured_dir": 0.597761,
+                  "logit_l2_mean": 16.066047,
+                  "kl_mean": 0.0003741,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14844,
+                  "downstream_dK_per_eps": 11.3105,
+                  "downstream_dV_per_eps": 3.6397
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 1.75132,
+              "empirical_w_l2": 92.64478,
+              "empirical_w_linf_min_eps_ratio": 1.85464,
+              "ulp_intercept_linf": 0.00127,
+              "linearity_r2": 0.9992,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.001855,
+                  "logit_linf_std": 0.000244,
+                  "logit_linf_structured_dir": 0.002142,
+                  "logit_l2_mean": 0.102635,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 3.9233,
+                  "downstream_dV_per_eps": 1.4337
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.020219,
+                  "logit_linf_std": 0.003536,
+                  "logit_linf_structured_dir": 0.020967,
+                  "logit_l2_mean": 1.064324,
+                  "kl_mean": 1.9e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 4.0084,
+                  "downstream_dV_per_eps": 1.49
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.088576,
+                  "logit_linf_std": 0.013182,
+                  "logit_linf_structured_dir": 0.09961,
+                  "logit_l2_mean": 4.686774,
+                  "kl_mean": 3.86e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 3.8263,
+                  "downstream_dV_per_eps": 1.3764
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.92566,
+              "empirical_w_l2": 54.37194,
+              "empirical_w_linf_min_eps_ratio": 1.02532,
+              "ulp_intercept_linf": 0.00051,
+              "linearity_r2": 0.9996,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.001025,
+                  "logit_linf_std": 0.000113,
+                  "logit_linf_structured_dir": 0.00142,
+                  "logit_l2_mean": 0.05639,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.4985,
+                  "downstream_dV_per_eps": 1.0618
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.010268,
+                  "logit_linf_std": 0.000908,
+                  "logit_linf_structured_dir": 0.014062,
+                  "logit_l2_mean": 0.529467,
+                  "kl_mean": 5e-07,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.4591,
+                  "downstream_dV_per_eps": 1.0397
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.0467,
+                  "logit_linf_std": 0.002769,
+                  "logit_linf_structured_dir": 0.069956,
+                  "logit_l2_mean": 2.714948,
+                  "kl_mean": 1.07e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.4746,
+                  "downstream_dV_per_eps": 1.053
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.81491,
+              "empirical_w_l2": 45.5024,
+              "empirical_w_linf_min_eps_ratio": 0.84147,
+              "ulp_intercept_linf": 0.00016,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.000841,
+                  "logit_linf_std": 7.2e-05,
+                  "logit_linf_structured_dir": 0.000987,
+                  "logit_l2_mean": 0.047467,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.4486,
+                  "downstream_dV_per_eps": 0.7214
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.008481,
+                  "logit_linf_std": 0.000692,
+                  "logit_linf_structured_dir": 0.009868,
+                  "logit_l2_mean": 0.466762,
+                  "kl_mean": 3e-07,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.4163,
+                  "downstream_dV_per_eps": 0.6993
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.040878,
+                  "logit_linf_std": 0.001788,
+                  "logit_linf_structured_dir": 0.049348,
+                  "logit_l2_mean": 2.280489,
+                  "kl_mean": 5.3e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.4028,
+                  "downstream_dV_per_eps": 0.6964
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.4976,
+              "empirical_w_l2": 29.11103,
+              "empirical_w_linf_min_eps_ratio": 0.46882,
+              "ulp_intercept_linf": -0.0001,
+              "linearity_r2": 1.0,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.000469,
+                  "logit_linf_std": 4.2e-05,
+                  "logit_linf_structured_dir": 0.000741,
+                  "logit_l2_mean": 0.0288,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.8848,
+                  "downstream_dV_per_eps": 0.531
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.004791,
+                  "logit_linf_std": 0.000291,
+                  "logit_linf_structured_dir": 0.007424,
+                  "logit_l2_mean": 0.293439,
+                  "kl_mean": 0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.8956,
+                  "downstream_dV_per_eps": 0.532
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.024797,
+                  "logit_linf_std": 0.002125,
+                  "logit_linf_structured_dir": 0.037175,
+                  "logit_l2_mean": 1.45616,
+                  "kl_mean": 1.2e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.8898,
+                  "downstream_dV_per_eps": 0.5325
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.25147,
+              "empirical_w_l2": 16.22609,
+              "empirical_w_linf_min_eps_ratio": 0.23955,
+              "ulp_intercept_linf": -2e-05,
+              "linearity_r2": 1.0,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.001,
+                  "logit_linf_mean": 0.00024,
+                  "logit_linf_std": 1.1e-05,
+                  "logit_linf_structured_dir": 0.000405,
+                  "logit_l2_mean": 0.015937,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.01,
+                  "logit_linf_mean": 0.002477,
+                  "logit_linf_std": 0.000113,
+                  "logit_linf_structured_dir": 0.004062,
+                  "logit_l2_mean": 0.160972,
+                  "kl_mean": -0.0,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.05,
+                  "logit_linf_mean": 0.012553,
+                  "logit_linf_std": 0.000642,
+                  "logit_linf_structured_dir": 0.020324,
+                  "logit_l2_mean": 0.810667,
+                  "kl_mean": 2e-07,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        },
+        "compression_scale_sweep": {
+          "seq_len": 1020,
+          "dtype": "torch.float32",
+          "device": "cuda:0",
+          "n_directions": 8,
+          "eval_last_k_tokens": 16,
+          "repeated_clean_control": {
+            "logit_linf_mean": 0.0,
+            "logit_linf_max": 0.0,
+            "logit_l2_mean": 0.0,
+            "exact_bitwise_match": true
+          },
+          "clean_greedy_margin_p10": 0.4687,
+          "clean_greedy_margin_p50": 2.79317,
+          "clean_greedy_margin_min": 0.14927,
+          "lm_head_max_row_l2_norm": 1.7803,
+          "most_sensitive_layer": 0,
+          "early_layer_most_sensitive": true,
+          "per_layer": {
+            "layer_0": {
+              "layer_idx": 0,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 6.33368,
+              "empirical_w_l2": 356.95482,
+              "empirical_w_linf_min_eps_ratio": 5.50008,
+              "ulp_intercept_linf": -0.27873,
+              "linearity_r2": 0.9939,
+              "w_o_spectral_norm": 4.9082,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.550008,
+                  "logit_linf_std": 0.051994,
+                  "logit_linf_structured_dir": 1.055974,
+                  "logit_l2_mean": 31.325913,
+                  "kl_mean": 0.0014221,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.25,
+                  "downstream_dK_per_eps": 12.6779,
+                  "downstream_dV_per_eps": 3.6275
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 1.229252,
+                  "logit_linf_std": 0.113133,
+                  "logit_linf_structured_dir": 2.456659,
+                  "logit_l2_mean": 70.090828,
+                  "kl_mean": 0.0058099,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.5625,
+                  "downstream_dK_per_eps": 11.6523,
+                  "downstream_dV_per_eps": 3.3384
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 2.649612,
+                  "logit_linf_std": 0.289145,
+                  "logit_linf_structured_dir": 4.795712,
+                  "logit_l2_mean": 146.251537,
+                  "kl_mean": 0.0588753,
+                  "greedy_flip_rate": 0.04688,
+                  "per_step_margin_cert_violation_rate": 0.625,
+                  "downstream_dK_per_eps": 11.2118,
+                  "downstream_dV_per_eps": 3.4159
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 6.173527,
+                  "logit_linf_std": 0.988436,
+                  "logit_linf_structured_dir": 12.587997,
+                  "logit_l2_mean": 348.686127,
+                  "kl_mean": 0.4926959,
+                  "greedy_flip_rate": 0.1875,
+                  "per_step_margin_cert_violation_rate": 0.78906,
+                  "downstream_dK_per_eps": 13.1644,
+                  "downstream_dV_per_eps": 4.1091
+                }
+              ]
+            },
+            "layer_4": {
+              "layer_idx": 4,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 1.42583,
+              "empirical_w_l2": 77.90236,
+              "empirical_w_linf_min_eps_ratio": 1.98863,
+              "ulp_intercept_linf": 0.0629,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 3.6671,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.198863,
+                  "logit_linf_std": 0.036982,
+                  "logit_linf_structured_dir": 0.203325,
+                  "logit_l2_mean": 10.439816,
+                  "kl_mean": 0.0001778,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.08594,
+                  "downstream_dK_per_eps": 3.9898,
+                  "downstream_dV_per_eps": 1.4762
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.427015,
+                  "logit_linf_std": 0.077232,
+                  "logit_linf_structured_dir": 0.532874,
+                  "logit_l2_mean": 22.697905,
+                  "kl_mean": 0.0009651,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.19531,
+                  "downstream_dK_per_eps": 3.8009,
+                  "downstream_dV_per_eps": 1.3545
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.776248,
+                  "logit_linf_std": 0.034228,
+                  "logit_linf_structured_dir": 1.016468,
+                  "logit_l2_mean": 43.117029,
+                  "kl_mean": 0.0026468,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.46094,
+                  "downstream_dK_per_eps": 3.7591,
+                  "downstream_dV_per_eps": 1.3166
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 1.487264,
+                  "logit_linf_std": 0.141253,
+                  "logit_linf_structured_dir": 1.678843,
+                  "logit_l2_mean": 80.672586,
+                  "kl_mean": 0.0096431,
+                  "greedy_flip_rate": 0.03125,
+                  "per_step_margin_cert_violation_rate": 0.57031,
+                  "downstream_dK_per_eps": 3.6897,
+                  "downstream_dV_per_eps": 1.2715
+                }
+              ]
+            },
+            "layer_8": {
+              "layer_idx": 8,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.93423,
+              "empirical_w_l2": 54.07478,
+              "empirical_w_linf_min_eps_ratio": 0.93451,
+              "ulp_intercept_linf": 0.01151,
+              "linearity_r2": 0.9992,
+              "w_o_spectral_norm": 3.3694,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.093451,
+                  "logit_linf_std": 0.005499,
+                  "logit_linf_structured_dir": 0.139007,
+                  "logit_l2_mean": 5.432769,
+                  "kl_mean": 4.3e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 2.4751,
+                  "downstream_dV_per_eps": 1.0531
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.251839,
+                  "logit_linf_std": 0.034867,
+                  "logit_linf_structured_dir": 0.338194,
+                  "logit_l2_mean": 13.755936,
+                  "kl_mean": 0.000268,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07031,
+                  "downstream_dK_per_eps": 2.4681,
+                  "downstream_dV_per_eps": 1.0519
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.489129,
+                  "logit_linf_std": 0.026201,
+                  "logit_linf_structured_dir": 0.635678,
+                  "logit_l2_mean": 27.18703,
+                  "kl_mean": 0.0011733,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.23438,
+                  "downstream_dK_per_eps": 2.472,
+                  "downstream_dV_per_eps": 1.0491
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.939944,
+                  "logit_linf_std": 0.069508,
+                  "logit_linf_structured_dir": 1.108394,
+                  "logit_l2_mean": 54.175189,
+                  "kl_mean": 0.0050154,
+                  "greedy_flip_rate": 0.00781,
+                  "per_step_margin_cert_violation_rate": 0.53125,
+                  "downstream_dK_per_eps": 2.4806,
+                  "downstream_dV_per_eps": 1.0522
+                }
+              ]
+            },
+            "layer_16": {
+              "layer_idx": 16,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.81323,
+              "empirical_w_l2": 44.36138,
+              "empirical_w_linf_min_eps_ratio": 0.83774,
+              "ulp_intercept_linf": 0.00298,
+              "linearity_r2": 0.9995,
+              "w_o_spectral_norm": 3.4167,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.083774,
+                  "logit_linf_std": 0.007558,
+                  "logit_linf_structured_dir": 0.098661,
+                  "logit_l2_mean": 4.694472,
+                  "kl_mean": 2.44e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 1.4225,
+                  "downstream_dV_per_eps": 0.7064
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.199959,
+                  "logit_linf_std": 0.018328,
+                  "logit_linf_structured_dir": 0.245928,
+                  "logit_l2_mean": 11.36982,
+                  "kl_mean": 0.0001412,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 1.403,
+                  "downstream_dV_per_eps": 0.6952
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.420056,
+                  "logit_linf_std": 0.042106,
+                  "logit_linf_structured_dir": 0.486264,
+                  "logit_l2_mean": 23.048225,
+                  "kl_mean": 0.0005483,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14062,
+                  "downstream_dK_per_eps": 1.4002,
+                  "downstream_dV_per_eps": 0.7005
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.81262,
+                  "logit_linf_std": 0.087002,
+                  "logit_linf_structured_dir": 0.926343,
+                  "logit_l2_mean": 44.58557,
+                  "kl_mean": 0.0032515,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.36719,
+                  "downstream_dK_per_eps": 1.4028,
+                  "downstream_dV_per_eps": 0.6925
+                }
+              ]
+            },
+            "layer_24": {
+              "layer_idx": 24,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.49913,
+              "empirical_w_l2": 29.09638,
+              "empirical_w_linf_min_eps_ratio": 0.47845,
+              "ulp_intercept_linf": -0.0037,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 2.8273,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.047845,
+                  "logit_linf_std": 0.003133,
+                  "logit_linf_structured_dir": 0.074472,
+                  "logit_l2_mean": 2.917498,
+                  "kl_mean": 4.1e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.8866,
+                  "downstream_dV_per_eps": 0.5321
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.120514,
+                  "logit_linf_std": 0.011831,
+                  "logit_linf_structured_dir": 0.187077,
+                  "logit_l2_mean": 7.297653,
+                  "kl_mean": 2.21e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.8921,
+                  "downstream_dV_per_eps": 0.5346
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.243796,
+                  "logit_linf_std": 0.011175,
+                  "logit_linf_structured_dir": 0.376976,
+                  "logit_l2_mean": 14.773448,
+                  "kl_mean": 9.62e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0625,
+                  "downstream_dK_per_eps": 0.8916,
+                  "downstream_dV_per_eps": 0.5341
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.49645,
+                  "logit_linf_std": 0.048439,
+                  "logit_linf_structured_dir": 0.763886,
+                  "logit_l2_mean": 29.095282,
+                  "kl_mean": 0.0004343,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.14844,
+                  "downstream_dK_per_eps": 0.8899,
+                  "downstream_dV_per_eps": 0.5336
+                }
+              ]
+            },
+            "layer_31": {
+              "layer_idx": 31,
+              "zero_perturbation_control": {
+                "logit_linf_mean": 0.0,
+                "logit_linf_max": 0.0,
+                "exact_bitwise_match": true
+              },
+              "empirical_w_linf": 0.25213,
+              "empirical_w_l2": 16.29486,
+              "empirical_w_linf_min_eps_ratio": 0.24343,
+              "ulp_intercept_linf": -0.00102,
+              "linearity_r2": 0.9999,
+              "w_o_spectral_norm": 3.7138,
+              "eps_sweep": [
+                {
+                  "eps": 0.1,
+                  "logit_linf_mean": 0.024343,
+                  "logit_linf_std": 0.000929,
+                  "logit_linf_structured_dir": 0.040687,
+                  "logit_l2_mean": 1.605736,
+                  "kl_mean": 1.2e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.25,
+                  "logit_linf_mean": 0.06094,
+                  "logit_linf_std": 0.00211,
+                  "logit_linf_structured_dir": 0.101998,
+                  "logit_l2_mean": 4.022572,
+                  "kl_mean": 7.8e-06,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.0,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 0.5,
+                  "logit_linf_mean": 0.126368,
+                  "logit_linf_std": 0.0058,
+                  "logit_linf_structured_dir": 0.204926,
+                  "logit_l2_mean": 8.197941,
+                  "kl_mean": 2.83e-05,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.05469,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                },
+                {
+                  "eps": 1.0,
+                  "logit_linf_mean": 0.250698,
+                  "logit_linf_std": 0.014887,
+                  "logit_linf_structured_dir": 0.413433,
+                  "logit_l2_mean": 16.2551,
+                  "kl_mean": 0.0001241,
+                  "greedy_flip_rate": 0.0,
+                  "per_step_margin_cert_violation_rate": 0.07812,
+                  "downstream_dK_per_eps": 0.0,
+                  "downstream_dV_per_eps": 0.0
+                }
+              ]
+            }
+          },
+          "note": "empirical_w_linf is a local finite-perturbation OLS sensitivity estimate, NOT a certified global Lipschitz constant. Repeated-clean and eps=0 hook controls isolate non-determinism and hook side-effects from precision/ULP effects."
+        }
+      }
+    }
+  }
+}

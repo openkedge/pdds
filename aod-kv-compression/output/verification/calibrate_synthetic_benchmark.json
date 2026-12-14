@@ -1,0 +1,1844 @@
+{
+  "heavy_tailed_4096": {
+    "T": 4096,
+    "k_keep": 410,
+    "H": 256,
+    "M": 3.4734,
+    "policies": {
+      "random_eviction": {
+        "k_kept": 410,
+        "prefix_out_err_mean": 1.01094,
+        "prefix_out_err_max": 3.60517,
+        "calibrators": {
+          "uncalibrated": {
+            "log_c": 0.0,
+            "cal_objective": 9.04334,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.77515,
+            "test_lse_err_max": 8.79844,
+            "test_tau_mean": 2.92222,
+            "test_tau_max": 9.12416,
+            "test_dH_mean": 2.65447,
+            "test_dH_max": 6.30865,
+            "realized_suffix_err_mean": 0.92396,
+            "realized_suffix_err_max": 3.477
+          },
+          "uniform_T_over_k": {
+            "log_c": 2.30161,
+            "cal_objective": null,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.85741,
+            "test_lse_err_max": 6.49683,
+            "test_tau_mean": 0.99144,
+            "test_tau_max": 6.82255,
+            "test_dH_mean": 1.47483,
+            "test_dH_max": 5.88126,
+            "realized_suffix_err_mean": 0.99027,
+            "realized_suffix_err_max": 3.58858
+          },
+          "minimax_log_partition": {
+            "log_c": 4.54071,
+            "cal_objective": 4.50263,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.08522,
+            "test_lse_err_max": 4.51685,
+            "test_tau_mean": 2.22801,
+            "test_tau_max": 4.58345,
+            "test_dH_mean": 2.41495,
+            "test_dH_max": 5.25005,
+            "realized_suffix_err_mean": 1.00107,
+            "realized_suffix_err_max": 3.60101
+          },
+          "minimax_thompson_lift": {
+            "log_c": 4.71854,
+            "cal_objective": 4.69499,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.2436,
+            "test_lse_err_max": 4.69468,
+            "test_tau_mean": 2.38639,
+            "test_tau_max": 4.70202,
+            "test_dH_mean": 2.50941,
+            "test_dH_max": 5.34431,
+            "realized_suffix_err_mean": 1.00129,
+            "realized_suffix_err_max": 3.60126
+          },
+          "minimax_dH_direct": {
+            "log_c": 4.96357,
+            "cal_objective": 5.46043,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.46183,
+            "test_lse_err_max": 4.93971,
+            "test_tau_mean": 2.60462,
+            "test_tau_max": 4.94705,
+            "test_dH_mean": 2.63453,
+            "test_dH_max": 5.46396,
+            "realized_suffix_err_mean": 1.00154,
+            "realized_suffix_err_max": 3.60153
+          }
+        }
+      },
+      "recent_window": {
+        "k_kept": 410,
+        "prefix_out_err_mean": 1.02986,
+        "prefix_out_err_max": 3.40731,
+        "calibrators": {
+          "uncalibrated": {
+            "log_c": 0.0,
+            "cal_objective": 8.94145,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 3.16621,
+            "test_lse_err_max": 9.35859,
+            "test_tau_mean": 3.30662,
+            "test_tau_max": 9.69695,
+            "test_dH_mean": 2.94555,
+            "test_dH_max": 6.29345,
+            "realized_suffix_err_mean": 0.96475,
+            "realized_suffix_err_max": 3.27595
+          },
+          "uniform_T_over_k": {
+            "log_c": 2.30161,
+            "cal_objective": null,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.93788,
+            "test_lse_err_max": 7.05698,
+            "test_tau_mean": 1.07486,
+            "test_tau_max": 7.39534,
+            "test_dH_mean": 1.46498,
+            "test_dH_max": 5.8257,
+            "realized_suffix_err_mean": 1.00813,
+            "realized_suffix_err_max": 3.38828
+          },
+          "minimax_log_partition": {
+            "log_c": 4.62741,
+            "cal_objective": 4.31403,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 1.95704,
+            "test_lse_err_max": 4.73118,
+            "test_tau_mean": 2.10327,
+            "test_tau_max": 5.06953,
+            "test_dH_mean": 2.21132,
+            "test_dH_max": 5.05438,
+            "realized_suffix_err_mean": 1.01642,
+            "realized_suffix_err_max": 3.40419
+          },
+          "minimax_thompson_lift": {
+            "log_c": 4.77244,
+            "cal_objective": 4.5402,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.06808,
+            "test_lse_err_max": 4.58615,
+            "test_tau_mean": 2.2143,
+            "test_tau_max": 4.92451,
+            "test_dH_mean": 2.27793,
+            "test_dH_max": 5.00319,
+            "realized_suffix_err_mean": 1.01655,
+            "realized_suffix_err_max": 3.40443
+          },
+          "minimax_dH_direct": {
+            "log_c": 5.42907,
+            "cal_objective": 5.16355,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 2.58011,
+            "test_lse_err_max": 4.39553,
+            "test_tau_mean": 2.72806,
+            "test_tau_max": 4.67287,
+            "test_dH_mean": 2.55969,
+            "test_dH_max": 5.20225,
+            "realized_suffix_err_mean": 1.01696,
+            "realized_suffix_err_max": 3.40517
+          }
+        }
+      },
+      "top_k_eviction": {
+        "k_kept": 410,
+        "prefix_out_err_mean": 0.53842,
+        "prefix_out_err_max": 1.37549,
+        "calibrators": {
+          "uncalibrated": {
+            "log_c": 0.0,
+            "cal_objective": 1.9878,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.80909,
+            "test_lse_err_max": 2.04661,
+            "test_tau_mean": 0.90051,
+            "test_tau_max": 2.08129,
+            "test_dH_mean": 0.868,
+            "test_dH_max": 1.69434,
+            "realized_suffix_err_mean": 0.46567,
+            "realized_suffix_err_max": 1.16949
+          },
+          "uniform_T_over_k": {
+            "log_c": 2.30161,
+            "cal_objective": null,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 1.49251,
+            "test_lse_err_max": 2.30124,
+            "test_tau_mean": 1.56055,
+            "test_tau_max": 2.30133,
+            "test_dH_mean": 1.98687,
+            "test_dH_max": 3.39486,
+            "realized_suffix_err_mean": 0.54439,
+            "realized_suffix_err_max": 1.38202
+          },
+          "minimax_log_partition": {
+            "log_c": 0.99439,
+            "cal_objective": 0.99341,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.48731,
+            "test_lse_err_max": 1.05222,
+            "test_tau_mean": 0.56115,
+            "test_tau_max": 1.0869,
+            "test_dH_mean": 0.92908,
+            "test_dH_max": 1.59162,
+            "realized_suffix_err_mean": 0.5185,
+            "realized_suffix_err_max": 1.31348
+          },
+          "minimax_thompson_lift": {
+            "log_c": 1.01659,
+            "cal_objective": 1.01592,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.49322,
+            "test_lse_err_max": 1.03001,
+            "test_tau_mean": 0.56704,
+            "test_tau_max": 1.0647,
+            "test_dH_mean": 0.93913,
+            "test_dH_max": 1.62538,
+            "realized_suffix_err_mean": 0.51925,
+            "realized_suffix_err_max": 1.31548
+          },
+          "minimax_dH_direct": {
+            "log_c": 0.79359,
+            "cal_objective": 1.28211,
+            "is_flat_plateau": true,
+            "test_lse_err_mean": 0.45819,
+            "test_lse_err_max": 1.25302,
+            "test_tau_mean": 0.53533,
+            "test_tau_max": 1.28771,
+            "test_dH_mean": 0.85815,
+            "test_dH_max": 1.37549,
+            "realized_suffix_err_mean": 0.51104,
+            "realized_suffix_err_max": 1.29345
+          }
+        }
+      },
+      "attention_eviction": {
+        "k_kept": 410,
+        "prefix_out_err_mean": 0.52318,
+        "prefix_out_err_max": 1.41698,
+        "calibrators": {
+          "uncalibrated": {
+            "log_c": 0.0,
+            "cal_objective": 1.88903,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.79291,
+            "test_lse_err_max": 2.14083,
+            "test_tau_mean": 0.88175,
+            "test_tau_max": 2.16713,
+            "test_dH_mean": 0.85059,
+            "test_dH_max": 1.74392,
+            "realized_suffix_err_mean": 0.45426,
+            "realized_suffix_err_max": 1.20166
+          },
+          "uniform_T_over_k": {
+            "log_c": 2.30161,
+            "cal_objective": null,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 1.5087,
+            "test_lse_err_max": 2.30124,
+            "test_tau_mean": 1.57482,
+            "test_tau_max": 2.30134,
+            "test_dH_mean": 1.99113,
+            "test_dH_max": 3.39495,
+            "realized_suffix_err_mean": 0.52966,
+            "realized_suffix_err_max": 1.42245
+          },
+          "minimax_log_partition": {
+            "log_c": 0.94504,
+            "cal_objective": 0.94399,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.46533,
+            "test_lse_err_max": 1.19579,
+            "test_tau_mean": 0.53756,
+            "test_tau_max": 1.22209,
+            "test_dH_mean": 0.89222,
+            "test_dH_max": 1.5159,
+            "realized_suffix_err_mean": 0.50332,
+            "realized_suffix_err_max": 1.34637
+          },
+          "minimax_thompson_lift": {
+            "log_c": 0.96473,
+            "cal_objective": 0.964,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.47039,
+            "test_lse_err_max": 1.1761,
+            "test_tau_mean": 0.54213,
+            "test_tau_max": 1.2024,
+            "test_dH_mean": 0.90056,
+            "test_dH_max": 1.54623,
+            "realized_suffix_err_mean": 0.50398,
+            "realized_suffix_err_max": 1.34829
+          },
+          "minimax_dH_direct": {
+            "log_c": 0.7275,
+            "cal_objective": 1.178,
+            "is_flat_plateau": true,
+            "test_lse_err_mean": 0.44386,
+            "test_lse_err_max": 1.41332,
+            "test_tau_mean": 0.51983,
+            "test_tau_max": 1.43962,
+            "test_dH_mean": 0.82504,
+            "test_dH_max": 1.41698,
+            "realized_suffix_err_mean": 0.49518,
+            "realized_suffix_err_max": 1.32261
+          }
+        }
+      },
+      "weighted_compaction": {
+        "k_kept": 410,
+        "prefix_out_err_mean": 0.17877,
+        "prefix_out_err_max": 1.46043,
+        "calibrators": {
+          "uncalibrated": {
+            "log_c": 0.0,
+            "cal_objective": 0.0,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.08627,
+            "test_lse_err_max": 0.69858,
+            "test_tau_mean": 0.11371,
+            "test_tau_max": 0.88969,
+            "test_dH_mean": 0.20225,
+            "test_dH_max": 1.63805,
+            "realized_suffix_err_mean": 0.17346,
+            "realized_suffix_err_max": 1.43927
+          },
+          "uniform_T_over_k": {
+            "log_c": 0.24182,
+            "cal_objective": null,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.22774,
+            "test_lse_err_max": 0.60591,
+            "test_tau_mean": 0.25462,
+            "test_tau_max": 0.7497,
+            "test_dH_mean": 0.33048,
+            "test_dH_max": 1.48587,
+            "realized_suffix_err_mean": 0.17425,
+            "realized_suffix_err_max": 1.43951
+          },
+          "minimax_log_partition": {
+            "log_c": -0.0,
+            "cal_objective": 0.0,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.08627,
+            "test_lse_err_max": 0.69858,
+            "test_tau_mean": 0.11371,
+            "test_tau_max": 0.88969,
+            "test_dH_mean": 0.20225,
+            "test_dH_max": 1.63805,
+            "realized_suffix_err_mean": 0.17346,
+            "realized_suffix_err_max": 1.43927
+          },
+          "minimax_thompson_lift": {
+            "log_c": 0.00015,
+            "cal_objective": 0.01461,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.08623,
+            "test_lse_err_max": 0.69843,
+            "test_tau_mean": 0.11367,
+            "test_tau_max": 0.88954,
+            "test_dH_mean": 0.20223,
+            "test_dH_max": 1.63794,
+            "realized_suffix_err_mean": 0.17346,
+            "realized_suffix_err_max": 1.43927
+          },
+          "minimax_dH_direct": {
+            "log_c": -0.0,
+            "cal_objective": 0.09924,
+            "is_flat_plateau": false,
+            "test_lse_err_mean": 0.08627,
+            "test_lse_err_max": 0.69858,
+            "test_tau_mean": 0.11371,
+            "test_tau_max": 0.88969,
+            "test_dH_mean": 0.20225,
+            "test_dH_max": 1.63805,
+            "realized_suffix_err_mean": 0.17346,
+            "realized_suffix_err_max": 1.43927
+          }
+        }
+      }
+    }
+  },
+  "canonical_regimes_512": {
+    "sink_plus_smooth": {
+      "T": 332,
+      "k_keep": 66,
+      "H": 180,
+      "M": 1.2796,
+      "policies": {
+        "random_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.5266,
+          "prefix_out_err_max": 0.71117,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.64709,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.15589,
+              "test_lse_err_max": 1.6516,
+              "test_tau_mean": 1.4,
+              "test_tau_max": 1.74496,
+              "test_dH_mean": 0.63127,
+              "test_dH_max": 0.71117,
+              "realized_suffix_err_mean": 0.40319,
+              "realized_suffix_err_max": 0.70179
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.46008,
+              "test_lse_err_max": 0.82894,
+              "test_tau_mean": 0.64527,
+              "test_tau_max": 1.0801,
+              "test_dH_mean": 0.56059,
+              "test_dH_max": 0.79025,
+              "realized_suffix_err_mean": 0.49292,
+              "realized_suffix_err_max": 0.70605
+            },
+            "minimax_log_partition": {
+              "log_c": 1.21888,
+              "cal_objective": 0.42821,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.29861,
+              "test_lse_err_max": 0.43272,
+              "test_tau_mean": 0.49882,
+              "test_tau_max": 0.6835,
+              "test_dH_mean": 0.52888,
+              "test_dH_max": 0.71117,
+              "realized_suffix_err_mean": 0.47648,
+              "realized_suffix_err_max": 0.70553
+            },
+            "minimax_thompson_lift": {
+              "log_c": 1.14294,
+              "cal_objective": 0.60503,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.29861,
+              "test_lse_err_max": 0.50866,
+              "test_tau_mean": 0.49882,
+              "test_tau_max": 0.60756,
+              "test_dH_mean": 0.53174,
+              "test_dH_max": 0.71117,
+              "realized_suffix_err_mean": 0.47287,
+              "realized_suffix_err_max": 0.7054
+            },
+            "minimax_dH_direct": {
+              "log_c": 1.21888,
+              "cal_objective": 0.71478,
+              "is_flat_plateau": true,
+              "test_lse_err_mean": 0.29861,
+              "test_lse_err_max": 0.43272,
+              "test_tau_mean": 0.49882,
+              "test_tau_max": 0.6835,
+              "test_dH_mean": 0.52888,
+              "test_dH_max": 0.71117,
+              "realized_suffix_err_mean": 0.47648,
+              "realized_suffix_err_max": 0.70553
+            }
+          }
+        },
+        "recent_window": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.18355,
+          "prefix_out_err_max": 0.27886,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.33713,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.60484,
+              "test_lse_err_max": 1.3669,
+              "test_tau_mean": 0.68924,
+              "test_tau_max": 1.45058,
+              "test_dH_mean": 0.25894,
+              "test_dH_max": 0.48892,
+              "realized_suffix_err_mean": 0.12648,
+              "realized_suffix_err_max": 0.27625
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.01064,
+              "test_lse_err_max": 1.52566,
+              "test_tau_mean": 1.07361,
+              "test_tau_max": 1.544,
+              "test_dH_mean": 0.54059,
+              "test_dH_max": 0.73245,
+              "realized_suffix_err_mean": 0.18489,
+              "realized_suffix_err_max": 0.27947
+            },
+            "minimax_log_partition": {
+              "log_c": 0.71288,
+              "cal_objective": 0.62425,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.41954,
+              "test_lse_err_max": 0.65401,
+              "test_tau_mean": 0.49284,
+              "test_tau_max": 0.7377,
+              "test_dH_mean": 0.29299,
+              "test_dH_max": 0.32841,
+              "realized_suffix_err_mean": 0.15808,
+              "realized_suffix_err_max": 0.27633
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.74807,
+              "cal_objective": 0.67753,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.42128,
+              "test_lse_err_max": 0.65825,
+              "test_tau_mean": 0.49396,
+              "test_tau_max": 0.70251,
+              "test_dH_mean": 0.29909,
+              "test_dH_max": 0.34493,
+              "realized_suffix_err_mean": 0.15942,
+              "realized_suffix_err_max": 0.27633
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.67104,
+              "cal_objective": 0.30897,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.41902,
+              "test_lse_err_max": 0.69585,
+              "test_tau_mean": 0.49269,
+              "test_tau_max": 0.77954,
+              "test_dH_mean": 0.28582,
+              "test_dH_max": 0.31186,
+              "realized_suffix_err_mean": 0.15646,
+              "realized_suffix_err_max": 0.27632
+            }
+          }
+        },
+        "top_k_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.05016,
+          "prefix_out_err_max": 0.06903,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 0.34271,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.16456,
+              "test_lse_err_max": 0.36883,
+              "test_tau_mean": 0.18708,
+              "test_tau_max": 0.3924,
+              "test_dH_mean": 0.0748,
+              "test_dH_max": 0.14329,
+              "realized_suffix_err_mean": 0.04032,
+              "realized_suffix_err_max": 0.06564
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.45092,
+              "test_lse_err_max": 1.57696,
+              "test_tau_mean": 1.46851,
+              "test_tau_max": 1.5849,
+              "test_dH_mean": 0.60391,
+              "test_dH_max": 0.73042,
+              "realized_suffix_err_mean": 0.06838,
+              "realized_suffix_err_max": 0.10621
+            },
+            "minimax_log_partition": {
+              "log_c": 0.19213,
+              "cal_objective": 0.15058,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.1001,
+              "test_lse_err_max": 0.1767,
+              "test_tau_mean": 0.11909,
+              "test_tau_max": 0.20027,
+              "test_dH_mean": 0.07363,
+              "test_dH_max": 0.08675,
+              "realized_suffix_err_mean": 0.04499,
+              "realized_suffix_err_max": 0.06627
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.19975,
+              "cal_objective": 0.16675,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.10045,
+              "test_lse_err_max": 0.16908,
+              "test_tau_mean": 0.11936,
+              "test_tau_max": 0.19265,
+              "test_dH_mean": 0.07487,
+              "test_dH_max": 0.09014,
+              "realized_suffix_err_mean": 0.04518,
+              "realized_suffix_err_max": 0.06629
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.18297,
+              "cal_objective": 0.08193,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.09992,
+              "test_lse_err_max": 0.18586,
+              "test_tau_mean": 0.11897,
+              "test_tau_max": 0.20943,
+              "test_dH_mean": 0.07217,
+              "test_dH_max": 0.08934,
+              "realized_suffix_err_mean": 0.04477,
+              "realized_suffix_err_max": 0.06624
+            }
+          }
+        },
+        "attention_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.04944,
+          "prefix_out_err_max": 0.06778,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 0.34197,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.16443,
+              "test_lse_err_max": 0.36807,
+              "test_tau_mean": 0.1866,
+              "test_tau_max": 0.39094,
+              "test_dH_mean": 0.07456,
+              "test_dH_max": 0.14292,
+              "realized_suffix_err_mean": 0.04013,
+              "realized_suffix_err_max": 0.06471
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.45105,
+              "test_lse_err_max": 1.57689,
+              "test_tau_mean": 1.46842,
+              "test_tau_max": 1.58479,
+              "test_dH_mean": 0.6029,
+              "test_dH_max": 0.73027,
+              "realized_suffix_err_mean": 0.06683,
+              "realized_suffix_err_max": 0.10431
+            },
+            "minimax_log_partition": {
+              "log_c": 0.1918,
+              "cal_objective": 0.15018,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.09988,
+              "test_lse_err_max": 0.17628,
+              "test_tau_mean": 0.11855,
+              "test_tau_max": 0.19914,
+              "test_dH_mean": 0.07296,
+              "test_dH_max": 0.08626,
+              "realized_suffix_err_mean": 0.04446,
+              "realized_suffix_err_max": 0.06518
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.1991,
+              "cal_objective": 0.166,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.10019,
+              "test_lse_err_max": 0.16897,
+              "test_tau_mean": 0.11879,
+              "test_tau_max": 0.19184,
+              "test_dH_mean": 0.07414,
+              "test_dH_max": 0.08971,
+              "realized_suffix_err_mean": 0.04463,
+              "realized_suffix_err_max": 0.0652
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.18195,
+              "cal_objective": 0.08133,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.0997,
+              "test_lse_err_max": 0.18612,
+              "test_tau_mean": 0.11843,
+              "test_tau_max": 0.20899,
+              "test_dH_mean": 0.07141,
+              "test_dH_max": 0.08874,
+              "realized_suffix_err_mean": 0.04424,
+              "realized_suffix_err_max": 0.06516
+            }
+          }
+        },
+        "weighted_compaction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.00731,
+          "prefix_out_err_max": 0.02553,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 0.04554,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.01334,
+              "test_lse_err_max": 0.05116,
+              "test_tau_mean": 0.01682,
+              "test_tau_max": 0.06047,
+              "test_dH_mean": 0.00826,
+              "test_dH_max": 0.02557,
+              "realized_suffix_err_mean": 0.0065,
+              "realized_suffix_err_max": 0.0245
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.25656,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.25521,
+              "test_lse_err_max": 1.28758,
+              "test_tau_mean": 1.25818,
+              "test_tau_max": 1.28883,
+              "test_dH_mean": 0.49846,
+              "test_dH_max": 0.58049,
+              "realized_suffix_err_mean": 0.02518,
+              "realized_suffix_err_max": 0.05602
+            },
+            "minimax_log_partition": {
+              "log_c": 0.01215,
+              "cal_objective": 0.0334,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.01616,
+              "test_lse_err_max": 0.04316,
+              "test_tau_mean": 0.01954,
+              "test_tau_max": 0.04832,
+              "test_dH_mean": 0.00934,
+              "test_dH_max": 0.02553,
+              "realized_suffix_err_mean": 0.00655,
+              "realized_suffix_err_max": 0.02456
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.01472,
+              "cal_objective": 0.0425,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.01754,
+              "test_lse_err_max": 0.04573,
+              "test_tau_mean": 0.02088,
+              "test_tau_max": 0.04698,
+              "test_dH_mean": 0.00979,
+              "test_dH_max": 0.02553,
+              "realized_suffix_err_mean": 0.00656,
+              "realized_suffix_err_max": 0.02458
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.0135,
+              "cal_objective": 0.02347,
+              "is_flat_plateau": true,
+              "test_lse_err_mean": 0.01686,
+              "test_lse_err_max": 0.04452,
+              "test_tau_mean": 0.02021,
+              "test_tau_max": 0.04696,
+              "test_dH_mean": 0.00957,
+              "test_dH_max": 0.02553,
+              "realized_suffix_err_mean": 0.00655,
+              "realized_suffix_err_max": 0.02457
+            }
+          }
+        }
+      }
+    },
+    "heavy_tail_hybrid": {
+      "T": 332,
+      "k_keep": 66,
+      "H": 180,
+      "M": 3.3509,
+      "policies": {
+        "random_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.70783,
+          "prefix_out_err_max": 3.33497,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 6.063,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.77992,
+              "test_lse_err_max": 6.41685,
+              "test_tau_mean": 1.87973,
+              "test_tau_max": 6.80944,
+              "test_dH_mean": 1.7199,
+              "test_dH_max": 6.20911,
+              "realized_suffix_err_mean": 0.57529,
+              "realized_suffix_err_max": 3.31159
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.747,
+              "test_lse_err_max": 4.80137,
+              "test_tau_mean": 0.84141,
+              "test_tau_max": 5.19396,
+              "test_dH_mean": 1.11375,
+              "test_dH_max": 5.79454,
+              "realized_suffix_err_mean": 0.66866,
+              "realized_suffix_err_max": 3.32058
+            },
+            "minimax_log_partition": {
+              "log_c": 3.03876,
+              "cal_objective": 3.02423,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.81264,
+              "test_lse_err_max": 3.37809,
+              "test_tau_mean": 1.90701,
+              "test_tau_max": 3.77068,
+              "test_dH_mean": 2.02177,
+              "test_dH_max": 5.12609,
+              "realized_suffix_err_mean": 0.70224,
+              "realized_suffix_err_max": 3.32635
+            },
+            "minimax_thompson_lift": {
+              "log_c": 3.20781,
+              "cal_objective": 3.19756,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.93942,
+              "test_lse_err_max": 3.20904,
+              "test_tau_mean": 2.03379,
+              "test_tau_max": 3.60164,
+              "test_dH_mean": 2.11603,
+              "test_dH_max": 5.02127,
+              "realized_suffix_err_mean": 0.70417,
+              "realized_suffix_err_max": 3.32667
+            },
+            "minimax_dH_direct": {
+              "log_c": 3.47275,
+              "cal_objective": 4.38388,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.13813,
+              "test_lse_err_max": 3.45915,
+              "test_tau_mean": 2.2325,
+              "test_tau_max": 3.46316,
+              "test_dH_mean": 2.25502,
+              "test_dH_max": 4.84691,
+              "realized_suffix_err_mean": 0.70664,
+              "realized_suffix_err_max": 3.32708
+            }
+          }
+        },
+        "recent_window": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.59925,
+          "prefix_out_err_max": 3.31852,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 6.17162,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.56621,
+              "test_lse_err_max": 6.54483,
+              "test_tau_mean": 1.6468,
+              "test_tau_max": 6.94004,
+              "test_dH_mean": 1.52329,
+              "test_dH_max": 6.23236,
+              "realized_suffix_err_mean": 0.52907,
+              "realized_suffix_err_max": 3.305
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.08323,
+              "test_lse_err_max": 4.92935,
+              "test_tau_mean": 1.16173,
+              "test_tau_max": 5.32456,
+              "test_dH_mean": 1.30722,
+              "test_dH_max": 5.84357,
+              "realized_suffix_err_mean": 0.58421,
+              "realized_suffix_err_max": 3.31028
+            },
+            "minimax_log_partition": {
+              "log_c": 3.26187,
+              "cal_objective": 2.90975,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.26315,
+              "test_lse_err_max": 3.28296,
+              "test_tau_mean": 2.34165,
+              "test_tau_max": 3.67816,
+              "test_dH_mean": 2.24125,
+              "test_dH_max": 5.07471,
+              "realized_suffix_err_mean": 0.60418,
+              "realized_suffix_err_max": 3.31208
+            },
+            "minimax_thompson_lift": {
+              "log_c": 3.42325,
+              "cal_objective": 3.09411,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.3788,
+              "test_lse_err_max": 3.26163,
+              "test_tau_mean": 2.4573,
+              "test_tau_max": 3.51679,
+              "test_dH_mean": 2.31172,
+              "test_dH_max": 4.97312,
+              "realized_suffix_err_mean": 0.605,
+              "realized_suffix_err_max": 3.31215
+            },
+            "minimax_dH_direct": {
+              "log_c": 5.03011,
+              "cal_objective": 3.29201,
+              "is_flat_plateau": true,
+              "test_lse_err_mean": 3.55507,
+              "test_lse_err_max": 4.86849,
+              "test_tau_mean": 3.64605,
+              "test_tau_max": 4.88062,
+              "test_dH_mean": 2.87854,
+              "test_dH_max": 3.73724,
+              "realized_suffix_err_mean": 0.60882,
+              "realized_suffix_err_max": 3.31249
+            }
+          }
+        },
+        "top_k_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.1876,
+          "prefix_out_err_max": 0.60846,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.92738,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.73808,
+              "test_lse_err_max": 1.7751,
+              "test_tau_mean": 0.7682,
+              "test_tau_max": 1.81379,
+              "test_dH_mean": 0.66319,
+              "test_dH_max": 1.46827,
+              "realized_suffix_err_mean": 0.12203,
+              "realized_suffix_err_max": 0.31237
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.879,
+              "test_lse_err_max": 1.61034,
+              "test_tau_mean": 0.90564,
+              "test_tau_max": 1.61201,
+              "test_dH_mean": 1.01703,
+              "test_dH_max": 2.55977,
+              "realized_suffix_err_mean": 0.18186,
+              "realized_suffix_err_max": 0.49382
+            },
+            "minimax_log_partition": {
+              "log_c": 0.96824,
+              "cal_objective": 0.95914,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.43003,
+              "test_lse_err_max": 0.9631,
+              "test_tau_mean": 0.45734,
+              "test_tau_max": 0.96477,
+              "test_dH_mean": 0.57097,
+              "test_dH_max": 1.58463,
+              "realized_suffix_err_mean": 0.16329,
+              "realized_suffix_err_max": 0.4005
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.98986,
+              "cal_objective": 0.98371,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.43889,
+              "test_lse_err_max": 0.98472,
+              "test_tau_mean": 0.46619,
+              "test_tau_max": 0.98639,
+              "test_dH_mean": 0.5812,
+              "test_dH_max": 1.61904,
+              "realized_suffix_err_mean": 0.16403,
+              "realized_suffix_err_max": 0.40406
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.67673,
+              "cal_objective": 1.11623,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.36667,
+              "test_lse_err_max": 1.09837,
+              "test_tau_mean": 0.39454,
+              "test_tau_max": 1.13706,
+              "test_dH_mean": 0.47753,
+              "test_dH_max": 1.11886,
+              "realized_suffix_err_mean": 0.15238,
+              "realized_suffix_err_max": 0.35716
+            }
+          }
+        },
+        "attention_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.17294,
+          "prefix_out_err_max": 0.51244,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.80185,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.70527,
+              "test_lse_err_max": 1.60569,
+              "test_tau_mean": 0.73307,
+              "test_tau_max": 1.64529,
+              "test_dH_mean": 0.63479,
+              "test_dH_max": 1.35088,
+              "realized_suffix_err_mean": 0.11552,
+              "realized_suffix_err_max": 0.27695
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.91021,
+              "test_lse_err_max": 1.61006,
+              "test_tau_mean": 0.93475,
+              "test_tau_max": 1.61183,
+              "test_dH_mean": 1.03215,
+              "test_dH_max": 2.56037,
+              "realized_suffix_err_mean": 0.16956,
+              "realized_suffix_err_max": 0.42935
+            },
+            "minimax_log_partition": {
+              "log_c": 0.90541,
+              "cal_objective": 0.89644,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.37704,
+              "test_lse_err_max": 0.89999,
+              "test_tau_mean": 0.40213,
+              "test_tau_max": 0.90175,
+              "test_dH_mean": 0.51191,
+              "test_dH_max": 1.48606,
+              "realized_suffix_err_mean": 0.15089,
+              "realized_suffix_err_max": 0.34414
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.92324,
+              "cal_objective": 0.91691,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.38476,
+              "test_lse_err_max": 0.91782,
+              "test_tau_mean": 0.40984,
+              "test_tau_max": 0.91958,
+              "test_dH_mean": 0.52041,
+              "test_dH_max": 1.51418,
+              "realized_suffix_err_mean": 0.15146,
+              "realized_suffix_err_max": 0.34664
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.62931,
+              "cal_objective": 1.03951,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.33422,
+              "test_lse_err_max": 0.97638,
+              "test_tau_mean": 0.35986,
+              "test_tau_max": 1.01598,
+              "test_dH_mean": 0.43818,
+              "test_dH_max": 1.04184,
+              "realized_suffix_err_mean": 0.14131,
+              "realized_suffix_err_max": 0.31265
+            }
+          }
+        },
+        "weighted_compaction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.01319,
+          "prefix_out_err_max": 0.06896,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 0.11936,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.04134,
+              "test_lse_err_max": 0.24972,
+              "test_tau_mean": 0.04345,
+              "test_tau_max": 0.25668,
+              "test_dH_mean": 0.04117,
+              "test_dH_max": 0.22438,
+              "realized_suffix_err_mean": 0.01094,
+              "realized_suffix_err_max": 0.05872
+            },
+            "uniform_T_over_k": {
+              "log_c": 0.28458,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.28188,
+              "test_lse_err_max": 0.5343,
+              "test_tau_mean": 0.2839,
+              "test_tau_max": 0.54126,
+              "test_dH_mean": 0.27589,
+              "test_dH_max": 0.4717,
+              "realized_suffix_err_mean": 0.01316,
+              "realized_suffix_err_max": 0.06827
+            },
+            "minimax_log_partition": {
+              "log_c": 0.00375,
+              "cal_objective": 0.11561,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.04164,
+              "test_lse_err_max": 0.25348,
+              "test_tau_mean": 0.04372,
+              "test_tau_max": 0.26043,
+              "test_dH_mean": 0.04139,
+              "test_dH_max": 0.22743,
+              "realized_suffix_err_mean": 0.01095,
+              "realized_suffix_err_max": 0.05886
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.00409,
+              "cal_objective": 0.11845,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.04169,
+              "test_lse_err_max": 0.25381,
+              "test_tau_mean": 0.04376,
+              "test_tau_max": 0.26077,
+              "test_dH_mean": 0.04144,
+              "test_dH_max": 0.2277,
+              "realized_suffix_err_mean": 0.01095,
+              "realized_suffix_err_max": 0.05888
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.00605,
+              "cal_objective": 0.10605,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.04201,
+              "test_lse_err_max": 0.25578,
+              "test_tau_mean": 0.04407,
+              "test_tau_max": 0.26274,
+              "test_dH_mean": 0.04178,
+              "test_dH_max": 0.2293,
+              "realized_suffix_err_mean": 0.01095,
+              "realized_suffix_err_max": 0.05895
+            }
+          }
+        }
+      }
+    },
+    "delayed_needle_shift": {
+      "T": 332,
+      "k_keep": 66,
+      "H": 180,
+      "M": 2.0,
+      "policies": {
+        "random_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.55279,
+          "prefix_out_err_max": 1.94608,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 8.40629,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.72438,
+              "test_lse_err_max": 8.47984,
+              "test_tau_mean": 2.84353,
+              "test_tau_max": 8.84988,
+              "test_dH_mean": 1.38951,
+              "test_dH_max": 3.91462,
+              "realized_suffix_err_mean": 0.5083,
+              "realized_suffix_err_max": 1.97752
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.59673,
+              "test_lse_err_max": 6.86436,
+              "test_tau_mean": 1.71296,
+              "test_tau_max": 7.2344,
+              "test_dH_mean": 1.13571,
+              "test_dH_max": 3.81484,
+              "realized_suffix_err_mean": 0.53527,
+              "realized_suffix_err_max": 1.9464
+            },
+            "minimax_log_partition": {
+              "log_c": 4.20365,
+              "cal_objective": 4.20264,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.02766,
+              "test_lse_err_max": 4.27619,
+              "test_tau_mean": 3.14371,
+              "test_tau_max": 4.64624,
+              "test_dH_mean": 1.94477,
+              "test_dH_max": 3.38411,
+              "realized_suffix_err_mean": 0.55607,
+              "realized_suffix_err_max": 1.94601
+            },
+            "minimax_thompson_lift": {
+              "log_c": 4.38761,
+              "cal_objective": 4.38693,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.12986,
+              "test_lse_err_max": 4.38696,
+              "test_tau_mean": 3.24591,
+              "test_tau_max": 4.46227,
+              "test_dH_mean": 1.97649,
+              "test_dH_max": 3.33214,
+              "realized_suffix_err_mean": 0.55645,
+              "realized_suffix_err_max": 1.946
+            },
+            "minimax_dH_direct": {
+              "log_c": 4.55746,
+              "cal_objective": 3.25625,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.22422,
+              "test_lse_err_max": 4.55681,
+              "test_tau_mean": 3.34028,
+              "test_tau_max": 4.55702,
+              "test_dH_mean": 2.00144,
+              "test_dH_max": 3.2805,
+              "realized_suffix_err_mean": 0.55674,
+              "realized_suffix_err_max": 1.946
+            }
+          }
+        },
+        "recent_window": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.81133,
+          "prefix_out_err_max": 2.00505,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 8.42655,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.51114,
+              "test_lse_err_max": 8.73059,
+              "test_tau_mean": 3.68448,
+              "test_tau_max": 9.13753,
+              "test_dH_mean": 1.79541,
+              "test_dH_max": 3.92752,
+              "realized_suffix_err_mean": 0.74813,
+              "realized_suffix_err_max": 2.00705
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.16034,
+              "test_lse_err_max": 7.11511,
+              "test_tau_mean": 2.33056,
+              "test_tau_max": 7.52205,
+              "test_dH_mean": 1.41733,
+              "test_dH_max": 3.84193,
+              "realized_suffix_err_mean": 0.78919,
+              "realized_suffix_err_max": 2.00364
+            },
+            "minimax_log_partition": {
+              "log_c": 4.58084,
+              "cal_objective": 3.84571,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.14537,
+              "test_lse_err_max": 4.14975,
+              "test_tau_mean": 3.31552,
+              "test_tau_max": 4.5567,
+              "test_dH_mean": 2.01362,
+              "test_dH_max": 3.37246,
+              "realized_suffix_err_mean": 0.81518,
+              "realized_suffix_err_max": 2.00471
+            },
+            "minimax_thompson_lift": {
+              "log_c": 4.74732,
+              "cal_objective": 4.08615,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.20086,
+              "test_lse_err_max": 4.30273,
+              "test_tau_mean": 3.37101,
+              "test_tau_max": 4.39022,
+              "test_dH_mean": 2.02036,
+              "test_dH_max": 3.326,
+              "realized_suffix_err_mean": 0.81546,
+              "realized_suffix_err_max": 2.00473
+            },
+            "minimax_dH_direct": {
+              "log_c": 6.67352,
+              "cal_objective": 2.40875,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 3.84387,
+              "test_lse_err_max": 6.22893,
+              "test_tau_mean": 4.0148,
+              "test_tau_max": 6.28713,
+              "test_dH_mean": 1.9282,
+              "test_dH_max": 2.55815,
+              "realized_suffix_err_mean": 0.81681,
+              "realized_suffix_err_max": 2.00479
+            }
+          }
+        },
+        "top_k_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.23363,
+          "prefix_out_err_max": 1.75295,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.74712,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.19157,
+              "test_lse_err_max": 8.55948,
+              "test_tau_mean": 1.24715,
+              "test_tau_max": 8.88588,
+              "test_dH_mean": 0.62585,
+              "test_dH_max": 3.91456,
+              "realized_suffix_err_mean": 0.17992,
+              "realized_suffix_err_max": 1.92244
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.0982,
+              "test_lse_err_max": 6.94399,
+              "test_tau_mean": 1.14983,
+              "test_tau_max": 7.2704,
+              "test_dH_mean": 0.88523,
+              "test_dH_max": 3.81435,
+              "realized_suffix_err_mean": 0.2225,
+              "realized_suffix_err_max": 1.81543
+            },
+            "minimax_log_partition": {
+              "log_c": 0.87402,
+              "cal_objective": 0.8731,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.82386,
+              "test_lse_err_max": 7.68546,
+              "test_tau_mean": 0.87838,
+              "test_tau_max": 8.01186,
+              "test_dH_mean": 0.63331,
+              "test_dH_max": 3.87006,
+              "realized_suffix_err_mean": 0.20517,
+              "realized_suffix_err_max": 1.86494
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.91152,
+              "cal_objective": 0.9109,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.81409,
+              "test_lse_err_max": 7.64796,
+              "test_tau_mean": 0.86847,
+              "test_tau_max": 7.97436,
+              "test_dH_mean": 0.63681,
+              "test_dH_max": 3.86768,
+              "realized_suffix_err_mean": 0.20619,
+              "realized_suffix_err_max": 1.86232
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.64374,
+              "cal_objective": 0.63804,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.90686,
+              "test_lse_err_max": 7.91574,
+              "test_tau_mean": 0.9619,
+              "test_tau_max": 8.24214,
+              "test_dH_mean": 0.62327,
+              "test_dH_max": 3.88367,
+              "realized_suffix_err_mean": 0.19865,
+              "realized_suffix_err_max": 1.88096
+            }
+          }
+        },
+        "attention_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.22365,
+          "prefix_out_err_max": 1.75306,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 1.72867,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.1638,
+              "test_lse_err_max": 8.5527,
+              "test_tau_mean": 1.21668,
+              "test_tau_max": 8.8817,
+              "test_dH_mean": 0.60969,
+              "test_dH_max": 3.91447,
+              "realized_suffix_err_mean": 0.17469,
+              "realized_suffix_err_max": 1.92516
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.12621,
+              "test_lse_err_max": 6.93722,
+              "test_tau_mean": 1.1755,
+              "test_tau_max": 7.26622,
+              "test_dH_mean": 0.89251,
+              "test_dH_max": 3.81419,
+              "realized_suffix_err_mean": 0.21468,
+              "realized_suffix_err_max": 1.82248
+            },
+            "minimax_log_partition": {
+              "log_c": 0.86479,
+              "cal_objective": 0.86387,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.80795,
+              "test_lse_err_max": 7.68791,
+              "test_tau_mean": 0.8597,
+              "test_tau_max": 8.01691,
+              "test_dH_mean": 0.61878,
+              "test_dH_max": 3.87052,
+              "realized_suffix_err_mean": 0.1982,
+              "realized_suffix_err_max": 1.87049
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.89918,
+              "cal_objective": 0.89857,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.80039,
+              "test_lse_err_max": 7.65352,
+              "test_tau_mean": 0.85205,
+              "test_tau_max": 7.98252,
+              "test_dH_mean": 0.6226,
+              "test_dH_max": 3.86836,
+              "realized_suffix_err_mean": 0.19908,
+              "realized_suffix_err_max": 1.86818
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.63089,
+              "cal_objective": 0.62553,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.88581,
+              "test_lse_err_max": 7.92181,
+              "test_tau_mean": 0.93812,
+              "test_tau_max": 8.25081,
+              "test_dH_mean": 0.60643,
+              "test_dH_max": 3.88427,
+              "realized_suffix_err_mean": 0.19195,
+              "realized_suffix_err_max": 1.8861
+            }
+          }
+        },
+        "weighted_compaction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.13575,
+          "prefix_out_err_max": 1.92481,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 0.27569,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.39118,
+              "test_lse_err_max": 7.22448,
+              "test_tau_mean": 0.42002,
+              "test_tau_max": 7.60622,
+              "test_dH_mean": 0.2492,
+              "test_dH_max": 3.84627,
+              "realized_suffix_err_mean": 0.13155,
+              "realized_suffix_err_max": 1.95104
+            },
+            "uniform_T_over_k": {
+              "log_c": 0.26224,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.58372,
+              "test_lse_err_max": 6.96224,
+              "test_tau_mean": 0.6126,
+              "test_tau_max": 7.34398,
+              "test_dH_mean": 0.38324,
+              "test_dH_max": 3.82506,
+              "realized_suffix_err_mean": 0.13236,
+              "realized_suffix_err_max": 1.94593
+            },
+            "minimax_log_partition": {
+              "log_c": 0.07819,
+              "cal_objective": 0.1975,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.43181,
+              "test_lse_err_max": 7.1463,
+              "test_tau_mean": 0.46068,
+              "test_tau_max": 7.52803,
+              "test_dH_mean": 0.28029,
+              "test_dH_max": 3.8403,
+              "realized_suffix_err_mean": 0.1317,
+              "realized_suffix_err_max": 1.94947
+            },
+            "minimax_thompson_lift": {
+              "log_c": 0.07521,
+              "cal_objective": 0.21355,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.42981,
+              "test_lse_err_max": 7.14928,
+              "test_tau_mean": 0.45869,
+              "test_tau_max": 7.53101,
+              "test_dH_mean": 0.27885,
+              "test_dH_max": 3.84053,
+              "realized_suffix_err_mean": 0.13169,
+              "realized_suffix_err_max": 1.94953
+            },
+            "minimax_dH_direct": {
+              "log_c": 0.07819,
+              "cal_objective": 0.17419,
+              "is_flat_plateau": true,
+              "test_lse_err_mean": 0.43181,
+              "test_lse_err_max": 7.1463,
+              "test_tau_mean": 0.46068,
+              "test_tau_max": 7.52803,
+              "test_dH_mean": 0.28029,
+              "test_dH_max": 3.8403,
+              "realized_suffix_err_mean": 0.1317,
+              "realized_suffix_err_max": 1.94947
+            }
+          }
+        }
+      }
+    },
+    "low_coherence_hard": {
+      "T": 332,
+      "k_keep": 66,
+      "H": 180,
+      "M": 1.2882,
+      "policies": {
+        "random_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.21358,
+          "prefix_out_err_max": 1.1803,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 5.68768,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.40861,
+              "test_lse_err_max": 5.50864,
+              "test_tau_mean": 1.49261,
+              "test_tau_max": 5.85796,
+              "test_dH_mean": 0.52653,
+              "test_dH_max": 2.08694,
+              "realized_suffix_err_mean": 0.10516,
+              "realized_suffix_err_max": 1.15482
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.73712,
+              "test_lse_err_max": 3.89316,
+              "test_tau_mean": 0.8152,
+              "test_tau_max": 4.24248,
+              "test_dH_mean": 0.49144,
+              "test_dH_max": 1.86709,
+              "realized_suffix_err_mean": 0.09117,
+              "realized_suffix_err_max": 1.17214
+            },
+            "minimax_log_partition": {
+              "log_c": 2.85286,
+              "cal_objective": 2.83482,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.69527,
+              "test_lse_err_max": 2.83306,
+              "test_tau_mean": 1.77163,
+              "test_tau_max": 3.00511,
+              "test_dH_mean": 0.81491,
+              "test_dH_max": 1.58694,
+              "realized_suffix_err_mean": 0.15244,
+              "realized_suffix_err_max": 1.17628
+            },
+            "minimax_thompson_lift": {
+              "log_c": 3.02614,
+              "cal_objective": 3.01207,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.84353,
+              "test_lse_err_max": 3.00635,
+              "test_tau_mean": 1.91988,
+              "test_tau_max": 3.01198,
+              "test_dH_mean": 0.86292,
+              "test_dH_max": 1.53949,
+              "realized_suffix_err_mean": 0.16782,
+              "realized_suffix_err_max": 1.17656
+            },
+            "minimax_dH_direct": {
+              "log_c": 3.0911,
+              "cal_objective": 1.59893,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.8991,
+              "test_lse_err_max": 3.0713,
+              "test_tau_mean": 1.97546,
+              "test_tau_max": 3.07694,
+              "test_dH_mean": 0.88044,
+              "test_dH_max": 1.53981,
+              "realized_suffix_err_mean": 0.17404,
+              "realized_suffix_err_max": 1.17666
+            }
+          }
+        },
+        "recent_window": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.38321,
+          "prefix_out_err_max": 1.05199,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 5.75732,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 2.25147,
+              "test_lse_err_max": 5.50904,
+              "test_tau_mean": 2.38939,
+              "test_tau_max": 5.85549,
+              "test_dH_mean": 0.86931,
+              "test_dH_max": 2.08516,
+              "realized_suffix_err_mean": 0.27457,
+              "realized_suffix_err_max": 1.03042
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.02626,
+              "test_lse_err_max": 3.89356,
+              "test_tau_mean": 1.16055,
+              "test_tau_max": 4.24001,
+              "test_dH_mean": 0.63328,
+              "test_dH_max": 1.8677,
+              "realized_suffix_err_mean": 0.25958,
+              "realized_suffix_err_max": 1.03753
+            },
+            "minimax_log_partition": {
+              "log_c": 2.88974,
+              "cal_objective": 2.86758,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.58172,
+              "test_lse_err_max": 2.87237,
+              "test_tau_mean": 1.71456,
+              "test_tau_max": 2.96574,
+              "test_dH_mean": 0.8174,
+              "test_dH_max": 1.57978,
+              "realized_suffix_err_mean": 0.32711,
+              "realized_suffix_err_max": 1.04331
+            },
+            "minimax_thompson_lift": {
+              "log_c": 3.04866,
+              "cal_objective": 3.03267,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.66118,
+              "test_lse_err_max": 3.03129,
+              "test_tau_mean": 1.79402,
+              "test_tau_max": 3.03584,
+              "test_dH_mean": 0.8425,
+              "test_dH_max": 1.53804,
+              "realized_suffix_err_mean": 0.34181,
+              "realized_suffix_err_max": 1.04368
+            },
+            "minimax_dH_direct": {
+              "log_c": 3.11239,
+              "cal_objective": 1.53552,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.69304,
+              "test_lse_err_max": 3.09501,
+              "test_tau_mean": 1.82588,
+              "test_tau_max": 3.09956,
+              "test_dH_mean": 0.85227,
+              "test_dH_max": 1.5603,
+              "realized_suffix_err_mean": 0.34812,
+              "realized_suffix_err_max": 1.04382
+            }
+          }
+        },
+        "top_k_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.23082,
+          "prefix_out_err_max": 1.12925,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 5.03017,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.49784,
+              "test_lse_err_max": 5.37765,
+              "test_tau_mean": 1.58742,
+              "test_tau_max": 5.68761,
+              "test_dH_mean": 0.56198,
+              "test_dH_max": 2.13026,
+              "realized_suffix_err_mean": 0.12239,
+              "realized_suffix_err_max": 1.10398
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.75869,
+              "test_lse_err_max": 3.76217,
+              "test_tau_mean": 0.84289,
+              "test_tau_max": 4.07213,
+              "test_dH_mean": 0.50536,
+              "test_dH_max": 1.87811,
+              "realized_suffix_err_mean": 0.10821,
+              "realized_suffix_err_max": 1.11972
+            },
+            "minimax_log_partition": {
+              "log_c": 2.52311,
+              "cal_objective": 2.50706,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.40961,
+              "test_lse_err_max": 2.85453,
+              "test_tau_mean": 1.49191,
+              "test_tau_max": 3.16449,
+              "test_dH_mean": 0.72235,
+              "test_dH_max": 1.66084,
+              "realized_suffix_err_mean": 0.14495,
+              "realized_suffix_err_max": 1.12387
+            },
+            "minimax_thompson_lift": {
+              "log_c": 2.67675,
+              "cal_objective": 2.66534,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.53508,
+              "test_lse_err_max": 2.7009,
+              "test_tau_mean": 1.61738,
+              "test_tau_max": 3.01086,
+              "test_dH_mean": 0.76545,
+              "test_dH_max": 1.6187,
+              "realized_suffix_err_mean": 0.15566,
+              "realized_suffix_err_max": 1.12431
+            },
+            "minimax_dH_direct": {
+              "log_c": 2.68242,
+              "cal_objective": 1.44481,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.53971,
+              "test_lse_err_max": 2.69522,
+              "test_tau_mean": 1.62202,
+              "test_tau_max": 3.00518,
+              "test_dH_mean": 0.76703,
+              "test_dH_max": 1.61714,
+              "realized_suffix_err_mean": 0.15608,
+              "realized_suffix_err_max": 1.12432
+            }
+          }
+        },
+        "attention_eviction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.22994,
+          "prefix_out_err_max": 1.12743,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 5.0208,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.48655,
+              "test_lse_err_max": 5.5315,
+              "test_tau_mean": 1.57584,
+              "test_tau_max": 5.83304,
+              "test_dH_mean": 0.55732,
+              "test_dH_max": 2.1192,
+              "realized_suffix_err_mean": 0.12126,
+              "realized_suffix_err_max": 1.10424
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.61548,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.76874,
+              "test_lse_err_max": 3.91602,
+              "test_tau_mean": 0.8525,
+              "test_tau_max": 4.21756,
+              "test_dH_mean": 0.50668,
+              "test_dH_max": 1.85805,
+              "realized_suffix_err_mean": 0.1077,
+              "realized_suffix_err_max": 1.11878
+            },
+            "minimax_log_partition": {
+              "log_c": 2.51833,
+              "cal_objective": 2.50247,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.41462,
+              "test_lse_err_max": 3.01317,
+              "test_tau_mean": 1.49666,
+              "test_tau_max": 3.31471,
+              "test_dH_mean": 0.72388,
+              "test_dH_max": 1.63633,
+              "realized_suffix_err_mean": 0.14472,
+              "realized_suffix_err_max": 1.12244
+            },
+            "minimax_thompson_lift": {
+              "log_c": 2.68035,
+              "cal_objective": 2.66909,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.54739,
+              "test_lse_err_max": 2.85115,
+              "test_tau_mean": 1.62942,
+              "test_tau_max": 3.15269,
+              "test_dH_mean": 0.76949,
+              "test_dH_max": 1.59007,
+              "realized_suffix_err_mean": 0.15613,
+              "realized_suffix_err_max": 1.12285
+            },
+            "minimax_dH_direct": {
+              "log_c": 2.71103,
+              "cal_objective": 1.45612,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.57253,
+              "test_lse_err_max": 2.82047,
+              "test_tau_mean": 1.65456,
+              "test_tau_max": 3.12202,
+              "test_dH_mean": 0.77802,
+              "test_dH_max": 1.58109,
+              "realized_suffix_err_mean": 0.15845,
+              "realized_suffix_err_max": 1.12292
+            }
+          }
+        },
+        "weighted_compaction": {
+          "k_kept": 66,
+          "prefix_out_err_mean": 0.205,
+          "prefix_out_err_max": 1.09366,
+          "calibrators": {
+            "uncalibrated": {
+              "log_c": 0.0,
+              "cal_objective": 4.91253,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.4568,
+              "test_lse_err_max": 5.45416,
+              "test_tau_mean": 1.53393,
+              "test_tau_max": 5.75351,
+              "test_dH_mean": 0.54086,
+              "test_dH_max": 2.13063,
+              "realized_suffix_err_mean": 0.11407,
+              "realized_suffix_err_max": 1.08206
+            },
+            "uniform_T_over_k": {
+              "log_c": 1.57357,
+              "cal_objective": null,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 0.76687,
+              "test_lse_err_max": 3.88059,
+              "test_tau_mean": 0.84203,
+              "test_tau_max": 4.17994,
+              "test_dH_mean": 0.48305,
+              "test_dH_max": 1.88647,
+              "realized_suffix_err_mean": 0.09788,
+              "realized_suffix_err_max": 1.08764
+            },
+            "minimax_log_partition": {
+              "log_c": 2.44382,
+              "cal_objective": 2.4687,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.38069,
+              "test_lse_err_max": 3.01034,
+              "test_tau_mean": 1.45459,
+              "test_tau_max": 3.30969,
+              "test_dH_mean": 0.69225,
+              "test_dH_max": 1.6804,
+              "realized_suffix_err_mean": 0.1321,
+              "realized_suffix_err_max": 1.08968
+            },
+            "minimax_thompson_lift": {
+              "log_c": 2.53694,
+              "cal_objective": 2.67262,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.45699,
+              "test_lse_err_max": 2.91722,
+              "test_tau_mean": 1.53089,
+              "test_tau_max": 3.21657,
+              "test_dH_mean": 0.71859,
+              "test_dH_max": 1.65457,
+              "realized_suffix_err_mean": 0.13825,
+              "realized_suffix_err_max": 1.08982
+            },
+            "minimax_dH_direct": {
+              "log_c": 2.86406,
+              "cal_objective": 1.46339,
+              "is_flat_plateau": false,
+              "test_lse_err_mean": 1.72505,
+              "test_lse_err_max": 2.88288,
+              "test_tau_mean": 1.79895,
+              "test_tau_max": 2.90889,
+              "test_dH_mean": 0.808,
+              "test_dH_max": 1.56238,
+              "realized_suffix_err_mean": 0.16352,
+              "realized_suffix_err_max": 1.09026
+            }
+          }
+        }
+      }
+    }
+  }
+}

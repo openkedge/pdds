@@ -1,0 +1,362 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_blocks": 4,
+  "tokens_per_block": 256,
+  "total_stream_tokens": 1024,
+  "target_byte_ratio": 0.25,
+  "device": "mps",
+  "dtype": "bfloat16",
+  "elapsed_sec": 31.25,
+  "policies": {
+    "full_kv": {
+      "mode": "full_kv",
+      "final_logical_len": 1024,
+      "sealed_blocks_per_head": 0,
+      "final_physical_byte_ratio": 1.0,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 0.0,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "247636",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "617227",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 617227\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "616052",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 616052\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "156721",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 156721\n\nQuestion: What is the verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 0,
+          "sealed_len": 0,
+          "persistent_byte_ratio": 1.0,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 0.0
+        }
+      ],
+      "final_last_logits_norm": 1101.9736,
+      "final_step_kl_vs_full": 0.0
+    },
+    "one_shot_cast": {
+      "mode": "one_shot_cast",
+      "final_logical_len": 1024,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.25,
+      "cumulative_max_tau_cert": 1.9951,
+      "total_maintenance_ms": 2391.8,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "247636",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "617227",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 617227\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "616052",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 616052\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "156721",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 156721\n\nQuestion: What is the verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 976,
+          "persistent_byte_ratio": 0.25,
+          "cumulative_max_tau_cert": 1.9951,
+          "maintenance_ms": 2391.8
+        }
+      ],
+      "final_last_logits_norm": 1101.9736,
+      "final_step_kl_vs_full": 0.0
+    },
+    "streaming_single_seal_cast": {
+      "mode": "streaming_single_seal_cast",
+      "final_logical_len": 1024,
+      "sealed_blocks_per_head": 4,
+      "final_physical_byte_ratio": 0.2851,
+      "cumulative_max_tau_cert": 1.94091,
+      "total_maintenance_ms": 6194.96,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "247636",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "617227",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 617227\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "616052",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 616052\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "156721",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 156721\n\nQuestion: What is the verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 208,
+          "total_logical_len": 256,
+          "persistent_byte_ratio": 0.3906,
+          "cumulative_max_tau_cert": 1.8594,
+          "maintenance_ms": 1615.68
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 464,
+          "total_logical_len": 512,
+          "persistent_byte_ratio": 0.3203,
+          "cumulative_max_tau_cert": 1.90367,
+          "maintenance_ms": 1637.58
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 720,
+          "total_logical_len": 768,
+          "persistent_byte_ratio": 0.2969,
+          "cumulative_max_tau_cert": 1.90367,
+          "maintenance_ms": 1479.86
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 976,
+          "total_logical_len": 1024,
+          "persistent_byte_ratio": 0.2851,
+          "cumulative_max_tau_cert": 1.94091,
+          "maintenance_ms": 1461.84
+        }
+      ],
+      "final_last_logits_norm": 1063.2534,
+      "final_step_kl_vs_full": 0.003242
+    },
+    "streaming_single_seal_out_err": {
+      "mode": "streaming_single_seal_out_err",
+      "final_logical_len": 1024,
+      "sealed_blocks_per_head": 4,
+      "final_physical_byte_ratio": 0.2851,
+      "cumulative_max_tau_cert": 1.94091,
+      "total_maintenance_ms": 5730.8,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "247636",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "617227",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 617227\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "616052",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 616052\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "156721",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 156721\n\nQuestion: What is the verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 208,
+          "total_logical_len": 256,
+          "persistent_byte_ratio": 0.3906,
+          "cumulative_max_tau_cert": 1.8594,
+          "maintenance_ms": 1329.54
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 464,
+          "total_logical_len": 512,
+          "persistent_byte_ratio": 0.3202,
+          "cumulative_max_tau_cert": 1.90367,
+          "maintenance_ms": 1461.01
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 720,
+          "total_logical_len": 768,
+          "persistent_byte_ratio": 0.2968,
+          "cumulative_max_tau_cert": 1.90367,
+          "maintenance_ms": 1490.38
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 976,
+          "total_logical_len": 1024,
+          "persistent_byte_ratio": 0.2851,
+          "cumulative_max_tau_cert": 1.94091,
+          "maintenance_ms": 1449.87
+        }
+      ],
+      "final_last_logits_norm": 1114.856,
+      "final_step_kl_vs_full": 0.001435
+    },
+    "forbidden_requantize_control": {
+      "mode": "forbidden_requantize_control",
+      "final_logical_len": 1024,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.2272,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 1796.67,
+      "delayed_retrieval_em_mean": 0.0,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "247636",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 267301\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 1,
+          "expected": "617227",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 2,
+          "expected": "616052",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 247636\n\nQuestion: What is the verified security code"
+        },
+        {
+          "block_idx": 3,
+          "expected": "156721",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 216736\n\nQuestion: What is the verified security code"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 208,
+          "total_logical_len": 256,
+          "persistent_byte_ratio": 0.3906,
+          "cumulative_max_tau_cert": 1.8594,
+          "maintenance_ms": 1320.43
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 464,
+          "total_logical_len": 512,
+          "persistent_byte_ratio": 0.2668,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 175.17
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 720,
+          "total_logical_len": 768,
+          "persistent_byte_ratio": 0.2404,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 146.75
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 976,
+          "total_logical_len": 1024,
+          "persistent_byte_ratio": 0.2272,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 154.32
+        }
+      ],
+      "final_last_logits_norm": 1062.8687,
+      "final_step_kl_vs_full": 0.101897
+    }
+  }
+}
