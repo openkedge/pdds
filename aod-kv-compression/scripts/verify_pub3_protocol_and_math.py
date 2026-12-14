@@ -501,25 +501,32 @@ def audit_p1_mathematics() -> dict[str, Any]:
     assert p_x_neg < 0.0 and mono_viol == 0 and comp_viol == 0 and cont_viol == 0
 
     # 2. Synthetic finite-precision post-projection rounding check
+    # Separate single-cast output unit roundoff u_p from fp32 norm/scale/multiply rounding gamma_proj <= 8 * u_fp32.
     g = torch.Generator().manual_seed(20261214)
     V_syn = torch.randn(4096, 128, generator=g, dtype=torch.float32)
     M_syn = float(torch.linalg.vector_norm(V_syn, dim=-1).max().item()) * 0.5
+    u_fp32 = 2.0**-24
+    gamma_proj = 8.0 * u_fp32  # conservative multi-op fp32 norm/div/mul bound
     rounding_syn = {}
-    for name, dt, u_p, guard_factor in [
-        ("bfloat16", torch.bfloat16, 2.0**-8, 1.0 + 2.0**-7),
-        ("float16", torch.float16, 2.0**-11, 1.0 + 2.0**-10),
-        ("float32", torch.float32, 2.0**-24, 1.0 + 8.0 * 2.0**-24),
+    for name, dt, u_p in [
+        ("bfloat16", torch.bfloat16, 2.0**-8),
+        ("float16", torch.float16, 2.0**-11),
+        ("float32", torch.float32, u_fp32),
     ]:
+        eff_factor = (1.0 + u_p) * (1.0 + gamma_proj)
         Vp = project_admissible_values_gpu(V_syn.to(dt), M_syn)
         nr = torch.linalg.vector_norm(Vp.float(), dim=-1) / M_syn
-        Vg = project_admissible_values_gpu(V_syn.to(dt), M_syn / guard_factor)
+        Vg = project_admissible_values_gpu(V_syn.to(dt), M_syn / eff_factor)
         nrg = torch.linalg.vector_norm(Vg.float(), dim=-1) / M_syn
+        assert int((nr > eff_factor).sum().item()) == 0
         assert int((nrg > 1.0).sum().item()) == 0
         rounding_syn[name] = {
             "unit_roundoff": u_p,
+            "gamma_proj_fp32": gamma_proj,
+            "eff_factor": eff_factor,
             "naive_max_norm_over_M": round(float(nr.max().item()), 8),
             "naive_exceed_M_count": int((nr > 1.0).sum().item()),
-            "naive_exceed_1_plus_u_count": int((nr > 1.0 + u_p + 1e-6).sum().item()),
+            "naive_exceed_eff_factor_count": int((nr > eff_factor).sum().item()),
             "guarded_max_norm_over_M": round(float(nrg.max().item()), 8),
             "guarded_exceed_M_count": int((nrg > 1.0).sum().item()),
         }

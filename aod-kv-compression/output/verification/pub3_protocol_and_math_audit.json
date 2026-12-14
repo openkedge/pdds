@@ -146,26 +146,32 @@
     "finite_precision_post_projection_rounding": {
       "bfloat16": {
         "unit_roundoff": 0.00390625,
+        "gamma_proj_fp32": 4.76837158203125e-07,
+        "eff_factor": 1.0039067286998034,
         "naive_max_norm_over_M": 1.00142837,
         "naive_exceed_M_count": 1969,
-        "naive_exceed_1_plus_u_count": 0,
-        "guarded_max_norm_over_M": 0.9930979,
+        "naive_exceed_eff_factor_count": 0,
+        "guarded_max_norm_over_M": 0.99715781,
         "guarded_exceed_M_count": 0
       },
       "float16": {
         "unit_roundoff": 0.00048828125,
+        "gamma_proj_fp32": 4.76837158203125e-07,
+        "eff_factor": 1.0004887583199888,
         "naive_max_norm_over_M": 1.00014102,
         "naive_exceed_M_count": 2059,
-        "naive_exceed_1_plus_u_count": 0,
-        "guarded_max_norm_over_M": 0.99912483,
+        "naive_exceed_eff_factor_count": 0,
+        "guarded_max_norm_over_M": 0.99962616,
         "guarded_exceed_M_count": 0
       },
       "float32": {
         "unit_roundoff": 5.960464477539063e-08,
+        "gamma_proj_fp32": 4.76837158203125e-07,
+        "eff_factor": 1.0000005364418314,
         "naive_max_norm_over_M": 1.00000024,
         "naive_exceed_M_count": 1168,
-        "naive_exceed_1_plus_u_count": 0,
-        "guarded_max_norm_over_M": 0.9999997,
+        "naive_exceed_eff_factor_count": 0,
+        "guarded_max_norm_over_M": 0.99999964,
         "guarded_exceed_M_count": 0
       }
     },

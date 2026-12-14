@@ -168,7 +168,7 @@ def make_fig1_hidden_mass() -> None:
     ax.set_ylabel("Held-Out Error (% of $H=0$ Baseline)")
     ax.set_ylim(74, 105)
     ax.set_title("(c) Horizon Transition at 32K (25% Bytes)")
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.6)
+    ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.50), frameon=True, framealpha=0.94, fontsize=6.5)
 
     fig.tight_layout()
     _save(fig, "fig1_hidden_mass")
@@ -274,8 +274,8 @@ def make_fig2_aod_efficacy() -> None:
     ax.set_ylim(-76, 17)
     ax.set_title("(c) 4K Component Attribution (n=100/model)")
     ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.6)
-    ax.text(0.02, 0.92, "*Combines AOD, offline reg., & +0.2 pp LB bytes",
-            transform=ax.transAxes, fontsize=5.8, style="italic", color="#444444")
+    ax.text(0.02, 0.92, "*Combines AOD, offline reg., & +0.2 pp avg (+0.8–1.1 pp short LB)",
+            transform=ax.transAxes, fontsize=5.3, style="italic", color="#444444")
 
     fig.tight_layout()
     _save(fig, "fig2_aod_efficacy")
@@ -562,9 +562,9 @@ def make_app_fig2_baselines_protection() -> None:
     ce1 = p0["p0_5_mckp_optimality_audit"]["counterexample_1_lp_dominated_interior"]
     ce2 = p0["p0_5_mckp_optimality_audit"]["counterexample_2_hull_boundary_packing"]
     p2_vram = p0["p0_1_raw_metric_and_sig_audit"]["reproduced_runs"]["inference_llama8b_32768_k020.json"]["working_vs_packed_bytes_prompt0"]["cast_observability_alloc"]
-    labels_c = ["MCKP CE1\n(Interior)", "MCKP CE2\n(Packing)", "Llama 32K\nVRAM (GB)"]
-    old_v = [ce1["hull_greedy_risk"], ce2["hull_greedy_risk"], p2_vram["pytorch_working_kv_bytes"] / 1e9]
-    new_v = [ce1["exact_dp_risk"], ce2["exact_dp_risk"], 1.088]
+    labels_c = ["MCKP CE1\n(Interior)", "MCKP CE2\n(Packing)", "Llama 32K\nVRAM (GiB)"]
+    old_v = [ce1["hull_greedy_risk"], ce2["hull_greedy_risk"], p2_vram["pytorch_working_kv_bytes"] / (1024**3)]
+    new_v = [ce1["exact_dp_risk"], ce2["exact_dp_risk"], p2_vram["packed_logical_bytes"] / (1024**3)]
     xc = np.arange(len(labels_c))
     wc = 0.34
     b_o = ax.bar(xc - wc / 2, old_v, wc, label="Hull Greedy / Unpacked Cache", color="#d95f02", edgecolor="#662900", lw=0.5)
@@ -575,7 +575,7 @@ def make_app_fig2_baselines_protection() -> None:
                 ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#b3261e")
     ax.set_xticks(xc)
     ax.set_xticklabels(labels_c)
-    ax.set_ylabel("Objective Risk / Allocated VRAM (GB)")
+    ax.set_ylabel("Objective Risk / Allocated VRAM (GiB)")
     ax.set_ylim(0, 26.0)
     ax.set_title("(c) Knapsack Exactness & Packed Storage")
     ax.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.3)
