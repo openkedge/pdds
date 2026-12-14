@@ -1025,10 +1025,12 @@ def compress_prefill_into_packed_cache(
                     cls: list[tuple[int, float, tuple[str, int, int, float]]] = []
                     for rn, bk, bv, pf in UNIFORM_CANDIDATE_SPECS:
                         if bk == 16 and bv == 16:
-                            p_bytes = full_hist_bytes_per_head
+                            p_bytes = full_hist_bytes_per_head + 32
                         else:
-                            k_code = int(math.ceil(T_hist * head_dim * bk / 8.0))
-                            v_code = int(math.ceil(T_hist * head_dim * bv / 8.0))
+                            l_pad = ((T_hist + group_size - 1) // group_size) * group_size
+                            d_pad = ((head_dim + group_size - 1) // group_size) * group_size
+                            k_code = (head_dim * l_pad * bk + 7) // 8
+                            v_code = (T_hist * d_pad * bv + 7) // 8
                             k_param = int(head_dim * math.ceil(T_hist / group_size) * 4)
                             v_param = int(T_hist * math.ceil(head_dim / group_size) * 4)
                             n_p = max(1, min(T_hist, (int(round(full_hist_bytes_per_head * pf)) - 16) // (4 * head_dim + 4))) if pf > 0.0 else 0

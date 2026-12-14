@@ -53,7 +53,7 @@ def main() -> None:
     n_ok, n_e5_all, n_e5_json = verify_manifest()
     print(
         f"ARTIFACT INTEGRITY PASSED: {n_ok}/{n_ok} files verified "
-        f"({n_e5_all} verbatim e5a13ef baseline files, including {n_e5_json} immutable raw GPU JSONs)."
+        f"({n_e5_all} verbatim e5a13ef baseline files, including {n_e5_json} immutable baseline output JSONs)."
     )
 
     if args.run_checks:

@@ -4,7 +4,7 @@
   "source_provenance": {
     "archived_gpu_baseline_commit": "e5a13ef97ba6af263b636ee04dffb7a292113812",
     "pre_publication_snapshot_commit": "89dd433",
-    "note": "All 40 archived raw RTX 3090 CUDA JSON outputs in output/pass3/, output/pass2/, and output/atlas/ are bit-for-bit identical to baseline commit e5a13ef97ba6af263b636ee04dffb7a292113812."
+    "note": "All 45 archived baseline JSON outputs (36 RTX 3090 7B/8B CUDA logs, 6 Qwen2.5-0.5B logs, and 3 synthetic/diagnostic verification JSONs across output/pass3/, output/pass2/, output/atlas/, and output/verification/) are bit-for-bit identical to baseline commit e5a13ef97ba6af263b636ee04dffb7a292113812."
   },
   "models": {
     "qwen25_7b_instruct": {
@@ -53,7 +53,7 @@
     }
   },
   "hardware_used_for_archived_gpu_runs": {
-    "gpu": "NVIDIA GeForce RTX 3090 (24 GB VRAM)",
+    "gpu": "NVIDIA GeForce RTX 3090 (24 GiB VRAM)",
     "sdpa_backend_verified": "flash_attention (100% of archived CUDA runs via torch.profiler)"
   }
 }

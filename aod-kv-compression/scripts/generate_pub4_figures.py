@@ -519,7 +519,7 @@ def make_fig4_memory_runtime() -> None:
     ax.set_xticks(x)
     ax.set_xticklabels([c[0] for c in cfgs])
     ax.set_ylabel("Ratio vs. Full-KV (1.0× = Parity)")
-    ax.set_ylim(0, 5.95)
+    ax.set_ylim(0, 4.95)
     ax.set_title("(c) Estimated Capacity vs. Measured B1 Rate")
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.3)
 
@@ -628,28 +628,43 @@ def make_app_fig2_baselines_protection() -> None:
     ax.set_title("(b) 32K Offline Baselines (Local Impls.)")
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.5)
 
-    # Panel (c): Knapsack Exactness & Packed GiB VRAM
+    # Panel (c): Knapsack Exactness (left axis) & Packed GiB VRAM (right axis — dual y-axis)
     ax = axes[2]
+    ax_r = ax.twinx()
+    ax_r.spines["top"].set_visible(False)
+    ax_r.grid(False)
     ce1 = p0["p0_5_mckp_optimality_audit"]["counterexample_1_lp_dominated_interior"]
     ce2 = p0["p0_5_mckp_optimality_audit"]["counterexample_2_hull_boundary_packing"]
     p2_vram = p0["p0_1_raw_metric_and_sig_audit"]["reproduced_runs"]["inference_llama8b_32768_k020.json"]["working_vs_packed_bytes_prompt0"]["cast_observability_alloc"]
     labels_c = ["MCKP CE1\n(Interior)", "MCKP CE2\n(Packing)", "Llama 32K\nVRAM (GiB)"]
-    old_v = [ce1["hull_greedy_risk"], ce2["hull_greedy_risk"], p2_vram["pytorch_working_kv_bytes"] / (1024 ** 3)]
-    new_v = [ce1["exact_dp_risk"], ce2["exact_dp_risk"], p2_vram["packed_logical_bytes"] / (1024 ** 3)]
     xc = np.arange(len(labels_c))
     wc = 0.34
-    b_o = ax.bar(xc - wc / 2, old_v, wc, label="Hull Greedy / Unpacked Cache", color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="///")
-    ax.bar(xc + wc / 2, new_v, wc, label="Exact DP / Physically Packed", color=C_TEAL, edgecolor=C_DARK, lw=0.5)
-    annots = [f"+{ce1['greedy_suboptimality_gap_pct']:.1f}%", f"+{ce2['greedy_suboptimality_gap_pct']:.1f}%", f"{p2_vram['working_to_packed_ratio']:.2f}×"]
-    for bi in range(3):
-        ax.text(b_o[bi].get_x() + b_o[bi].get_width() / 2, old_v[bi] + 0.4, annots[bi],
-                ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_RED)
+    # Left axis: dimensionless MCKP risk
+    risk_old = [ce1["hull_greedy_risk"], ce2["hull_greedy_risk"]]
+    risk_new = [ce1["exact_dp_risk"], ce2["exact_dp_risk"]]
+    b_o = ax.bar(xc[:2] - wc / 2, risk_old, wc, label="Hull Greedy / Unpacked", color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="///")
+    b_n = ax.bar(xc[:2] + wc / 2, risk_new, wc, label="Exact DP / Physically Packed", color=C_TEAL, edgecolor=C_DARK, lw=0.5)
+    ax.text(b_o[0].get_x() + b_o[0].get_width() / 2, risk_old[0] + 0.45, f"+{ce1['greedy_suboptimality_gap_pct']:.1f}%",
+            ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_RED)
+    ax.text(b_o[1].get_x() + b_o[1].get_width() / 2, risk_old[1] + 0.45, f"+{ce2['greedy_suboptimality_gap_pct']:.1f}%",
+            ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_RED)
+    # Right axis: Llama 32K VRAM (GiB)
+    v_old = p2_vram["pytorch_working_kv_bytes"] / (1024 ** 3)
+    v_new = p2_vram["packed_logical_bytes"] / (1024 ** 3)
+    b_vo = ax_r.bar([xc[2] - wc / 2], [v_old], wc, color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="///")
+    ax_r.bar([xc[2] + wc / 2], [v_new], wc, color=C_TEAL, edgecolor=C_DARK, lw=0.5)
+    ax_r.text(b_vo[0].get_x() + b_vo[0].get_width() / 2, v_old + 0.12, f"{p2_vram['working_to_packed_ratio']:.2f}×",
+              ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_RED)
+    ax.axvline(1.5, color="#888888", ls=":", lw=0.85)
     ax.set_xticks(xc)
     ax.set_xticklabels(labels_c)
-    ax.set_ylabel("Objective Risk / Allocated VRAM (GiB)")
-    ax.set_ylim(0, 26.0)
+    ax.set_ylabel("MCKP Objective Risk (Left)")
+    ax.set_ylim(0, 26.5)
+    ax_r.set_ylabel("Allocated VRAM, GiB (Right)", color="#1f4e79")
+    ax_r.tick_params(axis="y", colors="#1f4e79")
+    ax_r.set_ylim(0, 4.6)
     ax.set_title("(c) Knapsack Exactness & Packed Storage")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.3)
+    ax.legend(handles=[b_o, b_n], loc="upper right", frameon=True, framealpha=0.95, fontsize=6.0)
 
     fig.tight_layout()
     _save(fig, "app_fig2_baselines_protection")
@@ -704,9 +719,9 @@ def make_app_fig3_attribution_and_proj() -> None:
     ax.set_xticks(xf)
     ax.set_xticklabels([s[0] for s in f_specs], fontsize=7.2)
     ax.set_ylabel("Relative 47-Token KL Change (%, 95% CI)")
-    ax.set_ylim(-76, 18)
+    ax.set_ylim(-86, 18)
     ax.set_title("(a) 4K Component Attribution (n=100 / model)")
-    ax.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=6.8)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.48, 0.02), ncol=2, frameon=True, framealpha=0.95, fontsize=6.6)
     ax.text(0.02, 0.92, "*Combines AOD, offline reg., & +0.2 pp avg (+0.8–1.1 pp short LB)",
             transform=ax.transAxes, fontsize=5.9, style="italic", color="#444444")
 
@@ -731,11 +746,11 @@ def make_app_fig3_attribution_and_proj() -> None:
     ax.set_xticks(xp)
     ax.set_xticklabels([c[0] for c in cfgs])
     ax.set_ylabel("Linear Projected Agg. tok/s Ratio (Not Measured)")
-    ax.set_ylim(0, 2.25)
+    ax.set_ylim(0, 1.98)
     ax.set_title("(b) Linear Projected Aggregate Throughput (Unmeasured)")
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.6)
-    ax.text(0.02, 0.92, "Linear projection = Est. MaxBatch × Measured Batch-1 tok/s",
-            transform=ax.transAxes, fontsize=5.9, style="italic", color="#444444")
+    ax.text(0.02, 0.92, "Concurrent per-request batch cap × Measured Batch-1 tok/s",
+            transform=ax.transAxes, fontsize=5.8, style="italic", color="#444444")
 
     fig.tight_layout()
     _save(fig, "app_fig3_attribution_and_proj")

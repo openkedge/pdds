@@ -228,15 +228,18 @@ def audit_47_token_inference() -> dict[str, Any]:
         full_em = np.array([p["policies"]["full_kv"]["em"] >= 0.5 for p in prompts])
         for pol in policies_all:
             kls47 = np.array([p["policies"][pol]["next_token_kl"] * SCALE_47 for p in prompts], dtype=np.float64)
-            bs = np.array([p["policies"][pol]["physical_byte_ratio"] for p in prompts], dtype=np.float64)
+            bs = np.array(
+                [p["policies"][pol]["physical_persistent_bytes"] / p["policies"]["full_kv"]["physical_persistent_bytes"] for p in prompts],
+                dtype=np.float64,
+            )
             ppls = np.array([p["policies"][pol]["perplexity"] for p in prompts], dtype=np.float64)
             agrs = np.array([p["policies"][pol]["tf_greedy_agree"] for p in prompts], dtype=np.float64)
             ems = np.array([p["policies"][pol]["em"] for p in prompts], dtype=np.float64)
             comp_ms = np.array([p["policies"][pol]["total_compression_ms"] for p in prompts], dtype=np.float64)
             pres = float(np.mean(ems[full_em])) if full_em.any() else 0.0
             cell_pols[pol] = {
-                "phys_b_mean": round(float(np.mean(bs)), 5),
-                "phys_b_max": round(float(np.max(bs)), 5),
+                "phys_b_mean": round(float(np.mean(bs)), 6),
+                "phys_b_max": round(float(np.max(bs)), 6),
                 "kl47_mean": round(float(np.mean(kls47)), 6),
                 "kl47_med": round(float(np.median(kls47)), 6),
                 "ppl_mean": round(float(np.mean(ppls)), 2),
@@ -246,11 +249,12 @@ def audit_47_token_inference() -> dict[str, Any]:
                 "comp_ms_mean": round(float(np.mean(comp_ms)), 1),
             }
 
-        # Per-cell primary AOD vs Curr-Out stats (47-tok)
+        # Per-cell primary AOD vs Curr-Out stats (47-tok) using exact integer byte ratios
         a_cell = np.array([p["policies"]["alloc_cast_dH_256"]["next_token_kl"] * SCALE_47 for p in prompts])
         b_cell = np.array([p["policies"]["alloc_current_output_error"]["next_token_kl"] * SCALE_47 for p in prompts])
-        ba_cell = np.array([p["policies"]["alloc_cast_dH_256"]["physical_byte_ratio"] for p in prompts])
-        bb_cell = np.array([p["policies"]["alloc_current_output_error"]["physical_byte_ratio"] for p in prompts])
+        fb_cell = np.array([p["policies"]["full_kv"]["physical_persistent_bytes"] for p in prompts], dtype=np.float64)
+        ba_cell = np.array([p["policies"]["alloc_cast_dH_256"]["physical_persistent_bytes"] for p in prompts], dtype=np.float64) / fb_cell
+        bb_cell = np.array([p["policies"]["alloc_current_output_error"]["physical_persistent_bytes"] for p in prompts], dtype=np.float64) / fb_cell
         # Also split LongBench vs RULER 47-tok KL means
         splits = {}
         for bm_key, prefix in (("longbench", "longbench"), ("ruler", "ruler")):
@@ -286,7 +290,10 @@ def audit_47_token_inference() -> dict[str, Any]:
     full_em_all = np.array([r["policies"]["full_kv"]["em"] >= 0.5 for r in all_rows])
     for pol in policies_all:
         kls47 = np.array([r["policies"][pol]["next_token_kl"] * SCALE_47 for r in all_rows], dtype=np.float64)
-        bs = np.array([r["policies"][pol]["physical_byte_ratio"] for r in all_rows], dtype=np.float64)
+        bs = np.array(
+            [r["policies"][pol]["physical_persistent_bytes"] / r["policies"]["full_kv"]["physical_persistent_bytes"] for r in all_rows],
+            dtype=np.float64,
+        )
         ppls = np.array([r["policies"][pol]["perplexity"] for r in all_rows], dtype=np.float64)
         ems = np.array([r["policies"][pol]["em"] for r in all_rows], dtype=np.float64)
         pres = float(np.mean(ems[full_em_all]))
@@ -295,10 +302,10 @@ def audit_47_token_inference() -> dict[str, Any]:
         n_disc = c_to_i + i_to_c
         p_mcn = float(stats.binomtest(min(c_to_i, i_to_c), n_disc, 0.5).pvalue) if n_disc > 0 else 1.0
         pooled_pols[pol] = {
-            "phys_b_mean": round(float(np.mean(bs)), 5),
-            "phys_b_min": round(float(np.min(bs)), 5),
-            "phys_b_max": round(float(np.max(bs)), 5),
-            "n_over_25pct": int(np.sum(bs > 0.2500001)),
+            "phys_b_mean": round(float(np.mean(bs)), 6),
+            "phys_b_min": round(float(np.min(bs)), 6),
+            "phys_b_max": round(float(np.max(bs)), 6),
+            "n_over_25pct": int(np.sum(bs > 0.25 + 1e-12)),
             "kl47_mean": round(float(np.mean(kls47)), 6),
             "kl47_med": round(float(np.median(kls47)), 6),
             "ppl_mean": round(float(np.mean(ppls)), 2),
@@ -340,9 +347,15 @@ def audit_47_token_inference() -> dict[str, Any]:
     ab_bytes = np.array([r["policies"]["alloc_cast_dH_256"]["physical_persistent_bytes"] for r in all_rows], dtype=np.float64)
     ob_bytes = np.array([r["policies"]["alloc_current_output_error"]["physical_persistent_bytes"] for r in all_rows], dtype=np.float64)
     off_bytes = np.array([r["policies"]["alloc_cast_offline_plus_online_prot"]["physical_persistent_bytes"] for r in all_rows], dtype=np.float64)
+    fb_llama = np.array([r["policies"]["full_kv"]["physical_persistent_bytes"] for r in llama_rows], dtype=np.float64)
+    fb_qwen = np.array([r["policies"]["full_kv"]["physical_persistent_bytes"] for r in qwen_rows], dtype=np.float64)
     byte_audit = {
         "aod_mean_pct": round(100.0 * float(np.mean(ab_bytes / fb_all)), 4),
         "oe_mean_pct": round(100.0 * float(np.mean(ob_bytes / fb_all)), 4),
+        "llama_aod_mean_pct": round(100.0 * float(np.mean([r["policies"]["alloc_cast_dH_256"]["physical_persistent_bytes"] for r in llama_rows] / fb_llama)), 4),
+        "llama_oe_mean_pct": round(100.0 * float(np.mean([r["policies"]["alloc_current_output_error"]["physical_persistent_bytes"] for r in llama_rows] / fb_llama)), 4),
+        "qwen_aod_mean_pct": round(100.0 * float(np.mean([r["policies"]["alloc_cast_dH_256"]["physical_persistent_bytes"] for r in qwen_rows] / fb_qwen)), 4),
+        "qwen_oe_mean_pct": round(100.0 * float(np.mean([r["policies"]["alloc_current_output_error"]["physical_persistent_bytes"] for r in qwen_rows] / fb_qwen)), 4),
         "aod_range_pct": [round(100.0 * float(np.min(ab_bytes / fb_all)), 4), round(100.0 * float(np.max(ab_bytes / fb_all)), 4)],
         "oe_range_pct": [round(100.0 * float(np.min(ob_bytes / fb_all)), 4), round(100.0 * float(np.max(ob_bytes / fb_all)), 4)],
         "mean_abs_pairwise_gap_pp": round(100.0 * float(np.mean(np.abs(ab_bytes - ob_bytes) / fb_all)), 5),
@@ -445,15 +458,33 @@ def audit_p3_math_edge_cases() -> dict[str, Any]:
     )
     assert cap_res["exact"] is False
 
+    # P3.5 Appendix B pointwise-min witness exact verification (exact logits (0.1,-0.1), quant (0,0), v=v_hat=0)
+    pi_q2 = np.exp([0.1, -0.1])
+    pi_q2 = pi_q2 / pi_q2.sum()
+    hat_pi_q2 = np.array([0.5, 0.5])
+    tau_ptmin_q2 = 0.1
+    tau_maxwt_q2 = float(np.log1p(np.sum(np.maximum(pi_q2, hat_pi_q2) * (np.exp(0.1) - 1.0))))
+    assert tau_ptmin_q2 < tau_maxwt_q2 and abs(tau_maxwt_q2 - 0.104731) < 1e-5
+
+    # P3.7 Non-multiple-of-32 padded byte check (T_hist=909, head_dim=128, group_size=32)
+    K_909 = torch.randn((909, 128), dtype=torch.bfloat16)
+    V_909 = torch.randn((909, 128), dtype=torch.bfloat16)
+    blk_909 = build_packed_head_block(K_909, V_909, rep_name="k4v2", bits_k=4, bits_v=2, group_size=32)
+    l_pad_909 = ((909 + 31) // 32) * 32
+    expected_909 = (128 * l_pad_909 * 4 + 7) // 8 + (909 * 128 * 2 + 7) // 8 + 128 * math.ceil(909 / 32) * 4 + 909 * math.ceil(128 / 32) * 4 + 32
+    assert blk_909.physical_bytes()["persistent_bytes"] == expected_909
+
     return {
         "p33_higham_projection": p33,
         "p34_t0_e0_Apos_singleton_log_c": round(ulo0, 12),
+        "p35_appendix_b_ptmin_witness_q2": {"tau_ptmin": tau_ptmin_q2, "tau_maxwt": round(tau_maxwt_q2, 6)},
         "p36_h0_no_logH_val": round(float(e0[0]), 6),
         "p36_cont_relax_exceeds_physical_witness": {
             "d_H_physical": round(err_phys, 6),
             "d_H_cont_relax_at_s_star": round(err_cont, 6),
         },
         "p37_bf16_block_includes_32B_header": bf16_pb,
+        "p37_non_mult32_padded_bytes_L909": expected_909,
         "p37_infeasible_returns_min_bytes_and_flag": {"feasible": infeas["feasible"], "bytes": infeas["optimal_bytes"]},
         "p37_frontier_cap_sets_exact_false": {"exact": cap_res["exact"], "peak_states": cap_res["n_states_peak"]},
     }
@@ -468,11 +499,20 @@ def audit_p7_systems_mib_gib() -> dict[str, Any]:
         d = json.loads((P3_DIR / fn).read_text())
         key = fn.replace("p7_runtime_", "").replace(".json", "")
         full = d["policies"]["full_kv"]
+        full_avail = full["serving_capacity_estimate"]["available_kv_vram_mb"]
+        full_b1 = 1000.0 / full["tpot_ms_mean"]
+        full_mb_conc = int(full_avail // full["physical_persistent_mb"])
+        full_proj_conc = full_mb_conc * full_b1
         pols = {}
         for pol in ["full_kv", "uniform_k4v2", "alloc_cast_online_vectorized", "alloc_cast_offline_plus_online_prot"]:
             p = d["policies"][pol]
             sc = p["serving_capacity_estimate"]
             b1 = 1000.0 / p["tpot_ms_mean"]
+            avail = sc["available_kv_vram_mb"]
+            # Conservative concurrent batched-attention formula: every concurrent request holds persistent + 1-layer transient buffer
+            per_req_conc = p["physical_persistent_mb"] + p["transient_single_layer_mb"]
+            mb_conc = int(max(0, avail // max(per_req_conc, 1e-6)))
+            proj_conc = mb_conc * b1
             pols[pol] = {
                 "pre_decode_mib": round(p["cuda_live_cache_delta_mb"], 2),
                 "post_512_mib": round(p["physical_persistent_mb"], 2),
@@ -491,14 +531,13 @@ def audit_p7_systems_mib_gib() -> dict[str, Any]:
                     / p["measured_wall_clock_e2e"]["G_512_measured_wall_ms"], 2
                 ),
                 "b1_tok_s": round(b1, 1),
-                "b1_ratio_vs_full": round(b1 / (1000.0 / full["tpot_ms_mean"]), 2),
-                "est_max_batch": int(sc["max_sustainable_batch_size"]),
-                "est_batch_mult": round(sc["max_sustainable_batch_size"] / full["serving_capacity_estimate"]["max_sustainable_batch_size"], 2),
-                "proj_agg_tok_s": round(sc["projected_aggregate_tok_per_sec_at_max_batch"], 1),
-                "proj_agg_delta_pct": round(
-                    100.0 * (sc["projected_aggregate_tok_per_sec_at_max_batch"] / full["serving_capacity_estimate"]["projected_aggregate_tok_per_sec_at_max_batch"] - 1.0), 1
-                ),
-                "avail_kv_gib": round(sc["available_kv_vram_mb"] / 1024.0, 2),
+                "b1_ratio_vs_full": round(b1 / full_b1, 2),
+                "est_max_batch": mb_conc,
+                "est_batch_mult": round(mb_conc / full_mb_conc, 2),
+                "proj_agg_tok_s": round(proj_conc, 1),
+                "proj_agg_delta_pct": round(100.0 * (proj_conc / full_proj_conc - 1.0), 1),
+                "est_max_batch_serialized_raw": int(sc["max_sustainable_batch_size"]),
+                "avail_kv_gib": round(avail / 1024.0, 2),
                 "model_weights_gib": round(sc["model_base_alloc_mb"] / 1024.0, 2),
             }
         out[key] = {
