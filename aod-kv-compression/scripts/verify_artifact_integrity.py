@@ -18,12 +18,13 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def verify_manifest() -> tuple[int, int]:
+def verify_manifest() -> tuple[int, int, int]:
     manifest_path = ROOT / "ARTIFACT_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text())
     entries = manifest["files"]
     n_ok = 0
-    n_e5_raw = 0
+    n_e5_all = 0
+    n_e5_json = 0
     for item in entries:
         rel = item["path"]
         p = ROOT / rel
@@ -38,8 +39,10 @@ def verify_manifest() -> tuple[int, int]:
             )
         n_ok += 1
         if item.get("matches_e5a13ef_raw_gpu_baseline"):
-            n_e5_raw += 1
-    return n_ok, n_e5_raw
+            n_e5_all += 1
+            if rel.startswith("output/") and rel.endswith(".json"):
+                n_e5_json += 1
+    return n_ok, n_e5_all, n_e5_json
 
 
 def main() -> None:
@@ -47,15 +50,19 @@ def main() -> None:
     parser.add_argument("--run-checks", action="store_true", help="Also run theory, P0/P1, and packed_cache tests.")
     args = parser.parse_args()
 
-    n_ok, n_e5_raw = verify_manifest()
-    print(f"ARTIFACT INTEGRITY PASSED: {n_ok}/{n_ok} files verified ({n_e5_raw} immutable e5a13ef raw GPU JSONs).")
+    n_ok, n_e5_all, n_e5_json = verify_manifest()
+    print(
+        f"ARTIFACT INTEGRITY PASSED: {n_ok}/{n_ok} files verified "
+        f"({n_e5_all} verbatim e5a13ef baseline files, including {n_e5_json} immutable raw GPU JSONs)."
+    )
 
     if args.run_checks:
         py = sys.executable
         env = dict(**__import__("os").environ, PYTHONPATH=str(ROOT / "src"))
         cmds = [
-            [py, "-B", str(ROOT / "scripts/verify_theory.py"), "--seed", "20261207"],
-            [py, "-B", str(ROOT / "scripts/verify_pub3_protocol_and_math.py"), "--out", "/tmp/pub3_verify_check.json"],
+            [py, "-B", str(ROOT / "scripts/verify_theory.py"), "--seed", "20261207", "--out", "/tmp/pub4_theory_check.json"],
+            [py, "-B", str(ROOT / "scripts/verify_pub3_protocol_and_math.py"), "--out", "/tmp/pub4_proto_check.json"],
+            [py, "-B", str(ROOT / "scripts/verify_pub4_complete.py"), "--out", "/tmp/pub4_complete_check.json"],
             [py, "-B", "-m", "cast3.packed_cache"],
         ]
         for cmd in cmds:
