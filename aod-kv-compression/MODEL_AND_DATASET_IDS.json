@@ -1,0 +1,59 @@
+{
+  "paper_title": "Append-Observational Distortion for KV Cache Compression in LLM Inference",
+  "authors": ["Jun He", "Deying Yu"],
+  "source_provenance": {
+    "archived_gpu_baseline_commit": "e5a13ef97ba6af263b636ee04dffb7a292113812",
+    "pre_publication_snapshot_commit": "89dd433",
+    "note": "All 40 archived raw RTX 3090 CUDA JSON outputs in output/pass3/, output/pass2/, and output/atlas/ are bit-for-bit identical to baseline commit e5a13ef97ba6af263b636ee04dffb7a292113812."
+  },
+  "models": {
+    "qwen25_7b_instruct": {
+      "huggingface_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "architecture": "28 layers, 28 Q heads, 4 KV heads (7:1 GQA), head_dim=128, biased QKV",
+      "dtype": "bfloat16"
+    },
+    "llama31_8b_instruct": {
+      "huggingface_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "architecture": "32 layers, 32 Q heads, 8 KV heads (4:1 GQA), head_dim=128, bias-free QKV",
+      "dtype": "bfloat16"
+    },
+    "qwen25_05b_instruct_local_smoke": {
+      "huggingface_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "architecture": "24 layers, 14 Q heads, 2 KV heads (7:1 GQA), head_dim=64",
+      "dtype": "bfloat16"
+    }
+  },
+  "datasets": {
+    "longbench": {
+      "huggingface_id": "THUDM/LongBench",
+      "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+      "archive_file": "data.zip",
+      "data_zip_sha256": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64",
+      "subsets_used": {
+        "hotpotqa": 13,
+        "qasper": 13,
+        "multifieldqa_en": 13,
+        "lcc": 11
+      },
+      "total_unique_ids": 50,
+      "shared_passage_note": "multifieldqa_en items 009 and 012 share identical raw source passage (UTF-8 SHA-256 20753996cf2c4973f7ccb1b7ae0c738aba39a7842a605de76d63b4a1a4eda183), giving 179 distinct exact source passages across 180 unique prompt IDs."
+    },
+    "ruler_style_synthetic": {
+      "generator_module": "src/cast3/benchmarks_p5.py::build_ruler_benchmark_suite",
+      "seed": 20261212,
+      "splits": {
+        "calibration": "disjoint split offset 101",
+        "validation": "disjoint split offset 202",
+        "test": "disjoint split offset 303 (50 prompts at 4K, 50 at 8K, 30 at 32K)"
+      },
+      "note": "Deterministic 5-category RULER-style long-context retrieval/tracking suite; zero overlap in doc_id, raw context, question, or expected answer across calibration, validation, and test splits."
+    }
+  },
+  "hardware_used_for_archived_gpu_runs": {
+    "gpu": "NVIDIA GeForce RTX 3090 (24 GB VRAM)",
+    "sdpa_backend_verified": "flash_attention (100% of archived CUDA runs via torch.profiler)"
+  }
+}
