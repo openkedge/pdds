@@ -1,28 +1,28 @@
 {
   "artifact": "aod-kv-compression",
-  "version": "1.2.0",
-  "paper": "Compressing Without Guessing the Future: Continuation-Fidelity KV Cache Compression for LLM Inference",
+  "version": "1.3.0",
+  "paper": "Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression",
   "baseline_gpu_commit": "e5a13ef97ba6af263b636ee04dffb7a292113812",
-  "total_files": 154,
+  "total_files": 160,
   "files_matching_e5a13ef_verbatim": 69,
   "output_json_files_matching_e5a13ef_verbatim": 45,
   "files": [
     {
       "path": "BASELINE_FIDELITY.md",
-      "bytes": 7227,
-      "sha256": "b39854efbac0626567a6fb014e0e3c7793152c9d4673439628612270bb5e17b2",
+      "bytes": 7425,
+      "sha256": "7639177789994914ca318f7ab8f5e7f850b95e10837f0267ec66375fc77488ca",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "MODEL_AND_DATASET_IDS.json",
-      "bytes": 2904,
-      "sha256": "271ed7af2780f51e9526d575371be2d7eeb55ca020d185769ef4dcc6fadc3d14",
+      "bytes": 4881,
+      "sha256": "803d7870f2036baaaebc9d31a2121e0019ad22fdeafd62ac11d40e19ba5cba42",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "README.md",
-      "bytes": 8118,
-      "sha256": "90f81a4fae2aaa8efdbaa77cb970fbc5a2b2dfd020de1f79ea47862ea28b49e6",
+      "bytes": 8155,
+      "sha256": "bf475a3f09a6e098f92bc4e8c35fd4070c67b9849277faf64d6d3fcef68eb41c",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -87,14 +87,26 @@
     },
     {
       "path": "figures/fig3_streaming_stability.pdf",
-      "bytes": 59072,
-      "sha256": "fd025dfd6eebc9c22c3a93f3e8b9d24eaf7793076d4d9c2efd1a39ba0343e8d5",
+      "bytes": 65816,
+      "sha256": "b34c4df4195bd6607dab0e82221bc989a071e659f315cf9e8e919d73837d735a",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "figures/fig3_streaming_stability.png",
-      "bytes": 291138,
-      "sha256": "e6f6f36de20e03acd3b53ea7778d9f171f07b614014cee54d7ebd9252afd542e",
+      "bytes": 290827,
+      "sha256": "d16228523882072d0fd28cfef9ee671e91d9082572ddc5691125eb2348995dc5",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
+      "path": "figures/fig4_factorial_quality.pdf",
+      "bytes": 56301,
+      "sha256": "556fb73b285d7908d88da537fd6c643e7b9de846279a4f3519fa4eba56bac1ab",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
+      "path": "figures/fig4_factorial_quality.png",
+      "bytes": 209600,
+      "sha256": "ad2f3951ccc144bdc0c6e49147a1697ab7d6507c5e8d7c98638d0dd6caf500fd",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -110,27 +122,27 @@
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
-      "path": "figures/fig5_presubmission_remediation.pdf",
-      "bytes": 47648,
-      "sha256": "c697e1a8bd446712cecdac9000a5cec7c60ae96c69c6fb59ae40b2097f7931df",
+      "path": "figures/fig6_triton_dequant.pdf",
+      "bytes": 51871,
+      "sha256": "e13e0af7f0b5f8c18fe1bd5ffb5191d8ba00448bf53d575cd3c5fec0f213307c",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
-      "path": "figures/fig5_presubmission_remediation.png",
-      "bytes": 204817,
-      "sha256": "1c1601906b022c9b8d9b3de1245efcc8141049cacda6a75600d0210cb4c8854a",
+      "path": "figures/fig6_triton_dequant.png",
+      "bytes": 157600,
+      "sha256": "e69637feb4b14863951ba027135da681162310a200bfc408a39a86411608ea90",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "figures/fig_protocol_timeline.pdf",
-      "bytes": 57825,
-      "sha256": "e9058aeb32dca7fbbf1f18d3478a48f8c06e77663840496636abdd2a6b86b5b3",
+      "bytes": 56805,
+      "sha256": "3de581d9ce3b0ba3710a85346889d960162afaae793894e449798c9c44645d46",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "figures/fig_protocol_timeline.png",
-      "bytes": 132382,
-      "sha256": "a133abebfe123c8c71da75e66a3cfa9cddb63d6e424e7921c5ccff8a1cb44bdd",
+      "bytes": 132716,
+      "sha256": "ff91330116dc0ebc6a8d529dcc98c9e79c1833cc376cdceb39dd25d9961ca230",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -614,9 +626,27 @@
       "matches_e5a13ef_raw_gpu_baseline": true
     },
     {
+      "path": "output/verification/final_consolidation_audit.json",
+      "bytes": 279774,
+      "sha256": "b138eab3b1605fa1972190b8962fa29df2e8cc7334ca186c7e7758e2dfe109db",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
       "path": "output/verification/presubmission_complete_audit.json",
       "bytes": 147241,
       "sha256": "47b3bba818b3c577fb5b5cd95f27d833868824ffbd8baa59ac34e818a3075091",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
+      "path": "output/verification/prompt_provenance_table.csv",
+      "bytes": 53933,
+      "sha256": "b7e3ae0fd51fcbd0b8432a386f10348db1bb187e697fe8a692eca350dd5525f1",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
+      "path": "output/verification/prompt_provenance_table.json",
+      "bytes": 162243,
+      "sha256": "cb660552244df152b8eb9baea8787ee7afbcdb1f6ebe0c7e4b93f36a39bd961b",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -639,14 +669,20 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 555,
-      "sha256": "4c9d13799a6bb7e44ead7af9d228c12b2f3de38e947fa831db2450c80a917808",
+      "bytes": 534,
+      "sha256": "e359bbaedf2419434ba261c68b4dd57ffae601ef296b0144c795e705dc22054c",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
       "path": "requirements.txt",
       "bytes": 367,
       "sha256": "b32b50b2b6ecc4342c535ea445899b44740b0cd6a0b7033990d742c251b78e97",
+      "matches_e5a13ef_raw_gpu_baseline": false
+    },
+    {
+      "path": "scripts/analyze_final_consolidation.py",
+      "bytes": 50953,
+      "sha256": "d3cc8b4fd092f2e585ef2825f5672aaa7b7a605c94de1a93a769b6f808dead3b",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -675,8 +711,8 @@
     },
     {
       "path": "scripts/generate_presubmission_figure.py",
-      "bytes": 7209,
-      "sha256": "ebbd23142cddde3c3eb4268e56bcb5396ffbd63ca32d209d402b29fbba47f2a6",
+      "bytes": 13539,
+      "sha256": "de97fe919c0845b589126fa13771393dc3c9e8b5152c7c6e0276a66c8ecd6528",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -687,8 +723,8 @@
     },
     {
       "path": "scripts/generate_pub4_figures.py",
-      "bytes": 44488,
-      "sha256": "a783b5635a0fb11e532230f05de47792f6a8bfac7cbc32728564c4145370c76a",
+      "bytes": 45305,
+      "sha256": "41f7fc70930738686fd7477b3c126592315a72a7fd85b4249f49006f62f3fdf4",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -801,8 +837,8 @@
     },
     {
       "path": "scripts/verify_artifact_integrity.py",
-      "bytes": 2971,
-      "sha256": "964dfccd530ceb9cc9c306fa5c6c90e36e0b88c87f373412c52ae0bd727e88ca",
+      "bytes": 3088,
+      "sha256": "5065ceb930f8296d0eef5059f7fce34471a51500bf101d63a31bc071133daa4a",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {
@@ -849,8 +885,8 @@
     },
     {
       "path": "src/cast3/benchmarks_p5.py",
-      "bytes": 21601,
-      "sha256": "65f9bd1e8fb5d683a6388729d19fd98bdcd805ca84422a4853c185524e303a4a",
+      "bytes": 21522,
+      "sha256": "ac3846076836096428c68a70158fd0f27947f33026365586b42b8c0923ebba76",
       "matches_e5a13ef_raw_gpu_baseline": false
     },
     {

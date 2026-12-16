@@ -104,15 +104,13 @@ def lb_qa_f1_score(prediction: str, ground_truth: str) -> float:
 
 
 def lb_code_sim_score_fuzz(prediction: str, ground_truth: str) -> float:
-    """Official LongBench LCC/RepoBench-P code similarity using standard `fuzz.ratio`."""
+    """Verbatim THUDM/LongBench LCC/RepoBench-P `code_sim_score` using standard `fuzz.ratio`."""
     all_lines = prediction.lstrip("\n").split("\n")
     pred_line = ""
     for line in all_lines:
-        if ("`" not in line) and ("#" not in line) and ("//" not in line) and line.strip():
+        if ("`" not in line) and ("#" not in line) and ("//" not in line):
             pred_line = line
             break
-    if not pred_line and all_lines:
-        pred_line = all_lines[0]
     return float(fuzz_ratio(pred_line, ground_truth))
 
 

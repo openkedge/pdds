@@ -200,7 +200,7 @@ def make_fig_protocol_timeline() -> None:
         (1.0, 35.0, "#d0e7df", C_TEAL, "Sealed Historical KV Cache\n$[0,\\; N-113]$ ($T_{\\mathrm{hist}}=N-112$)", "Packed 2/4/8-bit + sparse BF16"),
         (36.0, 20.0, "#d6e6f4", C_BLUE, "Exact BF16 Calibration Tail\n$[N-112,\\; N-49]$ ($W_{\\mathrm{tail}}=64$)", "Causal queries $Q_{\\mathrm{cal}}$; unsealed"),
         (58.5, 22.5, "#fde3cf", C_ORANGE, "Held-Out Continuation Suffix\n$[N-48,\\; N-1]$ ($S=48$)", "47 post-comp. KL preds (idx 0 shared)"),
-        (81.5, 17.5, "#eaeaea", C_DARK, "Free-Running Decode\n$[N,\\; N+G-1]$ ($G\\leq 24$)", "Greedy EM / F1 after tail restore"),
+        (81.5, 17.5, "#eaeaea", C_DARK, "Free-Running Decode\n$[N,\\; N+G-1]$ ($G=24$–$128$)", "Greedy task score after tail restore"),
     ]
 
     for x0, w, fc, ec, title, sub in segments:
@@ -370,57 +370,73 @@ def make_fig2_aod_efficacy() -> None:
 # =============================================================================
 
 def make_fig3_streaming() -> None:
+    PRE = ROOT / "output/presubmission"
+    # Matched-byte common-reference control runs (25.1-25.4% B)
+    m_q8 = _load(PRE / "p6_streaming_matched_qwen7b_4x2048.json")
+    m_q32 = _load(PRE / "p6_streaming_matched_qwen7b_8x4096.json")
+    m_l8 = _load(PRE / "p6_streaming_matched_llama8b_4x2048.json")
+    m_l32 = _load(PRE / "p6_streaming_matched_llama8b_8x4096.json")
+    # Original stress-test runs (for 2-bit stress EM & OutErr tau trajectory)
     q8 = _load(P3 / "p6_streaming_qwen7b_4x2048.json")
     q32 = _load(P3 / "p6_streaming_qwen7b_8x4096.json")
     l8 = _load(P3 / "p6_streaming_llama8b_4x2048.json")
     l32 = _load(P3 / "p6_streaming_llama8b_8x4096.json")
 
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.45))
-    streams = [("Qwen7B\n4×2K", q8), ("Qwen7B\n8×4K", q32), ("Llama8B\n4×2K", l8), ("Llama8B\n8×4K", l32)]
-    x = np.arange(len(streams))
-    w = 0.25
+    m_streams = [("Qwen7B\n4×2K", m_q8, q8), ("Qwen7B\n8×4K", m_q32, q32),
+                 ("Llama8B\n4×2K", m_l8, l8), ("Llama8B\n8×4K", m_l32, l32)]
+    x = np.arange(len(m_streams))
+    w = 0.34
 
-    # Panel (a): Final-step KL vs Full-KV (log scale)
+    # Panel (a): Common-reference matched-byte final-step KL vs Full-KV (log scale)
     ax = axes[0]
-    kl_aod = [s[1]["policies"]["streaming_single_seal_cast"]["final_step_kl_vs_full"] for s in streams]
-    kl_oe = [s[1]["policies"]["streaming_single_seal_out_err"]["final_step_kl_vs_full"] for s in streams]
-    kl_req = [s[1]["policies"]["forbidden_requantize_control"]["final_step_kl_vs_full"] for s in streams]
+    kl_aod = [s[1]["policies"]["streaming_single_seal_cast"]["final_step_kl_vs_full"] for s in m_streams]
+    kl_mr = [s[1]["policies"]["matched_byte_requant_control"]["final_step_kl_vs_full"] for s in m_streams]
+    maint_ratio = [
+        s[1]["policies"]["matched_byte_requant_control"]["total_maintenance_ms"]
+        / max(s[1]["policies"]["streaming_single_seal_cast"]["total_maintenance_ms"], 1e-6)
+        for s in m_streams
+    ]
 
-    ax.bar(x - w, kl_aod, w, label="Single-Seal AOD (25% B)", color=C_TEAL, edgecolor=C_DARK, lw=0.5)
-    ax.bar(x, kl_oe, w, label="Single-Seal Curr.-Out (25% B)", color=C_SKY, edgecolor=C_DARK, lw=0.5, hatch="///")
-    b3 = ax.bar(x + w, kl_req, w, label="Recompression Stress (19% B)", color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="xxx")
+    b1 = ax.bar(x - w / 2, kl_aod, w, label="Single-Seal AOD (25% B)", color=C_TEAL, edgecolor=C_DARK, lw=0.55)
+    b2 = ax.bar(x + w / 2, kl_mr, w, label="Matched Recomp. (25% B, $O(K^2)$)", color=C_ORANGE, edgecolor=C_DARK, lw=0.55, hatch="///")
     ax.set_yscale("log")
-    for bi in range(len(streams)):
-        ratio = kl_req[bi] / max(kl_aod[bi], 1e-9)
-        ax.text(b3[bi].get_x() + b3[bi].get_width() / 2, kl_req[bi] * 1.25, f"{ratio:.0f}×",
-                ha="center", va="bottom", fontsize=6.7, fontweight="bold", color=C_RED)
+    for bi in range(len(m_streams)):
+        top = max(kl_aod[bi], kl_mr[bi])
+        if kl_mr[bi] > kl_aod[bi]:
+            lbl = f"AOD {kl_mr[bi]/max(kl_aod[bi],1e-9):.1f}×↓\n({maint_ratio[bi]:.1f}× time)"
+            col = "#0d5c45"
+        else:
+            lbl = f"Recomp {kl_aod[bi]/max(kl_mr[bi],1e-9):.1f}×↓\n({maint_ratio[bi]:.1f}× time)"
+            col = "#7a4400"
+        ax.text(x[bi], top * 1.35, lbl, ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=col)
     ax.set_xticks(x)
-    ax.set_xticklabels([s[0] for s in streams])
-    ax.set_ylabel("Final-Step KL vs. Full-KV (Log Scale)")
-    ax.set_ylim(2e-6, 0.14)
-    ax.set_title("(a) Final-Step Distributional Drift")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.95, fontsize=6.1)
+    ax.set_xticklabels([s[0] for s in m_streams])
+    ax.set_ylabel("Final-Step KL vs. Common Full-KV (Log)")
+    ax.set_ylim(1e-6, 0.035)
+    ax.set_title("(a) Matched-Byte Common-Ref Drift (25% B)")
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.0)
 
     # Panel (b): Delayed needle retrieval EM across all planted blocks
     ax = axes[1]
-    em_full = [s[1]["policies"]["full_kv"]["delayed_retrieval_em_mean"] for s in streams]
-    em_aod = [s[1]["policies"]["streaming_single_seal_cast"]["delayed_retrieval_em_mean"] for s in streams]
-    em_oe = [s[1]["policies"]["streaming_single_seal_out_err"]["delayed_retrieval_em_mean"] for s in streams]
-    em_req = [s[1]["policies"]["forbidden_requantize_control"]["delayed_retrieval_em_mean"] for s in streams]
+    em_full = [s[1]["policies"]["full_kv"]["delayed_retrieval_em_mean"] for s in m_streams]
+    em_aod = [s[1]["policies"]["streaming_single_seal_cast"]["delayed_retrieval_em_mean"] for s in m_streams]
+    em_mr = [s[1]["policies"]["matched_byte_requant_control"]["delayed_retrieval_em_mean"] for s in m_streams]
+    em_req = [s[2]["policies"]["forbidden_requantize_control"]["delayed_retrieval_em_mean"] for s in m_streams]
     w4 = 0.19
     ax.bar(x - 1.5 * w4, em_full, w4, label="Full-KV", color=C_MID, edgecolor=C_DARK, lw=0.5)
-    ax.bar(x - 0.5 * w4, em_aod, w4, label="Single-Seal AOD", color=C_TEAL, edgecolor=C_DARK, lw=0.5)
-    ax.bar(x + 0.5 * w4, em_oe, w4, label="Single-Seal Curr.-Out", color=C_SKY, edgecolor=C_DARK, lw=0.5, hatch="///")
-    ax.bar(x + 1.5 * w4, em_req, w4, label="Recompression Stress", color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="xxx")
+    ax.bar(x - 0.5 * w4, em_aod, w4, label="Single-Seal AOD (25% B)", color=C_TEAL, edgecolor=C_DARK, lw=0.5)
+    ax.bar(x + 0.5 * w4, em_mr, w4, label="Matched Recomp. (25% B)", color=C_BLUE, edgecolor=C_DARK, lw=0.5, hatch="///")
+    ax.bar(x + 1.5 * w4, em_req, w4, label="2-Bit Stress (19% B)", color=C_ORANGE, edgecolor=C_DARK, lw=0.5, hatch="xxx")
     ax.text(1 + 1.5 * w4, 0.525, "0.50", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=C_RED)
     ax.text(3 - 0.5 * w4, 0.77, "0.75", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color="#7a4400",
             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
     ax.set_xticks(x)
-    ax.set_xticklabels([s[0] for s in streams])
+    ax.set_xticklabels([s[0] for s in m_streams])
     ax.set_ylabel("Delayed Needle Retrieval EM (All Blocks)")
     ax.set_ylim(0, 1.18)
     ax.set_title("(b) Multi-Block Delayed Needle Retrieval")
-    ax.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=6.1)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=5.9)
 
     # Panel (c): Running empirical block-level distortion diagnostic across 8x4096 boundaries
     ax = axes[2]
