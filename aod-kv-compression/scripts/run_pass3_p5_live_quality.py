@@ -30,7 +30,7 @@ import math
 from pathlib import Path
 import sys
 import time
-from typing import Any
+from typing import Any, Optional, Sequence
 
 import numpy as np
 import torch
@@ -44,7 +44,9 @@ from cast3.benchmarks_p5 import (
     apply_holm_bonferroni,
     build_ruler_benchmark_suite,
     load_longbench_or_ruler_suite,
+    official_longbench_max_new_tokens,
     paired_statistical_comparison,
+    score_longbench_official,
     score_task_response,
 )
 from cast3.eval_corpus import format_verified_eval_prompt
@@ -57,49 +59,47 @@ def _get_dtype(s: str) -> torch.dtype:
 
 
 @torch.no_grad()
-def eval_prompt_with_packed_cache(
+def eval_from_prepared_cache(
     model: torch.nn.Module,
     tokenizer: Any,
-    prefix_ids: torch.Tensor,
+    cache: PackedCASTQuantCache,
+    last_logits: torch.Tensor,
+    comp_stats: dict[str, Any],
     suffix_ids: torch.Tensor,
     expected_answer: str,
     *,
     policy_name: str,
-    policy_kwargs: dict[str, Any],
     ref_tf_logprobs: Optional[torch.Tensor] = None,
     ref_tf_greedy: Optional[torch.Tensor] = None,
     max_new_tokens: int = 24,
+    expected_answers: Optional[Sequence[str]] = None,
+    benchmark_name: str = "",
 ) -> tuple[dict[str, Any], Optional[torch.Tensor], Optional[torch.Tensor]]:
-    """Evaluate one prompt (prefill+compress, teacher-forced KL/PPL, free-running EM/F1)."""
-    device = prefix_ids.device
+    """Evaluate teacher-forced KL_47/PPL and free-running EM/F1/LongBench on a prepared cache."""
+    device = suffix_ids.device
 
-    # 1. Prefill + physical packing
-    cache, last_logits, comp_stats = compress_prefill_into_packed_cache(
-        model, prefix_ids, **policy_kwargs
-    )
-
-    # 2. Teacher-forced evaluation on `suffix_ids` [1, S] (using a fresh pass or continuing from prefix)
-    # Note: to evaluate BOTH teacher-forced and free-running cleanly without corrupting the sealed
-    # cache's tail, we snapshot the exact unsealed tail per layer before TF and restore before FR!
-    n_layers = int(model.config.num_hidden_layers)
-    saved_tails = []
-    for l_idx in range(n_layers):
-        kt, vt = cache.get_tail_kv(l_idx)
-        saved_tails.append((kt.clone() if kt is not None else None, vt.clone() if vt is not None else None))
+    # 2. Teacher-forced evaluation on `suffix_ids` [1, S]
+    # Note: because `suffix_ids` is the exact prompt suffix appended once to `cache`, its final
+    # logits `tf_out_logits[:, -1:, :]` and updated `cache` are ALREADY the exact starting state
+    # for free-running generation (avoiding cloning 4 GiB full_kv tails at 32K and a redundant pass).
     saved_logical_len = cache.logical_seq_len
 
     S = int(suffix_ids.shape[1])
     pos_tf = torch.arange(saved_logical_len, saved_logical_len + S, device=device).unsqueeze(0)
     with use_packed_cast_attention(model, cache):
-        tf_logits = model(
+        tf_out_logits = model(
             input_ids=suffix_ids,
             position_ids=pos_tf,
             past_key_values=cache,
             use_cache=True,
-        ).logits.float()  # [1, S, V]
+        ).logits
+    tf_logits = tf_out_logits.float()  # [1, S, V]
+    cur_tok = tf_out_logits[:, -1:, :].argmax(dim=-1)  # [1, 1]
+    del tf_out_logits
 
     # Align logits: last_logits predicts suffix_ids[0], tf_logits[:, :-1] predicts suffix_ids[1:]
     pred_logits = torch.cat([last_logits.float().unsqueeze(1), tf_logits[:, :-1, :]], dim=1)[0]  # [S, V]
+    del tf_logits
     log_probs = F.log_softmax(pred_logits, dim=-1)
     targets = suffix_ids[0]
     nll = float(F.nll_loss(log_probs, targets).item())
@@ -110,33 +110,19 @@ def eval_prompt_with_packed_cache(
         # KL(P_ref || P_comp) = sum P_ref * (log P_ref - log P_comp)
         kl_per_tok = (ref_tf_logprobs.exp() * (ref_tf_logprobs - log_probs)).sum(dim=-1)
         kl_mean = float(kl_per_tok.mean().item())
+        kl_post_mean = float(kl_per_tok[1:].mean().item()) if kl_per_tok.numel() > 1 else kl_mean
         tf_agree = float((greedy == ref_tf_greedy).float().mean().item())
         mism = (greedy != ref_tf_greedy).nonzero(as_tuple=False)
         first_div = int(mism[0].item()) if mism.numel() > 0 else S
         out_lp, out_gr = None, None
     else:
         kl_mean = 0.0
+        kl_post_mean = 0.0
         tf_agree = 1.0
         first_div = S
         out_lp, out_gr = log_probs.detach(), greedy.detach()
 
-    # Restore exact unsealed tail before free-running generation!
-    for l_idx in range(n_layers):
-        kt_s, vt_s = saved_tails[l_idx]
-        if kt_s is not None and vt_s is not None:
-            cache.set_tail_kv(l_idx, kt_s, vt_s)
-    cache.logical_seq_len = saved_logical_len
-
-    # 3. Free-running greedy generation (starts from last_logits of the full prompt!)
-    # If suffix_ids was the question suffix, feed suffix_ids first so generation answers the question!
-    with use_packed_cast_attention(model, cache):
-        q_out = model(
-            input_ids=suffix_ids,
-            position_ids=pos_tf,
-            past_key_values=cache,
-            use_cache=True,
-        )
-    cur_tok = q_out.logits[:, -1:, :].argmax(dim=-1)  # [1, 1]
+    # 3. Free-running greedy generation (continuing directly from `suffix_ids` state!)
     gen_ids = [int(cur_tok.item())]
     tpot_list = []
     eos_id = getattr(tokenizer, "eos_token_id", None)
@@ -161,11 +147,23 @@ def eval_prompt_with_packed_cache(
 
     gen_text = tokenizer.decode(gen_ids, skip_special_tokens=True)
     scores = score_task_response(gen_text, expected_answer)
+    ans_all = list(expected_answers) if expected_answers else [expected_answer]
+    lb_official = (
+        score_longbench_official(gen_text, ans_all, benchmark_name)
+        if benchmark_name.startswith("longbench")
+        else None
+    )
+    full_ref_b = int(comp_stats.get("full_bf16_ref_bytes", 1))
+    pers_b = int(comp_stats["physical_persistent_bytes"])
 
     rec = {
         "policy": policy_name,
         "physical_byte_ratio": comp_stats["physical_byte_ratio"],
-        "physical_persistent_bytes": comp_stats["physical_persistent_bytes"],
+        "exact_byte_ratio": round(pers_b / max(full_ref_b, 1), 6),
+        "physical_persistent_bytes": pers_b,
+        "full_bf16_ref_bytes": full_ref_b,
+        "dp_feasible": bool(comp_stats.get("dp_feasible", True)),
+        "dp_exact": bool(comp_stats.get("dp_exact", True)),
         "prefill_ms": comp_stats["prefill_ms"],
         "profile_ms": comp_stats["profile_ms"],
         "pack_ms": comp_stats["pack_ms"],
@@ -174,15 +172,49 @@ def eval_prompt_with_packed_cache(
         "nll": round(nll, 5),
         "perplexity": round(ppl, 4),
         "next_token_kl": round(kl_mean, 6),
+        "next_token_kl_47": round(kl_post_mean, 6),
         "tf_greedy_agree": round(tf_agree, 4),
         "first_token_divergence": first_div,
         "em": scores["em"],
         "f1": scores["f1"],
         "factual_contained": scores["factual_contained"],
+        "official_longbench_score": lb_official,
+        "generated_text": gen_text,
         "generated_preview": gen_text[:100],
         "rep_counts": comp_stats.get("rep_counts", {}),
     }
     return rec, out_lp, out_gr
+
+
+@torch.no_grad()
+def eval_prompt_with_packed_cache(
+    model: torch.nn.Module,
+    tokenizer: Any,
+    prefix_ids: torch.Tensor,
+    suffix_ids: torch.Tensor,
+    expected_answer: str,
+    *,
+    policy_name: str,
+    policy_kwargs: dict[str, Any],
+    ref_tf_logprobs: Optional[torch.Tensor] = None,
+    ref_tf_greedy: Optional[torch.Tensor] = None,
+    max_new_tokens: int = 24,
+    expected_answers: Optional[Sequence[str]] = None,
+    benchmark_name: str = "",
+) -> tuple[dict[str, Any], Optional[torch.Tensor], Optional[torch.Tensor]]:
+    """Evaluate one prompt (prefill+compress, teacher-forced KL/PPL, free-running EM/F1)."""
+    cache, last_logits, comp_stats = compress_prefill_into_packed_cache(
+        model, prefix_ids, **policy_kwargs
+    )
+    return eval_from_prepared_cache(
+        model, tokenizer, cache, last_logits, comp_stats, suffix_ids, expected_answer,
+        policy_name=policy_name,
+        ref_tf_logprobs=ref_tf_logprobs,
+        ref_tf_greedy=ref_tf_greedy,
+        max_new_tokens=max_new_tokens,
+        expected_answers=expected_answers,
+        benchmark_name=benchmark_name,
+    )
 
 
 @torch.no_grad()
@@ -239,6 +271,10 @@ def main() -> None:
     parser.add_argument("--benchmark-source", type=str, default="hybrid", choices=["ruler", "longbench", "hybrid"])
     parser.add_argument("--include-factorial", action="store_true")
     parser.add_argument("--max-new-tokens", type=int, default=24)
+    parser.add_argument("--official-longbench-gen-len", action="store_true",
+                        help="Use official THUDM/LongBench per-subset max_new_tokens (32-512) instead of --max-new-tokens.")
+    parser.add_argument("--longbench-zip", type=str, default=None,
+                        help="Optional local path to THUDM/LongBench data.zip.")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
     parser.add_argument("--dtype", type=str, default="bfloat16")
     parser.add_argument("--seed", type=int, default=20261212)
@@ -283,6 +319,7 @@ def main() -> None:
     test_tasks = load_longbench_or_ruler_suite(
         source=args.benchmark_source, split="test",
         n_prompts=args.n_prompts, target_tokens=args.max_length, seed=args.seed,
+        longbench_zip=args.longbench_zip,
     )
 
     # Core policies (EXACT SAME menu, budget, and exact DP solver for Gate A!)
@@ -365,12 +402,19 @@ def main() -> None:
             "policies": {},
         }
         ref_lp = ref_gr = None
+        gen_limit = (
+            official_longbench_max_new_tokens(task["benchmark"], args.max_new_tokens)
+            if (args.official_longbench_gen_len and task["benchmark"].startswith("longbench"))
+            else args.max_new_tokens
+        )
         for pname, pkw in policies:
             rec, lp, gr = eval_prompt_with_packed_cache(
                 model, tokenizer, prefix_ids, suffix_ids, task["expected_answer"],
                 policy_name=pname, policy_kwargs=pkw,
                 ref_tf_logprobs=ref_lp, ref_tf_greedy=ref_gr,
-                max_new_tokens=args.max_new_tokens,
+                max_new_tokens=gen_limit,
+                expected_answers=task.get("answers"),
+                benchmark_name=task["benchmark"],
             )
             if pname == "full_kv":
                 ref_lp, ref_gr = lp, gr

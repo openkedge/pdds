@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aod-kv-compression"
-version = "1.0.0"
-description = "Append-Observational Distortion for KV Cache Compression in LLM Inference — Reproducibility Package"
+version = "1.2.0"
+description = "Compressing Without Guessing the Future: Continuation-Fidelity KV Cache Compression for LLM Inference — Reproducibility Package"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -22,6 +22,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 import math
+import os
 import time
 from typing import Any, Iterator, Optional, Sequence
 
@@ -166,6 +167,21 @@ def project_admissible_values_gpu(V_hat: torch.Tensor, M: float) -> torch.Tensor
 # 2. Compact Physically-Packed Head Block (Quantized Base + BF16 Overlay)
 # =============================================================================
 
+_TRITON_UNPACK_FN: Any = None
+
+
+def _unpack_auto(pkt: GPUPackedTensor, out_dtype: torch.dtype) -> torch.Tensor:
+    """Use fused Triton kernel on CUDA when `CAST3_USE_TRITON=1`, else vectorized PyTorch."""
+    global _TRITON_UNPACK_FN
+    if pkt.packed_codes.is_cuda and os.environ.get("CAST3_USE_TRITON", "0") == "1":
+        if _TRITON_UNPACK_FN is None:
+            from .triton_dequant import triton_unpack_tensor
+
+            _TRITON_UNPACK_FN = triton_unpack_tensor
+        return _TRITON_UNPACK_FN(pkt, out_dtype=out_dtype)
+    return unpack_tensor_gpu(pkt, out_dtype=out_dtype)
+
+
 @dataclass
 class PackedHeadBlock:
     """One sealed historical block for a single (layer, kv_head) — ZERO persistent BF16 duplicates."""
@@ -189,6 +205,8 @@ class PackedHeadBlock:
     log_c: float = 0.0
     # Sealed certificate metadata (Theorem D3a / D4)
     tau_cert_upper: float = 0.0
+    # Seal-time admissibility flag: True only if any reconstructed value exceeds M_val
+    needs_value_projection: bool = True
 
     def reconstruct(self, out_dtype: torch.dtype) -> tuple[torch.Tensor, torch.Tensor]:
         """Reconstruct transient [n_tokens, d] tensors for this block (no persistent copy kept)."""
@@ -196,14 +214,13 @@ class PackedHeadBlock:
             K_rec = self.k_exact.to(out_dtype)
         else:
             assert self.k_packed is not None
-            K_rec = unpack_tensor_gpu(self.k_packed, out_dtype=out_dtype)
+            K_rec = _unpack_auto(self.k_packed, out_dtype=out_dtype)
         if self.v_exact is not None:
             V_rec = self.v_exact.to(out_dtype)
         else:
             assert self.v_packed is not None
-            V_rec = project_admissible_values_gpu(
-                unpack_tensor_gpu(self.v_packed, out_dtype=out_dtype), self.M_val
-            )
+            V_unp = _unpack_auto(self.v_packed, out_dtype=out_dtype)
+            V_rec = project_admissible_values_gpu(V_unp, self.M_val) if self.needs_value_projection else V_unp
         if self.prot_idx is not None and self.prot_idx.numel() > 0:
             assert self.prot_k is not None and self.prot_v is not None
             idx_l = self.prot_idx.to(torch.long)
@@ -269,10 +286,20 @@ def build_packed_head_block(
         k_pk, k_ex = None, K_h.to(overlay_dtype).contiguous()
     else:
         k_pk, k_ex = pack_tensor_gpu(K_h, bits=bits_k, axis=0, group_size=group_size), None
+    needs_proj = False
     if bits_v >= 16:
         v_pk, v_ex = None, V_h.to(overlay_dtype).contiguous()
     else:
         v_pk, v_ex = pack_tensor_gpu(V_h, bits=bits_v, axis=1, group_size=group_size), None
+        # Check once at seal time (both fp32 and overlay_dtype) whether any unpacked value exceeds M_val;
+        # when all norms <= M_val, project_admissible_values_gpu has scale == 1.0 identically (0.0 bitwise diff).
+        v_f32 = unpack_tensor_gpu(v_pk, out_dtype=torch.float32)
+        v_ov = v_f32.to(overlay_dtype).to(torch.float32)
+        max_unp_norm = max(
+            float(torch.linalg.vector_norm(v_f32, dim=-1).max().item()),
+            float(torch.linalg.vector_norm(v_ov, dim=-1).max().item()),
+        )
+        needs_proj = bool(max_unp_norm > M_val)
 
     p_idx = p_k = p_v = None
     if prot_idx is not None and prot_idx.numel() > 0 and (bits_k < 16 or bits_v < 16):
@@ -297,6 +324,7 @@ def build_packed_head_block(
         prot_v=p_v,
         log_c=float(log_c),
         tau_cert_upper=float(tau_cert_upper),
+        needs_value_projection=needs_proj,
     )
 
 
@@ -556,7 +584,22 @@ def _cast_packed_sdpa_attention(
                 diagonal=kv_len - q_len + 1,
             )
             use_causal = False
-        if num_q != num_kv:
+        if num_q != num_kv and q_len == 1:
+            try:
+                out = F.scaled_dot_product_attention(
+                    query, key, value,
+                    attn_mask=attn_m,
+                    dropout_p=dropout,
+                    is_causal=use_causal,
+                    scale=scaling,
+                    enable_gqa=True,
+                )
+                return out.transpose(1, 2).contiguous(), None
+            except TypeError:
+                rep = num_q // num_kv
+                key_e = key.repeat_interleave(rep, dim=1)
+                val_e = value.repeat_interleave(rep, dim=1)
+        elif num_q != num_kv:
             rep = num_q // num_kv
             key_e = key.repeat_interleave(rep, dim=1)
             val_e = value.repeat_interleave(rep, dim=1)

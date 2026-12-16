@@ -1,0 +1,69 @@
+{
+  "device": "cuda",
+  "has_triton": true,
+  "seq_len": 4096,
+  "n_kv_heads": 8,
+  "head_dim": 128,
+  "n_layers": 32,
+  "cases": [
+    {
+      "label": "K_2bit",
+      "bits": 2,
+      "axis": 0,
+      "max_abs_parity_err": 0.0,
+      "pytorch_ms_per_head": 0.067,
+      "triton_ms_per_head": 0.0171,
+      "speedup": 3.93,
+      "est_model_pytorch_ms": 17.16,
+      "est_model_triton_ms": 4.37
+    },
+    {
+      "label": "K_4bit",
+      "bits": 4,
+      "axis": 0,
+      "max_abs_parity_err": 0.0,
+      "pytorch_ms_per_head": 0.049,
+      "triton_ms_per_head": 0.0172,
+      "speedup": 2.85,
+      "est_model_pytorch_ms": 12.54,
+      "est_model_triton_ms": 4.4
+    },
+    {
+      "label": "K_8bit",
+      "bits": 8,
+      "axis": 0,
+      "max_abs_parity_err": 0.0,
+      "pytorch_ms_per_head": 0.0336,
+      "triton_ms_per_head": 0.0203,
+      "speedup": 1.65,
+      "est_model_pytorch_ms": 8.6,
+      "est_model_triton_ms": 5.21
+    },
+    {
+      "label": "V_2bit",
+      "bits": 2,
+      "axis": 1,
+      "max_abs_parity_err": 0.0,
+      "pytorch_ms_per_head": 0.0589,
+      "triton_ms_per_head": 0.0108,
+      "speedup": 5.43,
+      "est_model_pytorch_ms": 15.07,
+      "est_model_triton_ms": 2.78
+    },
+    {
+      "label": "V_4bit",
+      "bits": 4,
+      "axis": 1,
+      "max_abs_parity_err": 0.0,
+      "pytorch_ms_per_head": 0.0512,
+      "triton_ms_per_head": 0.0109,
+      "speedup": 4.69,
+      "est_model_pytorch_ms": 13.11,
+      "est_model_triton_ms": 2.8
+    }
+  ],
+  "projection_skip_check": {
+    "needs_value_projection": true,
+    "bitwise_parity_err": 0.0
+  }
+}

@@ -63,6 +63,7 @@ def main() -> None:
             [py, "-B", str(ROOT / "scripts/verify_theory.py"), "--seed", "20261207", "--out", "/tmp/pub4_theory_check.json"],
             [py, "-B", str(ROOT / "scripts/verify_pub3_protocol_and_math.py"), "--out", "/tmp/pub4_proto_check.json"],
             [py, "-B", str(ROOT / "scripts/verify_pub4_complete.py"), "--out", "/tmp/pub4_complete_check.json"],
+            [py, "-B", str(ROOT / "scripts/verify_presubmission_audit.py"), "--out", "/tmp/pub4_presub_check.json"],
             [py, "-B", "-m", "cast3.packed_cache"],
         ]
         for cmd in cmds:

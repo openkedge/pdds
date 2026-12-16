@@ -1,0 +1,387 @@
+{
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "n_blocks": 8,
+  "tokens_per_block": 4096,
+  "total_stream_tokens": 32768,
+  "target_byte_ratio": 0.25,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "elapsed_sec": 196.97,
+  "policies": {
+    "full_kv": {
+      "mode": "full_kv",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 0,
+      "final_physical_byte_ratio": 1.0,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 0.0,
+      "delayed_retrieval_em_mean": 0.875,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 750165. \n\nNote: The checkpoints are a series of records from various"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940."
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289. \n\nNote: The checkpoints are a series of records from various"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049."
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095."
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 0,
+          "sealed_len": 0,
+          "persistent_byte_ratio": 1.0,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 0.0
+        }
+      ],
+      "final_last_logits_norm": 726.8685,
+      "final_step_kl_vs_full": 0.0
+    },
+    "streaming_single_seal_cast": {
+      "mode": "streaming_single_seal_cast",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 8,
+      "final_physical_byte_ratio": 0.2511,
+      "cumulative_max_tau_cert": 1.1468,
+      "total_maintenance_ms": 32016.67,
+      "delayed_retrieval_em_mean": 0.75,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 400596. \n\nQuestion: What is the baseline variance for the steady throughput"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940."
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289. \n\nNote: The checkpoints are a series of records from various"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049. \n\nNote: The checkpoints are a series of records from various"
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095."
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 0.68065,
+          "maintenance_ms": 4414.27
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 1.13654,
+          "maintenance_ms": 4086.87
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 12240,
+          "total_logical_len": 12288,
+          "persistent_byte_ratio": 0.2529,
+          "cumulative_max_tau_cert": 1.13654,
+          "maintenance_ms": 3991.0
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 16336,
+          "total_logical_len": 16384,
+          "persistent_byte_ratio": 0.2522,
+          "cumulative_max_tau_cert": 1.13654,
+          "maintenance_ms": 4005.49
+        },
+        {
+          "boundary": 5,
+          "sealed_len": 20432,
+          "total_logical_len": 20480,
+          "persistent_byte_ratio": 0.2518,
+          "cumulative_max_tau_cert": 1.13654,
+          "maintenance_ms": 3893.15
+        },
+        {
+          "boundary": 6,
+          "sealed_len": 24528,
+          "total_logical_len": 24576,
+          "persistent_byte_ratio": 0.2515,
+          "cumulative_max_tau_cert": 1.1468,
+          "maintenance_ms": 3963.94
+        },
+        {
+          "boundary": 7,
+          "sealed_len": 28624,
+          "total_logical_len": 28672,
+          "persistent_byte_ratio": 0.2513,
+          "cumulative_max_tau_cert": 1.1468,
+          "maintenance_ms": 3806.43
+        },
+        {
+          "boundary": 8,
+          "sealed_len": 32720,
+          "total_logical_len": 32768,
+          "persistent_byte_ratio": 0.2511,
+          "cumulative_max_tau_cert": 1.1468,
+          "maintenance_ms": 3855.52
+        }
+      ],
+      "final_last_logits_norm": 725.024,
+      "final_step_kl_vs_full": 6.6e-05
+    },
+    "matched_byte_requant_control": {
+      "mode": "matched_byte_requant_control",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.2511,
+      "cumulative_max_tau_cert": 0.32796,
+      "total_maintenance_ms": 68113.41,
+      "delayed_retrieval_em_mean": 0.875,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 0.0,
+          "f1": 0.0,
+          "factual_contained": 0.0,
+          "generated_preview": " 707824. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 750165. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940."
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049. \n\nNote: The checkpoints are not directly related to the question"
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095."
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 0.68065,
+          "maintenance_ms": 4437.44
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 0.63558,
+          "maintenance_ms": 4854.14
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 12240,
+          "total_logical_len": 12288,
+          "persistent_byte_ratio": 0.2529,
+          "cumulative_max_tau_cert": 0.44853,
+          "maintenance_ms": 6637.09
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 16336,
+          "total_logical_len": 16384,
+          "persistent_byte_ratio": 0.2522,
+          "cumulative_max_tau_cert": 0.40337,
+          "maintenance_ms": 7858.37
+        },
+        {
+          "boundary": 5,
+          "sealed_len": 20432,
+          "total_logical_len": 20480,
+          "persistent_byte_ratio": 0.2517,
+          "cumulative_max_tau_cert": 0.37651,
+          "maintenance_ms": 9112.09
+        },
+        {
+          "boundary": 6,
+          "sealed_len": 24528,
+          "total_logical_len": 24576,
+          "persistent_byte_ratio": 0.2514,
+          "cumulative_max_tau_cert": 0.35563,
+          "maintenance_ms": 10466.46
+        },
+        {
+          "boundary": 7,
+          "sealed_len": 28624,
+          "total_logical_len": 28672,
+          "persistent_byte_ratio": 0.2512,
+          "cumulative_max_tau_cert": 0.3419,
+          "maintenance_ms": 11738.83
+        },
+        {
+          "boundary": 8,
+          "sealed_len": 32720,
+          "total_logical_len": 32768,
+          "persistent_byte_ratio": 0.2511,
+          "cumulative_max_tau_cert": 0.32796,
+          "maintenance_ms": 13008.98
+        }
+      ],
+      "final_last_logits_norm": 724.6246,
+      "final_step_kl_vs_full": 3.3e-05
+    }
+  }
+}

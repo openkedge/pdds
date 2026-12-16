@@ -2399,5 +2399,373 @@
       }
     }
   },
+  "contrib_weighted_and_outliers": {
+    "contrib_weighted_tier_shifts": {
+      "qwen7b_4k": {
+        "rel_mean_pct": 35.66,
+        "rel_med_pct": 55.77,
+        "wins": 27,
+        "losses": 73,
+        "mean_4b_prot_oe": 21.0,
+        "mean_4b_prot_cw": 2.8,
+        "drop_4b_prot_pct": 86.7,
+        "mean_k4v2_prot_oe": 24.4,
+        "mean_k4v2_prot_cw": 59.3
+      },
+      "qwen7b_8k": {
+        "rel_mean_pct": 15.93,
+        "rel_med_pct": 10.63,
+        "wins": 32,
+        "losses": 68,
+        "mean_4b_prot_oe": 24.3,
+        "mean_4b_prot_cw": 5.8,
+        "drop_4b_prot_pct": 76.0,
+        "mean_k4v2_prot_oe": 26.5,
+        "mean_k4v2_prot_cw": 63.5
+      },
+      "qwen7b_32k": {
+        "rel_mean_pct": -41.34,
+        "rel_med_pct": 18.86,
+        "wins": 13,
+        "losses": 17,
+        "mean_4b_prot_oe": 36.1,
+        "mean_4b_prot_cw": 9.4,
+        "drop_4b_prot_pct": 74.0,
+        "mean_k4v2_prot_oe": 18.9,
+        "mean_k4v2_prot_cw": 72.3
+      },
+      "llama8b_4k": {
+        "rel_mean_pct": -12.96,
+        "rel_med_pct": -6.89,
+        "wins": 49,
+        "losses": 51,
+        "mean_4b_prot_oe": 62.1,
+        "mean_4b_prot_cw": 25.9,
+        "drop_4b_prot_pct": 58.3,
+        "mean_k4v2_prot_oe": 33.4,
+        "mean_k4v2_prot_cw": 100.6
+      },
+      "llama8b_8k": {
+        "rel_mean_pct": -0.62,
+        "rel_med_pct": -3.47,
+        "wins": 44,
+        "losses": 56,
+        "mean_4b_prot_oe": 67.3,
+        "mean_4b_prot_cw": 32.1,
+        "drop_4b_prot_pct": 52.3,
+        "mean_k4v2_prot_oe": 42.5,
+        "mean_k4v2_prot_cw": 105.3
+      },
+      "llama8b_32k": {
+        "rel_mean_pct": -19.78,
+        "rel_med_pct": -8.88,
+        "wins": 19,
+        "losses": 11,
+        "mean_4b_prot_oe": 87.8,
+        "mean_4b_prot_cw": 42.8,
+        "drop_4b_prot_pct": 51.3,
+        "mean_k4v2_prot_oe": 32.3,
+        "mean_k4v2_prot_cw": 115.4
+      }
+    },
+    "qwen32k_outliers_kl47": {
+      "max_two_adverse_dkl47": [
+        0.36285,
+        0.25696
+      ],
+      "most_favorable_dkl47": -0.3357,
+      "all_30_rel_pct": 12.23,
+      "excl_top2_adverse_rel_pct": -27.73,
+      "excl_top2_abs_rel_pct": 13.92
+    }
+  },
+  "pass2_compaction_frontier_25pct": {
+    "qwen7b_4k": {
+      "layers": [
+        0,
+        4,
+        8,
+        15,
+        20,
+        27
+      ],
+      "n_heads": 24,
+      "snapkv_bf16": {
+        "B": 0.2496,
+        "dH": 3.76187,
+        "suf": 0.60669
+      },
+      "balancekv_bf16": {
+        "B": 0.2474,
+        "dH": 8.76583,
+        "suf": 2.87511
+      },
+      "haverbeck_bf16": {
+        "B": 0.2499,
+        "dH": 2.30422,
+        "suf": 0.68811
+      },
+      "attention_matching_faithful": {
+        "B": 0.2499,
+        "dH": 2.87344,
+        "suf": 0.51875,
+        "lse": 0.18324,
+        "fit_ms_per_head": 554.271
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2505,
+        "dH": 1.48448,
+        "suf": 0.30621
+      },
+      "aod_allocator_pass2": {
+        "B": 0.2485,
+        "dH": 0.69101,
+        "suf": 0.20078,
+        "lse": 0.09124
+      },
+      "am_over_aod_dH_ratio": 4.16,
+      "am_over_aod_suf_ratio": 2.58
+    },
+    "qwen7b_8k": {
+      "layers": [
+        0,
+        4,
+        8,
+        15,
+        20,
+        27
+      ],
+      "n_heads": 24,
+      "snapkv_bf16": {
+        "B": 0.2499,
+        "dH": 3.83524,
+        "suf": 0.59091
+      },
+      "balancekv_bf16": {
+        "B": 0.2482,
+        "dH": 8.77232,
+        "suf": 2.40632
+      },
+      "haverbeck_bf16": {
+        "B": 0.2499,
+        "dH": 2.42431,
+        "suf": 0.48873
+      },
+      "attention_matching_faithful": {
+        "B": 0.2499,
+        "dH": 2.71346,
+        "suf": 0.39167,
+        "lse": 0.1735,
+        "fit_ms_per_head": 249.025
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2503,
+        "dH": 1.49214,
+        "suf": 0.2847
+      },
+      "aod_allocator_pass2": {
+        "B": 0.249,
+        "dH": 0.67274,
+        "suf": 0.17411,
+        "lse": 0.06736
+      },
+      "am_over_aod_dH_ratio": 4.03,
+      "am_over_aod_suf_ratio": 2.25
+    },
+    "qwen7b_32k": {
+      "layers": [
+        0,
+        4,
+        8,
+        15,
+        20,
+        27
+      ],
+      "n_heads": 24,
+      "snapkv_bf16": {
+        "B": 0.25,
+        "dH": 2.08694,
+        "suf": 0.45909
+      },
+      "balancekv_bf16": {
+        "B": 0.2494,
+        "dH": 8.4117,
+        "suf": 1.98163
+      },
+      "haverbeck_bf16": {
+        "B": 0.25,
+        "dH": 1.62228,
+        "suf": 0.23459
+      },
+      "attention_matching_faithful": {
+        "B": 0.25,
+        "dH": 1.07224,
+        "suf": 0.30096,
+        "lse": 0.0934,
+        "fit_ms_per_head": 2413.665
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2502,
+        "dH": 1.28191,
+        "suf": 0.21987
+      },
+      "aod_allocator_pass2": {
+        "B": 0.248,
+        "dH": 0.28949,
+        "suf": 0.09763,
+        "lse": 0.0374
+      },
+      "am_over_aod_dH_ratio": 3.7,
+      "am_over_aod_suf_ratio": 3.08
+    },
+    "llama8b_4k": {
+      "layers": [
+        0,
+        4,
+        8,
+        16,
+        24,
+        31
+      ],
+      "n_heads": 48,
+      "snapkv_bf16": {
+        "B": 0.2498,
+        "dH": 0.27951,
+        "suf": 0.10232
+      },
+      "balancekv_bf16": {
+        "B": 0.2477,
+        "dH": 0.12555,
+        "suf": 0.09053
+      },
+      "haverbeck_bf16": {
+        "B": 0.2499,
+        "dH": 0.10965,
+        "suf": 0.07769
+      },
+      "attention_matching_faithful": {
+        "B": 0.2499,
+        "dH": 0.17918,
+        "suf": 0.09447,
+        "lse": 0.05697,
+        "fit_ms_per_head": 81.199
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2508,
+        "dH": 0.12684,
+        "suf": 0.05174
+      },
+      "aod_allocator_pass2": {
+        "B": 0.2493,
+        "dH": 0.04079,
+        "suf": 0.02995,
+        "lse": 0.01837
+      },
+      "am_over_aod_dH_ratio": 4.39,
+      "am_over_aod_suf_ratio": 3.15
+    },
+    "llama8b_8k": {
+      "layers": [
+        0,
+        4,
+        8,
+        16,
+        24,
+        31
+      ],
+      "n_heads": 48,
+      "snapkv_bf16": {
+        "B": 0.2499,
+        "dH": 0.25145,
+        "suf": 0.08974
+      },
+      "balancekv_bf16": {
+        "B": 0.248,
+        "dH": 0.10024,
+        "suf": 0.07036
+      },
+      "haverbeck_bf16": {
+        "B": 0.2499,
+        "dH": 0.0815,
+        "suf": 0.05455
+      },
+      "attention_matching_faithful": {
+        "B": 0.2499,
+        "dH": 0.10689,
+        "suf": 0.0534,
+        "lse": 0.0398,
+        "fit_ms_per_head": 235.208
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2504,
+        "dH": 0.11998,
+        "suf": 0.04906
+      },
+      "aod_allocator_pass2": {
+        "B": 0.249,
+        "dH": 0.03079,
+        "suf": 0.02096,
+        "lse": 0.01438
+      },
+      "am_over_aod_dH_ratio": 3.47,
+      "am_over_aod_suf_ratio": 2.55
+    },
+    "llama8b_32k": {
+      "layers": [
+        0,
+        4,
+        8,
+        16,
+        24,
+        31
+      ],
+      "n_heads": 48,
+      "snapkv_bf16": {
+        "B": 0.25,
+        "dH": 0.21791,
+        "suf": 0.07004
+      },
+      "balancekv_bf16": {
+        "B": 0.2495,
+        "dH": 0.07105,
+        "suf": 0.0439
+      },
+      "haverbeck_bf16": {
+        "B": 0.25,
+        "dH": 0.05369,
+        "suf": 0.03002
+      },
+      "attention_matching_faithful": {
+        "B": 0.25,
+        "dH": 0.08254,
+        "suf": 0.04038,
+        "lse": 0.03343,
+        "fit_ms_per_head": 2372.649
+      },
+      "quant_4bit_snapkv": {
+        "B": 0.2503,
+        "dH": 0.11852,
+        "suf": 0.04553
+      },
+      "aod_allocator_pass2": {
+        "B": 0.249,
+        "dH": 0.0182,
+        "suf": 0.01266,
+        "lse": 0.00771
+      },
+      "am_over_aod_dH_ratio": 4.54,
+      "am_over_aod_suf_ratio": 3.19
+    },
+    "summary_ranges": {
+      "am_over_aod_dH_min_max": [
+        3.47,
+        4.54
+      ],
+      "am_over_aod_suf_min_max": [
+        2.25,
+        3.19
+      ]
+    }
+  },
   "status": "ALL_PUB4_CHECKS_PASSED"
 }

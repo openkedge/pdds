@@ -1,0 +1,227 @@
+{
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "n_blocks": 4,
+  "tokens_per_block": 2048,
+  "total_stream_tokens": 8192,
+  "target_byte_ratio": 0.25,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "elapsed_sec": 49.34,
+  "policies": {
+    "full_kv": {
+      "mode": "full_kv",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 0,
+      "final_physical_byte_ratio": 1.0,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 0.0,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290."
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917."
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616."
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 0,
+          "sealed_len": 0,
+          "persistent_byte_ratio": 1.0,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 0.0
+        }
+      ],
+      "final_last_logits_norm": 778.0872,
+      "final_step_kl_vs_full": 0.0
+    },
+    "streaming_single_seal_cast": {
+      "mode": "streaming_single_seal_cast",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 4,
+      "final_physical_byte_ratio": 0.2544,
+      "cumulative_max_tau_cert": 1.17978,
+      "total_maintenance_ms": 15233.51,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290. \n\nNote: The question is asking for the specific 6"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917."
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616."
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 2000,
+          "total_logical_len": 2048,
+          "persistent_byte_ratio": 0.2676,
+          "cumulative_max_tau_cert": 0.67304,
+          "maintenance_ms": 3976.12
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 1.17717,
+          "maintenance_ms": 3828.88
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 6096,
+          "total_logical_len": 6144,
+          "persistent_byte_ratio": 0.2559,
+          "cumulative_max_tau_cert": 1.17717,
+          "maintenance_ms": 3761.0
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 1.17978,
+          "maintenance_ms": 3667.51
+        }
+      ],
+      "final_last_logits_norm": 775.9899,
+      "final_step_kl_vs_full": 5e-06
+    },
+    "matched_byte_requant_control": {
+      "mode": "matched_byte_requant_control",
+      "final_logical_len": 8192,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.2544,
+      "cumulative_max_tau_cert": 0.55112,
+      "total_maintenance_ms": 17133.69,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 0.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "347290",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 347290. \n\nNote: The question is asking for the specific 6"
+        },
+        {
+          "block_idx": 1,
+          "expected": "642917",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 642917."
+        },
+        {
+          "block_idx": 2,
+          "expected": "749616",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 749616."
+        },
+        {
+          "block_idx": 3,
+          "expected": "665079",
+          "em": 1.0,
+          "f1": 0.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 665079."
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 2000,
+          "total_logical_len": 2048,
+          "persistent_byte_ratio": 0.2676,
+          "cumulative_max_tau_cert": 0.67304,
+          "maintenance_ms": 3792.42
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2588,
+          "cumulative_max_tau_cert": 0.47813,
+          "maintenance_ms": 4011.39
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 6096,
+          "total_logical_len": 6144,
+          "persistent_byte_ratio": 0.2558,
+          "cumulative_max_tau_cert": 0.41803,
+          "maintenance_ms": 4499.47
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2544,
+          "cumulative_max_tau_cert": 0.55112,
+          "maintenance_ms": 4830.41
+        }
+      ],
+      "final_last_logits_norm": 783.6687,
+      "final_step_kl_vs_full": 2e-06
+    }
+  }
+}

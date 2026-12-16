@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from cast3.allocator import solve_exact_discrete_mckp
+from cast3.benchmarks_p5 import fuzz_ratio, score_longbench_official
 from cast3.calibrate import (
     _sublevel_log_c_bounds_for_t,
     calibrate_minimax_dH_direct,
@@ -490,6 +491,100 @@ def audit_p3_math_edge_cases() -> dict[str, Any]:
     }
 
 
+def audit_contrib_weighted_and_outliers() -> dict[str, Any]:
+    """Verify exact Contrib.-Weighted tier shifts and Qwen 32K outlier decomposition from immutable logs."""
+    cw_rows: dict[str, Any] = {}
+    for run_key, _m, _c, fn in RUNS_25:
+        d = json.loads((P3_DIR / fn).read_text())
+        pp = d["per_prompt"]
+        oe = np.array([p["policies"]["alloc_current_output_error"]["next_token_kl"] * SCALE_47 for p in pp])
+        cw = np.array([p["policies"]["alloc_cast_contrib_weighted"]["next_token_kl"] * SCALE_47 for p in pp])
+        n4_oe = float(np.mean([p["policies"]["alloc_current_output_error"]["rep_counts"].get("quant_4bit_prot", 0) for p in pp]))
+        n4_cw = float(np.mean([p["policies"]["alloc_cast_contrib_weighted"]["rep_counts"].get("quant_4bit_prot", 0) for p in pp]))
+        nkv_oe = float(np.mean([p["policies"]["alloc_current_output_error"]["rep_counts"].get("mixed_k4v2_prot", 0) for p in pp]))
+        nkv_cw = float(np.mean([p["policies"]["alloc_cast_contrib_weighted"]["rep_counts"].get("mixed_k4v2_prot", 0) for p in pp]))
+        cw_rows[run_key] = {
+            "rel_mean_pct": round(100.0 * float(cw.mean() - oe.mean()) / float(oe.mean()), 2),
+            "rel_med_pct": round(100.0 * float(np.median(cw) - np.median(oe)) / float(np.median(oe)), 2),
+            "wins": int(np.sum(cw < oe)),
+            "losses": int(np.sum(cw > oe)),
+            "mean_4b_prot_oe": round(n4_oe, 1),
+            "mean_4b_prot_cw": round(n4_cw, 1),
+            "drop_4b_prot_pct": round(100.0 * (n4_oe - n4_cw) / max(n4_oe, 1e-9), 1),
+            "mean_k4v2_prot_oe": round(nkv_oe, 1),
+            "mean_k4v2_prot_cw": round(nkv_cw, 1),
+        }
+
+    # Exact Qwen 32K outlier decomposition (KL_47 scale)
+    q32 = json.loads((P3_DIR / "p5_quality_qwen7b_32768_b25.json").read_text())["per_prompt"]
+    oe32 = np.array([p["policies"]["alloc_current_output_error"]["next_token_kl"] * SCALE_47 for p in q32])
+    dh32 = np.array([p["policies"]["alloc_cast_dH_256"]["next_token_kl"] * SCALE_47 for p in q32])
+    diff32 = dh32 - oe32
+    ord_adv = np.argsort(diff32)[:-2]
+    ord_abs = np.argsort(np.abs(diff32))[:-2]
+    q32_outliers = {
+        "max_two_adverse_dkl47": [round(float(x), 5) for x in np.sort(diff32)[-2:][::-1]],
+        "most_favorable_dkl47": round(float(np.min(diff32)), 5),
+        "all_30_rel_pct": round(100.0 * float(dh32.mean() - oe32.mean()) / float(oe32.mean()), 2),
+        "excl_top2_adverse_rel_pct": round(100.0 * float(dh32[ord_adv].mean() - oe32[ord_adv].mean()) / float(oe32[ord_adv].mean()), 2),
+        "excl_top2_abs_rel_pct": round(100.0 * float(dh32[ord_abs].mean() - oe32[ord_abs].mean()) / float(oe32[ord_abs].mean()), 2),
+    }
+
+    # Verify exact Indel fuzz_ratio and official LongBench scorer
+    assert abs(fuzz_ratio("kitten", "sitting") - 8.0 / 13.0) < 1e-12
+    assert abs(score_longbench_official("# note\nreturn x + 1\n", ["return x + 1"], "longbench_lcc") - 1.0) < 1e-12
+
+    return {"contrib_weighted_tier_shifts": cw_rows, "qwen32k_outliers_kl47": q32_outliers}
+
+
+def audit_pass2_compaction_frontier() -> dict[str, Any]:
+    """Verify exact archived Pass 2 matched-byte (25% B) comparison vs. Attention Matching & coresets."""
+    p2_dir = ROOT / "output/pass2"
+    specs = [
+        ("qwen7b_4k", "frontier_allocator_qwen7b_4096.json"),
+        ("qwen7b_8k", "frontier_allocator_qwen7b_8192.json"),
+        ("qwen7b_32k", "frontier_allocator_qwen7b_32768.json"),
+        ("llama8b_4k", "frontier_allocator_llama8b_4096.json"),
+        ("llama8b_8k", "frontier_allocator_llama8b_8192.json"),
+        ("llama8b_32k", "frontier_allocator_llama8b_32768.json"),
+    ]
+    out: dict[str, Any] = {}
+    dh_ratios: list[float] = []
+    suf_ratios: list[float] = []
+    for key, fn in specs:
+        d = json.loads((p2_dir / fn).read_text())
+        b25 = d["section_b_matched_byte_frontier"]["25pct"]
+        e25 = d["section_e_allocator"]["25pct"]["cast_observability"]
+        am = b25["attention_matching_faithful"]
+        dh_rat = float(am["dH_mean"]) / float(e25["mean_test_dH"])
+        suf_rat = float(am["suffix_err_mean"]) / float(e25["mean_test_suffix_err"])
+        dh_ratios.append(dh_rat)
+        suf_ratios.append(suf_rat)
+        out[key] = {
+            "layers": d["layers"],
+            "n_heads": d["n_heads_allocated"],
+            "snapkv_bf16": {"B": b25["snapkv_bf16"]["byte_ratio_mean"], "dH": b25["snapkv_bf16"]["dH_mean"], "suf": b25["snapkv_bf16"]["suffix_err_mean"]},
+            "balancekv_bf16": {"B": b25["balancekv_bf16"]["byte_ratio_mean"], "dH": b25["balancekv_bf16"]["dH_mean"], "suf": b25["balancekv_bf16"]["suffix_err_mean"]},
+            "haverbeck_bf16": {"B": b25["haverbeck_bf16"]["byte_ratio_mean"], "dH": b25["haverbeck_bf16"]["dH_mean"], "suf": b25["haverbeck_bf16"]["suffix_err_mean"]},
+            "attention_matching_faithful": {
+                "B": am["byte_ratio_mean"], "dH": am["dH_mean"], "suf": am["suffix_err_mean"],
+                "lse": am["lse_err_mean"], "fit_ms_per_head": am["fit_ms_mean"],
+            },
+            "quant_4bit_snapkv": {"B": b25["quant_4bit_snapkv"]["byte_ratio_mean"], "dH": b25["quant_4bit_snapkv"]["dH_mean"], "suf": b25["quant_4bit_snapkv"]["suffix_err_mean"]},
+            "aod_allocator_pass2": {
+                "B": e25["actual_byte_ratio"], "dH": e25["mean_test_dH"],
+                "suf": e25["mean_test_suffix_err"], "lse": e25["mean_test_lse_err"],
+            },
+            "am_over_aod_dH_ratio": round(dh_rat, 2),
+            "am_over_aod_suf_ratio": round(suf_rat, 2),
+        }
+    out["summary_ranges"] = {
+        "am_over_aod_dH_min_max": [round(min(dh_ratios), 2), round(max(dh_ratios), 2)],
+        "am_over_aod_suf_min_max": [round(min(suf_ratios), 2), round(max(suf_ratios), 2)],
+    }
+    return out
+
+
 def audit_p7_systems_mib_gib() -> dict[str, Any]:
     out = {}
     for fn in [
@@ -560,6 +655,8 @@ def main() -> None:
         "inference_47_token_audit": audit_47_token_inference(),
         "p3_math_edge_cases": audit_p3_math_edge_cases(),
         "p7_systems_mib_gib": audit_p7_systems_mib_gib(),
+        "contrib_weighted_and_outliers": audit_contrib_weighted_and_outliers(),
+        "pass2_compaction_frontier_25pct": audit_pass2_compaction_frontier(),
         "status": "ALL_PUB4_CHECKS_PASSED",
     }
     out_path = args.out

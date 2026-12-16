@@ -45,10 +45,22 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_pub1_artifacts import paired_full_stats
-from cast3.benchmarks_p5 import build_ruler_benchmark_suite, load_longbench_or_ruler_suite
+from cast3.benchmarks_p5 import (
+    build_ruler_benchmark_suite,
+    load_longbench_or_ruler_suite,
+    official_longbench_max_new_tokens,
+)
 from cast3.eval_corpus import format_verified_eval_prompt
-from cast3.pass3_allocator_and_baselines import compress_prefill_into_packed_cache
-from run_pass3_p5_live_quality import eval_prompt_with_packed_cache, measure_calibration_depth_weights
+from cast3.pass3_allocator_and_baselines import (
+    build_packed_cache_from_base_state,
+    capture_prefill_base_state,
+    profile_all_heads_from_base_state,
+)
+from run_pass3_p5_live_quality import (
+    eval_from_prepared_cache,
+    eval_prompt_with_packed_cache,
+    measure_calibration_depth_weights,
+)
 
 
 def _get_dtype(s: str) -> torch.dtype:
@@ -65,6 +77,16 @@ def main() -> None:
                         help="Number of disjoint calibration prompts averaged to form the multi-document offline risk table.")
     parser.add_argument("--benchmark-source", type=str, default="ruler", choices=["ruler", "longbench", "hybrid"])
     parser.add_argument("--max-new-tokens", type=int, default=24)
+    parser.add_argument("--official-longbench-gen-len", action="store_true",
+                        help="Use official THUDM/LongBench per-subset max_new_tokens (32-512) on LongBench prompts.")
+    parser.add_argument("--longbench-zip", type=str, default=None,
+                        help="Optional local path to THUDM/LongBench data.zip.")
+    parser.add_argument("--strict-cap-assert", action="store_true",
+                        help="Assert every feasible prompt satisfies exact physical_persistent_bytes <= floor(target * full_bytes).")
+    parser.add_argument("--no-shared-fast-path", action="store_true",
+                        help="Disable bit-exact shared-prefill/shared-profiling fast path (re-runs 5 prefills per prompt).")
+    parser.add_argument("--resume", action="store_true",
+                        help="Resume from per-prompt JSONL checkpoint next to --out if present.")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
     parser.add_argument("--dtype", type=str, default="bfloat16")
     parser.add_argument("--seed", type=int, default=20261212)
@@ -89,36 +111,33 @@ def main() -> None:
 
     risk_accum_outerr: dict[tuple[int, int], dict[str, list[float]]] = {}
     risk_accum_dH: dict[tuple[int, int], dict[str, list[float]]] = {}
+    t_cal0 = time.perf_counter()
     for c_task in cal_tasks:
         c_fmt = format_verified_eval_prompt(tokenizer, c_task, args.max_length)
         c_ids = c_fmt["input_ids"].to(device)
-        _, _, st_oe = compress_prefill_into_packed_cache(
-            model, c_ids[:, :-32],
-            target_byte_ratio=args.target_byte_ratio,
-            objective="current_output_error",
+        # Single prefill + single shared profiling pass extracts BOTH current-output and d_H risk tables!
+        c_cache, c_base = capture_prefill_base_state(model, c_ids[:, :-32])
+        del c_cache
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        c_prof = profile_all_heads_from_base_state(
+            c_base,
             prot_strategy="cast_contribution_weighted",
-            alloc_mode="online_vectorized",
+            horizons=(256.0,),
             layer_sensitivity_weights=depth_weights,
         )
-        for coord, rmap in st_oe["exported_risk_table"].items():
+        for coord, rmap in c_prof["risk_table_outerr"].items():
             bucket = risk_accum_outerr.setdefault(coord, {})
             for rn, rv in rmap.items():
                 bucket.setdefault(rn, []).append(float(rv))
-
-        _, _, st_dh = compress_prefill_into_packed_cache(
-            model, c_ids[:, :-32],
-            target_byte_ratio=args.target_byte_ratio,
-            objective="finite_horizon_dH", horizon_H=256.0,
-            prot_strategy="cast_contribution_weighted",
-            alloc_mode="online_vectorized",
-            layer_sensitivity_weights=depth_weights,
-        )
-        for coord, rmap in st_dh["exported_risk_table"].items():
+        for coord, rmap in c_prof["risk_table_dH"].items():
             bucket = risk_accum_dH.setdefault(coord, {})
             for rn, rv in rmap.items():
                 bucket.setdefault(rn, []).append(float(rv))
+        del c_base, c_prof
         if device.type == "cuda":
             torch.cuda.empty_cache()
+    cal_sec = round(time.perf_counter() - t_cal0, 2)
 
     offline_risk_outerr = {
         coord: {rn: float(np.mean(vals)) for rn, vals in rmap.items()}
@@ -133,6 +152,7 @@ def main() -> None:
     test_tasks = load_longbench_or_ruler_suite(
         source=args.benchmark_source, split="test",
         n_prompts=args.n_prompts, target_tokens=args.max_length, seed=args.seed,
+        longbench_zip=args.longbench_zip,
     )
 
     policies: list[tuple[str, dict[str, Any]]] = [
@@ -160,8 +180,25 @@ def main() -> None:
         }),
     ]
 
+    out_p = Path(args.out)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    ckpt_p = out_p.with_suffix(".ckpt.jsonl")
+    done_by_id: dict[str, dict[str, Any]] = {}
+    if args.resume and ckpt_p.exists():
+        for line in ckpt_p.read_text().splitlines():
+            if line.strip():
+                rec_c = json.loads(line)
+                done_by_id[rec_c["doc_id"]] = rec_c
+        print(f"Resuming from {ckpt_p}: {len(done_by_id)}/{len(test_tasks)} prompts already completed.")
+
     per_prompt: list[dict[str, Any]] = []
+    t_loop0 = time.perf_counter()
+    n_newly_done = 0
     for ti, task in enumerate(test_tasks):
+        if task["doc_id"] in done_by_id:
+            per_prompt.append(done_by_id[task["doc_id"]])
+            continue
+
         fmt = format_verified_eval_prompt(tokenizer, task, args.max_length)
         full_ids = fmt["input_ids"].to(device)
         s_len = min(48, max(16, full_ids.shape[1] // 10))
@@ -175,41 +212,154 @@ def main() -> None:
             "policies": {},
         }
         ref_lp = ref_gr = None
-        for pname, pkw in policies:
-            rec, lp, gr = eval_prompt_with_packed_cache(
-                model, tokenizer, prefix_ids, suffix_ids, task["expected_answer"],
-                policy_name=pname, policy_kwargs=pkw,
-                ref_tf_logprobs=ref_lp, ref_tf_greedy=ref_gr,
-                max_new_tokens=args.max_new_tokens,
+        gen_limit = (
+            official_longbench_max_new_tokens(task["benchmark"], args.max_new_tokens)
+            if (args.official_longbench_gen_len and task["benchmark"].startswith("longbench"))
+            else args.max_new_tokens
+        )
+
+        if not args.no_shared_fast_path:
+            # BIT-EXACT FAST PATH: 1 prefill + 1 shared candidate profiling pass across all 5 policies!
+            full_cache, base_state = capture_prefill_base_state(model, prefix_ids)
+            full_mem = full_cache.measure_physical_memory_bytes()
+            full_stats = {
+                "prefill_ms": base_state["prefill_ms"],
+                "profile_ms": 0.0,
+                "pack_ms": 0.0,
+                "total_compression_ms": 0.0,
+                "full_bf16_ref_bytes": base_state["full_bf16_ref_bytes"],
+                "physical_persistent_bytes": full_mem["persistent_allocated_bytes"],
+                "physical_byte_ratio": 1.0,
+                "dp_feasible": True,
+                "dp_exact": True,
+            }
+            rec_full, ref_lp, ref_gr = eval_from_prepared_cache(
+                model, tokenizer, full_cache, base_state["last_logits"], full_stats,
+                suffix_ids, task["expected_answer"],
+                policy_name="full_kv", max_new_tokens=gen_limit,
+                expected_answers=task.get("answers"), benchmark_name=task["benchmark"],
             )
-            if pname == "full_kv":
-                ref_lp, ref_gr = lp, gr
-            p_rec["policies"][pname] = rec
+            p_rec["policies"]["full_kv"] = rec_full
+            del full_cache
             if device.type == "cuda":
                 torch.cuda.empty_cache()
+
+            shared_prof = profile_all_heads_from_base_state(
+                base_state,
+                prot_strategy="cast_contribution_weighted",
+                horizons=(256.0,),
+                layer_sensitivity_weights=depth_weights,
+            )
+
+            for pname, pkw in policies[1:]:
+                p_cache, p_logits, p_stats = build_packed_cache_from_base_state(
+                    model.config,
+                    base_state,
+                    shared_profile=shared_prof,
+                    target_byte_ratio=args.target_byte_ratio,
+                    alloc_mode=pkw["alloc_mode"],
+                    objective=pkw.get("objective", "finite_horizon_dH"),
+                    horizon_H=pkw.get("horizon_H", 256.0),
+                    offline_risk_table=pkw.get("offline_risk_table"),
+                    layer_sensitivity_weights=depth_weights,
+                )
+                rec, _, _ = eval_from_prepared_cache(
+                    model, tokenizer, p_cache, p_logits, p_stats,
+                    suffix_ids, task["expected_answer"],
+                    policy_name=pname, ref_tf_logprobs=ref_lp, ref_tf_greedy=ref_gr,
+                    max_new_tokens=gen_limit, expected_answers=task.get("answers"),
+                    benchmark_name=task["benchmark"],
+                )
+                del p_cache
+                if args.strict_cap_assert and rec.get("dp_feasible", True):
+                    cap_bytes = int(np.floor(args.target_byte_ratio * rec["full_bf16_ref_bytes"]))
+                    assert rec["physical_persistent_bytes"] <= cap_bytes, (
+                        f"Strict cap violated on {task['doc_id']}/{pname}: "
+                        f"{rec['physical_persistent_bytes']} > {cap_bytes} "
+                        f"({rec['exact_byte_ratio']:.6f} > {args.target_byte_ratio})"
+                    )
+                p_rec["policies"][pname] = rec
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
+            del base_state, shared_prof
+        else:
+            for pname, pkw in policies:
+                rec, lp, gr = eval_prompt_with_packed_cache(
+                    model, tokenizer, prefix_ids, suffix_ids, task["expected_answer"],
+                    policy_name=pname, policy_kwargs=pkw,
+                    ref_tf_logprobs=ref_lp, ref_tf_greedy=ref_gr,
+                    max_new_tokens=gen_limit,
+                    expected_answers=task.get("answers"),
+                    benchmark_name=task["benchmark"],
+                )
+                if pname == "full_kv":
+                    ref_lp, ref_gr = lp, gr
+                elif args.strict_cap_assert and rec.get("dp_feasible", True):
+                    cap_bytes = int(np.floor(args.target_byte_ratio * rec["full_bf16_ref_bytes"]))
+                    assert rec["physical_persistent_bytes"] <= cap_bytes, (
+                        f"Strict cap violated on {task['doc_id']}/{pname}: "
+                        f"{rec['physical_persistent_bytes']} > {cap_bytes} "
+                        f"({rec['exact_byte_ratio']:.6f} > {args.target_byte_ratio})"
+                    )
+                p_rec["policies"][pname] = rec
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
+
         per_prompt.append(p_rec)
+        n_newly_done += 1
+        with ckpt_p.open("a") as fh:
+            fh.write(json.dumps(p_rec) + "\n")
+        if n_newly_done % max(1, min(5, len(test_tasks) // 4 or 1)) == 0 or ti + 1 == len(test_tasks):
+            rate = (time.perf_counter() - t_loop0) / max(n_newly_done, 1)
+            rem_s = rate * (len(test_tasks) - (ti + 1))
+            print(f"  [{ti + 1}/{len(test_tasks)}] {task['doc_id']} ({rate:.1f}s/prompt, ETA {rem_s/60:.1f}m) "
+                  f"KL47 oe_on={p_rec['policies']['outerr_online']['next_token_kl_47']:.5f} "
+                  f"dh_on={p_rec['policies']['cast_dH_online']['next_token_kl_47']:.5f} "
+                  f"oe_off={p_rec['policies']['outerr_off_plus_on']['next_token_kl_47']:.5f} "
+                  f"dh_off={p_rec['policies']['cast_dH_off_plus_on']['next_token_kl_47']:.5f}", flush=True)
 
     summary = {}
     for pname, _ in policies:
         recs = [p["policies"][pname] for p in per_prompt]
+        exact_bs = [r["physical_persistent_bytes"] / max(r["full_bf16_ref_bytes"], 1) for r in recs]
+        n_over = int(sum(
+            1 for r in recs
+            if r["physical_persistent_bytes"] > int(np.floor(args.target_byte_ratio * r["full_bf16_ref_bytes"]))
+        )) if pname != "full_kv" else 0
+        lb_scores = [r["official_longbench_score"] for r in recs if r.get("official_longbench_score") is not None]
         summary[pname] = {
-            "phys_byte_ratio_mean": round(float(np.mean([r["physical_byte_ratio"] for r in recs])), 4),
+            "phys_byte_ratio_mean": round(float(np.mean(exact_bs)), 6),
+            "phys_byte_ratio_max": round(float(np.max(exact_bs)), 6),
+            "n_over_cap": n_over,
+            "n_feasible": int(sum(1 for r in recs if r.get("dp_feasible", True))),
+            "kl47_mean": round(float(np.mean([r["next_token_kl_47"] for r in recs])), 6),
+            "kl47_median": round(float(np.median([r["next_token_kl_47"] for r in recs])), 6),
             "kl_mean": round(float(np.mean([r["next_token_kl"] for r in recs])), 6),
             "kl_median": round(float(np.median([r["next_token_kl"] for r in recs])), 6),
             "ppl_mean": round(float(np.mean([r["perplexity"] for r in recs])), 4),
             "em_mean": round(float(np.mean([r["em"] for r in recs])), 4),
+            "official_longbench_mean": round(float(np.mean(lb_scores)), 4) if lb_scores else None,
             "comp_ms_mean": round(float(np.mean([r["total_compression_ms"] for r in recs])), 2),
         }
 
-    # Exact 2x2 factorial contrasts:
-    # 1. Objective main effect (online):     cast_dH_online - outerr_online
-    # 2. Objective main effect (off+on):     cast_dH_off_plus_on - outerr_off_plus_on
-    # 3. Regularization effect (OutErr):     outerr_off_plus_on - outerr_online
-    # 4. Regularization effect (CAST dH):    cast_dH_off_plus_on - cast_dH_online
-    # 5. Combined effect:                    cast_dH_off_plus_on - outerr_online
-    # 6. Interaction (DiD):                  (cast_dH_off_plus_on - outerr_off_plus_on) - (cast_dH_online - outerr_online)
+    # Exact 2x2 factorial contrasts on genuinely post-compression KL_47 (and legacy KL_48):
+    def _arr47(p: str) -> np.ndarray:
+        return np.array([x["policies"][p]["next_token_kl_47"] for x in per_prompt], dtype=np.float64)
+
     def _arr(p: str) -> np.ndarray:
         return np.array([x["policies"][p]["next_token_kl"] for x in per_prompt], dtype=np.float64)
+
+    contrasts_47 = {
+        "objective_effect_online": paired_full_stats(_arr47("cast_dH_online"), _arr47("outerr_online")),
+        "objective_effect_off_plus_on": paired_full_stats(_arr47("cast_dH_off_plus_on"), _arr47("outerr_off_plus_on")),
+        "profiling_effect_on_outerr": paired_full_stats(_arr47("outerr_off_plus_on"), _arr47("outerr_online")),
+        "profiling_effect_on_cast_dH": paired_full_stats(_arr47("cast_dH_off_plus_on"), _arr47("cast_dH_online")),
+        "combined_cast_off_on_vs_outerr_on": paired_full_stats(_arr47("cast_dH_off_plus_on"), _arr47("outerr_online")),
+        "interaction_did": paired_full_stats(
+            _arr47("cast_dH_off_plus_on") - _arr47("outerr_off_plus_on"),
+            _arr47("cast_dH_online") - _arr47("outerr_online"),
+        ),
+    }
 
     contrasts = {
         "objective_effect_online": paired_full_stats(_arr("cast_dH_online"), _arr("outerr_online")),
@@ -223,28 +373,50 @@ def main() -> None:
         ),
     }
 
+    # Separated benchmark breakdown (LongBench official untruncated vs. RULER)
+    by_source_summary: dict[str, Any] = {}
+    for src_key, pred_fn in (
+        ("longbench", lambda p: p["benchmark"].startswith("longbench")),
+        ("ruler", lambda p: not p["benchmark"].startswith("longbench")),
+    ):
+        sub = [p for p in per_prompt if pred_fn(p)]
+        if not sub:
+            continue
+        by_source_summary[src_key] = {"n": len(sub), "policies": {}}
+        for pname, _ in policies:
+            recs = [p["policies"][pname] for p in sub]
+            lbs = [r["official_longbench_score"] for r in recs if r.get("official_longbench_score") is not None]
+            by_source_summary[src_key]["policies"][pname] = {
+                "kl47_mean": round(float(np.mean([r["next_token_kl_47"] for r in recs])), 6),
+                "em_mean": round(float(np.mean([r["em"] for r in recs])), 4),
+                "official_longbench_fuzz_mean": round(float(np.mean(lbs)), 4) if lbs else None,
+            }
+
     out_obj = {
-        "experiment": "Publication Pass 2 — Multi-Doc Re-Budgeted 2x2 Objective x Profiling Attribution",
+        "experiment": "Strict Byte-Matched Multi-Doc Re-Budgeted 2x2 Objective x Profiling Attribution (KL_47 + Full Gen)",
         "model_id": args.model,
         "revision": rev,
         "max_length": args.max_length,
         "target_byte_ratio": args.target_byte_ratio,
         "n_cal_prompts": n_cal,
+        "calibration_sec": cal_sec,
+        "shared_fast_path": not args.no_shared_fast_path,
         "per_prompt_dp_rebudgeted": True,
+        "strict_integer_cap_enforced": True,
         "n_prompts": len(per_prompt),
         "device": args.device,
         "dtype": args.dtype,
         "elapsed_sec": round(time.perf_counter() - t0, 2),
         "summary": summary,
+        "by_source_summary": by_source_summary,
+        "factorial_2x2_contrasts_kl47": contrasts_47,
         "factorial_2x2_contrasts": contrasts,
         "per_prompt": per_prompt,
     }
-    out_p = Path(args.out)
-    out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(out_obj, indent=2))
     print(f"Saved 2x2 attribution ({out_obj['elapsed_sec']}s) -> {out_p}")
     for k, v in summary.items():
-        print(f"  {k:22s}: B={v['phys_byte_ratio_mean']:.4f} KL={v['kl_mean']:.6f} (med={v['kl_median']:.6f}) EM={v['em_mean']:.3f}")
+        print(f"  {k:22s}: B={v['phys_byte_ratio_mean']:.5f} (max={v['phys_byte_ratio_max']:.5f}, >cap={v['n_over_cap']}) KL47={v['kl47_mean']:.6f} (med={v['kl47_median']:.6f}) EM={v['em_mean']:.3f}")
 
 
 if __name__ == "__main__":

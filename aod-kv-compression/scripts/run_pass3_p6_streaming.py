@@ -92,10 +92,11 @@ def _query_needle_on_cache(
     """Snapshot unsealed tail, ask a delayed-retrieval question, score EM/F1, then restore tail!"""
     device = next(model.parameters()).device
     n_layers = int(model.config.num_hidden_layers)
-    saved_tails = []
+    # Record exact pre-query tail lengths (0 extra VRAM vs. cloning 4 GiB full_kv at 32K!)
+    saved_tail_lens = []
     for l_idx in range(n_layers):
-        kt, vt = cache.get_tail_kv(l_idx)
-        saved_tails.append((kt.clone() if kt is not None else None, vt.clone() if vt is not None else None))
+        kt, _ = cache.get_tail_kv(l_idx)
+        saved_tail_lens.append(int(kt.shape[-2]) if kt is not None else 0)
     saved_len = cache.logical_seq_len
 
     q_str = f"\n\nQuestion: {question}\nAnswer:"
@@ -115,11 +116,12 @@ def _query_needle_on_cache(
         cur_tok = st.logits[:, -1:, :].argmax(dim=-1)
         gen_ids.append(int(cur_tok.item()))
 
-    # Restore tail cleanly so next needle query sees the exact same sealed stream state!
+    # Truncate tail layer-by-layer back to exact pre-query length (peak extra VRAM = 1 layer!)
     for l_idx in range(n_layers):
-        kt_s, vt_s = saved_tails[l_idx]
-        if kt_s is not None and vt_s is not None:
-            cache.set_tail_kv(l_idx, kt_s, vt_s)
+        tlen = saved_tail_lens[l_idx]
+        kt_cur, vt_cur = cache.get_tail_kv(l_idx)
+        if kt_cur is not None and vt_cur is not None and int(kt_cur.shape[-2]) != tlen:
+            cache.set_tail_kv(l_idx, kt_cur[:, :, :tlen].clone(), vt_cur[:, :, :tlen].clone())
     cache.logical_seq_len = saved_len
 
     gen_txt = tokenizer.decode(gen_ids, skip_special_tokens=True)
@@ -237,13 +239,13 @@ def run_streaming_lifecycle(
                     all_kv_by_l: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
                     head_profiles = []
                     head_coords = []
+                    offload_req = bool(device.type == "cuda" and (cache.sealed_len.get(0, 0) + seal_len) > 8192)
                     for l_idx in range(n_layers):
                         ks, vs = cache.reconstruct_sealed_layer(l_idx, out_dtype=kt0.dtype)
                         kt, vt = cache.get_tail_kv(l_idx)
                         assert kt is not None and vt is not None
                         k_all_l = torch.cat([ks, kt[:, :, :seal_len]], dim=-2)
                         v_all_l = torch.cat([vs, vt[:, :, :seal_len]], dim=-2)
-                        all_kv_by_l.append((k_all_l, v_all_l, kt, vt))
                         for h in range(n_kv_heads):
                             Q_c = q_obs[l_idx][h * gqa : (h + 1) * gqa].reshape(-1, head_dim)
                             hp = profile_head_uniform_candidates_gpu(
@@ -252,12 +254,19 @@ def run_streaming_lifecycle(
                             )
                             head_profiles.append(hp)
                             head_coords.append((l_idx, h))
+                        if offload_req:
+                            all_kv_by_l.append((k_all_l.to("cpu"), v_all_l.to("cpu"), kt, vt))
+                            del ks, vs, k_all_l, v_all_l
+                        else:
+                            all_kv_by_l.append((k_all_l, v_all_l, kt, vt))
                     sol = solve_isolated_allocation(head_profiles, target_byte_ratio, objective=objective, horizon_key="256", solver="exact_dp")
                     by_l: dict[int, list[tuple[int, dict[str, Any]]]] = {l: [] for l in range(n_layers)}
                     for (l_idx, h), ch in zip(head_coords, sol["choices"]):
                         by_l[l_idx].append((h, ch))
                     for l_idx in range(n_layers):
-                        k_all_l, v_all_l, kt, vt = all_kv_by_l[l_idx]
+                        k_all_src, v_all_src, kt, vt = all_kv_by_l[l_idx]
+                        k_all_l = k_all_src.to(device) if k_all_src.device != device else k_all_src
+                        v_all_l = v_all_src.to(device) if v_all_src.device != device else v_all_src
                         cache.sealed_blocks[l_idx] = [[] for _ in range(n_kv_heads)]
                         cache.sealed_len[l_idx] = 0
                         ov_dt = kt.dtype if kt.dtype in (torch.bfloat16, torch.float16) else torch.bfloat16
@@ -272,6 +281,8 @@ def run_streaming_lifecycle(
                             for h, ch in sorted(by_l[l_idx])
                         ]
                         cache.seal_layer_block(l_idx, blks, kt[:, :, seal_len:].clone(), vt[:, :, seal_len:].clone())
+                        if offload_req:
+                            del k_all_l, v_all_l
                 else:
                     for l_idx in range(n_layers):
                         ks, vs = cache.reconstruct_sealed_layer(l_idx, out_dtype=kt0.dtype)
@@ -382,6 +393,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261212)
     parser.add_argument("--include-matched-byte-requant", action="store_true",
                         help="Also run matched-byte (25% B) repeated-recompression control.")
+    parser.add_argument("--modes", type=str, default=None,
+                        help="Optional comma-separated subset of streaming modes to run (must start with full_kv).")
     parser.add_argument("--out", type=str, required=True)
     args = parser.parse_args()
 
@@ -396,15 +409,20 @@ def main() -> None:
         for i, txt in enumerate(stream["block_texts"])
     ]
 
-    modes = [
-        "full_kv",
-        "one_shot_cast",
-        "streaming_single_seal_cast",
-        "streaming_single_seal_out_err",
-        "forbidden_requantize_control",
-    ]
-    if args.include_matched_byte_requant:
-        modes.append("matched_byte_requant_control")
+    if args.modes:
+        modes = [m.strip() for m in args.modes.split(",") if m.strip()]
+        if "full_kv" not in modes:
+            modes = ["full_kv"] + modes
+    else:
+        modes = [
+            "full_kv",
+            "one_shot_cast",
+            "streaming_single_seal_cast",
+            "streaming_single_seal_out_err",
+            "forbidden_requantize_control",
+        ]
+        if args.include_matched_byte_requant:
+            modes.append("matched_byte_requant_control")
     results: dict[str, Any] = {}
     ref_lp = None
     for m in modes:

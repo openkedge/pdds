@@ -113,7 +113,7 @@ make security-test # Run regression & trust-boundary security tests
 
 - [CAST Paper I — Append-Observational Geometry and Nonlinear Widths of Softmax Attention States](attention-nonlinear-widths/)
 - [CAST Paper II — Finite-Horizon Observability and Streaming Complexity of Softmax Attention](attention-streaming-complexity/)
-- [CAST Paper III — Append-Observational Distortion for KV Cache Compression in LLM Inference](aod-kv-compression/)
+- [CAST Paper III — Compressing Without Guessing the Future: Continuation-Fidelity KV Cache Compression for LLM Inference](aod-kv-compression/)
 
 ---
 

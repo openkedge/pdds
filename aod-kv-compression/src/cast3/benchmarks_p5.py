@@ -15,11 +15,125 @@ Supports:
 
 from __future__ import annotations
 
+from collections import Counter
+import json
 import math
+from pathlib import Path
 import re
+import string
 from typing import Any, Literal, Optional, Sequence
+import zipfile
 
 import numpy as np
+
+
+# Official LongBench per-task generation length limits (THUDM/LongBench config/dataset2maxlen.json)
+LONGBENCH_OFFICIAL_MAX_NEW_TOKENS: dict[str, int] = {
+    "hotpotqa": 32,
+    "qasper": 128,
+    "multifieldqa_en": 64,
+    "narrativeqa": 128,
+    "qmsum": 512,
+    "gov_report": 512,
+    "lcc": 64,
+    "repobench-p": 64,
+}
+
+
+def fuzz_ratio(s1: str, s2: str) -> float:
+    """Standard Indel/Levenshtein similarity in [0, 1] matching `fuzzywuzzy`/`rapidfuzz` `fuzz.ratio / 100`.
+
+    Prefers `rapidfuzz.fuzz.ratio` or `fuzzywuzzy.fuzz.ratio` when installed; otherwise computes
+    the exact Indel similarity `2 * LCS(s1, s2) / (len(s1) + len(s2))` (the exact mathematical
+    definition of `Levenshtein.ratio` used by `fuzzywuzzy` with `python-Levenshtein` in LongBench).
+    """
+    try:
+        from rapidfuzz import fuzz as _rf_fuzz  # type: ignore
+
+        return float(_rf_fuzz.ratio(s1, s2)) / 100.0
+    except Exception:
+        pass
+    try:
+        from fuzzywuzzy import fuzz as _fw_fuzz  # type: ignore
+
+        return float(_fw_fuzz.ratio(s1, s2)) / 100.0
+    except Exception:
+        pass
+
+    n1, n2 = len(s1), len(s2)
+    if n1 == 0 and n2 == 0:
+        return 1.0
+    if n1 == 0 or n2 == 0:
+        return 0.0
+    if n1 < n2:
+        s1, s2 = s2, s1
+        n1, n2 = n2, n1
+    # Linear-space O(min(n1, n2)) LCS length -> exact Indel ratio
+    prev = [0] * (n2 + 1)
+    for ch1 in s1:
+        cur = [0] * (n2 + 1)
+        for j, ch2 in enumerate(s2, start=1):
+            if ch1 == ch2:
+                cur[j] = prev[j - 1] + 1
+            else:
+                a, b = prev[j], cur[j - 1]
+                cur[j] = a if a >= b else b
+        prev = cur
+    return (2.0 * prev[n2]) / float(n1 + n2)
+
+
+def _lb_normalize_answer(s: str) -> str:
+    """Official SQuAD / LongBench English QA answer normalization."""
+    s = s.lower()
+    exclude = set(string.punctuation)
+    s = "".join(ch for ch in s if ch not in exclude)
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+    return " ".join(s.split())
+
+
+def lb_qa_f1_score(prediction: str, ground_truth: str) -> float:
+    pred_toks = _lb_normalize_answer(prediction).split()
+    gt_toks = _lb_normalize_answer(ground_truth).split()
+    common = Counter(pred_toks) & Counter(gt_toks)
+    num_same = sum(common.values())
+    if num_same == 0:
+        return 0.0
+    precision = num_same / len(pred_toks)
+    recall = num_same / len(gt_toks)
+    return 2.0 * precision * recall / (precision + recall)
+
+
+def lb_code_sim_score_fuzz(prediction: str, ground_truth: str) -> float:
+    """Official LongBench LCC/RepoBench-P code similarity using standard `fuzz.ratio`."""
+    all_lines = prediction.lstrip("\n").split("\n")
+    pred_line = ""
+    for line in all_lines:
+        if ("`" not in line) and ("#" not in line) and ("//" not in line) and line.strip():
+            pred_line = line
+            break
+    if not pred_line and all_lines:
+        pred_line = all_lines[0]
+    return float(fuzz_ratio(pred_line, ground_truth))
+
+
+def score_longbench_official(
+    generated: str,
+    answers: Sequence[str],
+    benchmark: str,
+) -> float:
+    """Score full untruncated generation against all official LongBench reference answers."""
+    gts = [str(a) for a in answers if str(a)]
+    if not gts:
+        return 0.0
+    sub = benchmark.replace("longbench_", "")
+    if sub in ("lcc", "repobench-p"):
+        return round(float(max(lb_code_sim_score_fuzz(generated, g) for g in gts)), 4)
+    return round(float(max(lb_qa_f1_score(generated, g) for g in gts)), 4)
+
+
+def official_longbench_max_new_tokens(benchmark: str, default_max_new_tokens: int = 24) -> int:
+    sub = benchmark.replace("longbench_", "")
+    return int(LONGBENCH_OFFICIAL_MAX_NEW_TOKENS.get(sub, default_max_new_tokens))
 
 
 def _normalize_text(s: str) -> str:
@@ -247,52 +361,80 @@ def load_longbench_or_ruler_suite(
     n_prompts: int = 100,
     target_tokens: int = 4096,
     seed: int = 20261212,
+    longbench_subsets: Optional[Sequence[str]] = None,
+    longbench_zip: Optional[str] = None,
 ) -> list[dict[str, Any]]:
-    """Load established LongBench tasks from HuggingFace (when available) + RULER-protocol tasks.
+    """Load established LongBench tasks from HuggingFace or local `data.zip` + RULER-protocol tasks.
 
     If `THUDM/LongBench` cannot be downloaded (e.g. offline/airgapped runner or datasets unavailable),
     falls back cleanly to `ruler_protocol` and records `actual_source` on every prompt!
     """
     lb_tasks: list[dict[str, Any]] = []
     if source in ("longbench", "hybrid") and split == "test":
-        try:
-            from datasets import load_dataset  # type: ignore
-
-            want_lb = n_prompts if source == "longbench" else max(1, n_prompts // 2)
+        want_lb = n_prompts if source == "longbench" else max(1, n_prompts // 2)
+        if longbench_subsets is not None:
+            subsets = list(longbench_subsets)
+        elif target_tokens >= 16384:
+            # Long-context QA + code LongBench subsets for 16K/32K (avoids 512-tok summarization decode bottleneck)
+            subsets = ["narrativeqa", "multifieldqa_en", "hotpotqa", "lcc", "repobench-p"]
+        else:
             subsets = ["hotpotqa", "qasper", "multifieldqa_en", "lcc"]
-            per_sub = max(1, math.ceil(want_lb / len(subsets)))
-            for sub in subsets:
-                if len(lb_tasks) >= want_lb:
-                    break
-                try:
-                    ds = load_dataset("THUDM/LongBench", sub, split="test")
-                except Exception:
-                    continue
-                for row_i, row in enumerate(ds):
-                    if len(lb_tasks) >= want_lb or row_i >= per_sub:
+        per_sub = max(1, math.ceil(want_lb / len(subsets)))
+
+        def _append_row(sub: str, row_i: int, row: dict[str, Any]) -> None:
+            ctx = str(row.get("context", ""))
+            q = str(row.get("input", ""))
+            raw_ans = row.get("answers", [])
+            ans_list = [str(x) for x in raw_ans] if isinstance(raw_ans, list) else [str(raw_ans)]
+            exp = ans_list[0] if ans_list else ""
+            if not ctx or not exp:
+                return
+            lb_tasks.append({
+                "doc_id": f"longbench_{sub}_{row_i:03d}",
+                "benchmark": f"longbench_{sub}",
+                "split": "test",
+                "category": f"lb_{sub}",
+                "target_tokens": target_tokens,
+                "needle_depth": -1.0,
+                "context": ctx,
+                "context_text": ctx,
+                "question": f"{q}\nAnswer concisely with ONLY the exact answer.",
+                "expected_answer": exp,
+                "answers": ans_list,
+                "answer_anchor": exp if exp in ctx else ctx[:120],
+                "answer_span": exp if exp in ctx else ctx[:120],
+            })
+
+        if longbench_zip and Path(longbench_zip).exists():
+            with zipfile.ZipFile(longbench_zip, "r") as zf:
+                for sub in subsets:
+                    if len(lb_tasks) >= want_lb:
                         break
-                    ctx = str(row.get("context", ""))
-                    q = str(row.get("input", ""))
-                    ans_list = row.get("answers", [])
-                    exp = str(ans_list[0]) if isinstance(ans_list, list) and ans_list else str(ans_list)
-                    if not ctx or not exp:
+                    member = f"data/{sub}.jsonl"
+                    if member not in zf.namelist():
                         continue
-                    lb_tasks.append({
-                        "doc_id": f"longbench_{sub}_{row_i:03d}",
-                        "benchmark": f"longbench_{sub}",
-                        "split": "test",
-                        "category": f"lb_{sub}",
-                        "target_tokens": target_tokens,
-                        "needle_depth": -1.0,
-                        "context": ctx,
-                        "context_text": ctx,
-                        "question": f"{q}\nAnswer concisely with ONLY the exact answer.",
-                        "expected_answer": exp,
-                        "answer_anchor": exp if exp in ctx else ctx[:120],
-                        "answer_span": exp if exp in ctx else ctx[:120],
-                    })
-        except Exception:
-            lb_tasks = []
+                    with zf.open(member) as fh:
+                        for row_i, raw_line in enumerate(fh):
+                            if len(lb_tasks) >= want_lb or row_i >= per_sub:
+                                break
+                            _append_row(sub, row_i, json.loads(raw_line.decode("utf-8")))
+        else:
+            try:
+                from datasets import load_dataset  # type: ignore
+
+                for sub in subsets:
+                    if len(lb_tasks) >= want_lb:
+                        break
+                    try:
+                        ds = load_dataset("THUDM/LongBench", sub, split="test")
+                    except Exception:
+                        continue
+                    for row_i, row in enumerate(ds):
+                        if len(lb_tasks) >= want_lb or row_i >= per_sub:
+                            break
+                        _append_row(sub, row_i, dict(row))
+            except Exception:
+                lb_tasks = []
 
     rem = max(0, n_prompts - len(lb_tasks))
     ruler_tasks = build_ruler_benchmark_suite(split=split, n_prompts=rem, target_tokens=target_tokens, seed=seed) if rem > 0 else []

@@ -1,0 +1,387 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "n_blocks": 8,
+  "tokens_per_block": 4096,
+  "total_stream_tokens": 32768,
+  "target_byte_ratio": 0.25,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "elapsed_sec": 135.72,
+  "policies": {
+    "full_kv": {
+      "mode": "full_kv",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 0,
+      "final_physical_byte_ratio": 1.0,
+      "cumulative_max_tau_cert": 0.0,
+      "total_maintenance_ms": 0.0,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 400596\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 750165\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940\n\nQuestion: According to the document, what"
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684\n\nQuestion: How many times was the subsystem"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 0,
+          "sealed_len": 0,
+          "persistent_byte_ratio": 1.0,
+          "cumulative_max_tau_cert": 0.0,
+          "maintenance_ms": 0.0
+        }
+      ],
+      "final_last_logits_norm": 1270.4609,
+      "final_step_kl_vs_full": 0.0
+    },
+    "streaming_single_seal_cast": {
+      "mode": "streaming_single_seal_cast",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 8,
+      "final_physical_byte_ratio": 0.251,
+      "cumulative_max_tau_cert": 1.27668,
+      "total_maintenance_ms": 15369.74,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 400596\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 750165\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940\n\nQuestion: How many synthetic packet bursts were"
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684\n\nQuestion: How many times was the baseline"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2587,
+          "cumulative_max_tau_cert": 0.93918,
+          "maintenance_ms": 2453.81
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2543,
+          "cumulative_max_tau_cert": 0.96994,
+          "maintenance_ms": 1628.05
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 12240,
+          "total_logical_len": 12288,
+          "persistent_byte_ratio": 0.2529,
+          "cumulative_max_tau_cert": 0.96994,
+          "maintenance_ms": 1694.03
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 16336,
+          "total_logical_len": 16384,
+          "persistent_byte_ratio": 0.2521,
+          "cumulative_max_tau_cert": 1.27668,
+          "maintenance_ms": 1929.02
+        },
+        {
+          "boundary": 5,
+          "sealed_len": 20432,
+          "total_logical_len": 20480,
+          "persistent_byte_ratio": 0.2517,
+          "cumulative_max_tau_cert": 1.27668,
+          "maintenance_ms": 1933.63
+        },
+        {
+          "boundary": 6,
+          "sealed_len": 24528,
+          "total_logical_len": 24576,
+          "persistent_byte_ratio": 0.2514,
+          "cumulative_max_tau_cert": 1.27668,
+          "maintenance_ms": 1898.42
+        },
+        {
+          "boundary": 7,
+          "sealed_len": 28624,
+          "total_logical_len": 28672,
+          "persistent_byte_ratio": 0.2512,
+          "cumulative_max_tau_cert": 1.27668,
+          "maintenance_ms": 1938.05
+        },
+        {
+          "boundary": 8,
+          "sealed_len": 32720,
+          "total_logical_len": 32768,
+          "persistent_byte_ratio": 0.251,
+          "cumulative_max_tau_cert": 1.27668,
+          "maintenance_ms": 1894.74
+        }
+      ],
+      "final_last_logits_norm": 1289.1787,
+      "final_step_kl_vs_full": 0.000892
+    },
+    "matched_byte_requant_control": {
+      "mode": "matched_byte_requant_control",
+      "final_logical_len": 32768,
+      "sealed_blocks_per_head": 1,
+      "final_physical_byte_ratio": 0.251,
+      "cumulative_max_tau_cert": 0.39921,
+      "total_maintenance_ms": 38472.24,
+      "delayed_retrieval_em_mean": 1.0,
+      "delayed_retrieval_f1_mean": 1.0,
+      "per_block_needles": [
+        {
+          "block_idx": 0,
+          "expected": "707824",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 707824\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 1,
+          "expected": "400596",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 400596\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 2,
+          "expected": "750165",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 750165\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 3,
+          "expected": "729940",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 729940\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 4,
+          "expected": "211289",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 211289\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 5,
+          "expected": "561049",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 561049\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 6,
+          "expected": "541095",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 541095\n\nQuestion: According to the field memorandum FM"
+        },
+        {
+          "block_idx": 7,
+          "expected": "980684",
+          "em": 1.0,
+          "f1": 1.0,
+          "factual_contained": 1.0,
+          "generated_preview": " 980684\n\nQuestion: How many times was the subsystem"
+        }
+      ],
+      "boundary_trajectory": [
+        {
+          "boundary": 1,
+          "sealed_len": 4048,
+          "total_logical_len": 4096,
+          "persistent_byte_ratio": 0.2587,
+          "cumulative_max_tau_cert": 0.93918,
+          "maintenance_ms": 2373.98
+        },
+        {
+          "boundary": 2,
+          "sealed_len": 8144,
+          "total_logical_len": 8192,
+          "persistent_byte_ratio": 0.2543,
+          "cumulative_max_tau_cert": 0.60872,
+          "maintenance_ms": 2732.54
+        },
+        {
+          "boundary": 3,
+          "sealed_len": 12240,
+          "total_logical_len": 12288,
+          "persistent_byte_ratio": 0.2529,
+          "cumulative_max_tau_cert": 0.52292,
+          "maintenance_ms": 3552.53
+        },
+        {
+          "boundary": 4,
+          "sealed_len": 16336,
+          "total_logical_len": 16384,
+          "persistent_byte_ratio": 0.2522,
+          "cumulative_max_tau_cert": 0.53298,
+          "maintenance_ms": 4347.36
+        },
+        {
+          "boundary": 5,
+          "sealed_len": 20432,
+          "total_logical_len": 20480,
+          "persistent_byte_ratio": 0.2517,
+          "cumulative_max_tau_cert": 0.50926,
+          "maintenance_ms": 5178.08
+        },
+        {
+          "boundary": 6,
+          "sealed_len": 24528,
+          "total_logical_len": 24576,
+          "persistent_byte_ratio": 0.2514,
+          "cumulative_max_tau_cert": 0.5178,
+          "maintenance_ms": 6068.04
+        },
+        {
+          "boundary": 7,
+          "sealed_len": 28624,
+          "total_logical_len": 28672,
+          "persistent_byte_ratio": 0.2513,
+          "cumulative_max_tau_cert": 0.44004,
+          "maintenance_ms": 6749.44
+        },
+        {
+          "boundary": 8,
+          "sealed_len": 32720,
+          "total_logical_len": 32768,
+          "persistent_byte_ratio": 0.251,
+          "cumulative_max_tau_cert": 0.39921,
+          "maintenance_ms": 7470.27
+        }
+      ],
+      "final_last_logits_norm": 1236.743,
+      "final_step_kl_vs_full": 0.001582
+    }
+  }
+}
