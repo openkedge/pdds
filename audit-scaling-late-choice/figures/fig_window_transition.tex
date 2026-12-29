@@ -1,0 +1,151 @@
+% =============================================================================
+% Figure: Theorem 9 critical transition window verification (h=1, b/d=1/2)
+% Curves u |-> K ln(K) D_K(L_c + u/K) vs (c_rho - u)_+ for K in {64, 1024, 16384}
+% Exact values computed by extremal.py costcurve() and verified against window.csv.
+% =============================================================================
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\definecolor{navy}{HTML}{153652}
+\definecolor{tealc}{HTML}{00746A}
+\definecolor{rust}{HTML}{B34D22}
+\definecolor{slatec}{HTML}{6C8294}
+\definecolor{gridc}{HTML}{DCE5EA}
+\definecolor{axiscol}{HTML}{7A8E9C}
+
+% ============================================================================
+% PANEL A: Binomial limit (rho = 0, c_0 = 0.50)
+% u in [-0.25, 0.60] (span 0.85) -> x = (u + 0.25)/0.85 * \pw
+% y in [0, 0.80] -> y = val/0.80 * \ph
+% ============================================================================
+\begin{scope}[xshift=0cm]
+  \def\pw{6.4}
+  \def\ph{2.02}
+  \foreach \yv in {0.0,0.2,0.4,0.6,0.8} {
+    \pgfmathsetmacro{\yy}{\yv/0.80*\ph}
+    \draw[gridc,line width=0.45pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yv};
+  }
+  \draw[axiscol,line width=0.6pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.6pt] (0,0) -- (0,\ph);
+  \foreach \uv in {-0.2,0.0,0.2,0.4,0.6} {
+    \pgfmathsetmacro{\xx}{(\uv+0.25)/0.85*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.07);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.09) {\uv};
+  }
+  % Vertical marker at u = c_0 = 0.50
+  \draw[gridc,dotted,line width=0.7pt] ({(0.50+0.25)/0.85*\pw},0) -- ({(0.50+0.25)/0.85*\pw},\ph);
+  % Limiting ramp (0.50 - u)_+
+  \draw[navy,dashed,line width=1.1pt]
+    ({(-0.25+0.25)/0.85*\pw},{0.75/0.80*\ph}) --
+    ({(0.50+0.25)/0.85*\pw},0) --
+    ({(0.60+0.25)/0.85*\pw},0);
+  % K = 64
+  \draw[slatec,line width=1.0pt]
+    ({0.00/0.85*\pw},{0.4242/0.80*\ph}) -- ({0.05/0.85*\pw},{0.3923/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.3607/0.80*\ph}) -- ({0.15/0.85*\pw},{0.3296/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.2989/0.80*\ph}) -- ({0.25/0.85*\pw},{0.2686/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.2389/0.80*\ph}) -- ({0.35/0.85*\pw},{0.2096/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.1810/0.80*\ph}) -- ({0.45/0.85*\pw},{0.1529/0.80*\ph}) --
+    ({0.50/0.85*\pw},{0.1255/0.80*\ph}) -- ({0.55/0.85*\pw},{0.0988/0.80*\ph}) --
+    ({0.60/0.85*\pw},{0.0731/0.80*\ph}) -- ({0.65/0.85*\pw},{0.0484/0.80*\ph}) --
+    ({0.70/0.85*\pw},{0.0251/0.80*\ph}) -- ({0.75/0.85*\pw},{0.0042/0.80*\ph}) --
+    ({0.80/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  % K = 1024
+  \draw[tealc,line width=1.15pt]
+    ({0.00/0.85*\pw},{0.4919/0.80*\ph}) -- ({0.05/0.85*\pw},{0.4559/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.4201/0.80*\ph}) -- ({0.15/0.85*\pw},{0.3847/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.3496/0.80*\ph}) -- ({0.25/0.85*\pw},{0.3148/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.2804/0.80*\ph}) -- ({0.35/0.85*\pw},{0.2465/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.2130/0.80*\ph}) -- ({0.45/0.85*\pw},{0.1799/0.80*\ph}) --
+    ({0.50/0.85*\pw},{0.1475/0.80*\ph}) -- ({0.55/0.85*\pw},{0.1157/0.80*\ph}) --
+    ({0.60/0.85*\pw},{0.0847/0.80*\ph}) -- ({0.65/0.85*\pw},{0.0547/0.80*\ph}) --
+    ({0.70/0.85*\pw},{0.0260/0.80*\ph}) -- ({0.75/0.85*\pw},{0.0003/0.80*\ph}) --
+    ({0.80/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  % K = 16384
+  \draw[rust,line width=1.3pt]
+    ({0.00/0.85*\pw},{0.5351/0.80*\ph}) -- ({0.05/0.85*\pw},{0.4967/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.4586/0.80*\ph}) -- ({0.15/0.85*\pw},{0.4206/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.3830/0.80*\ph}) -- ({0.25/0.85*\pw},{0.3456/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.3086/0.80*\ph}) -- ({0.35/0.85*\pw},{0.2719/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.2355/0.80*\ph}) -- ({0.45/0.85*\pw},{0.1996/0.80*\ph}) --
+    ({0.50/0.85*\pw},{0.1641/0.80*\ph}) -- ({0.55/0.85*\pw},{0.1292/0.80*\ph}) --
+    ({0.60/0.85*\pw},{0.0950/0.80*\ph}) -- ({0.65/0.85*\pw},{0.0616/0.80*\ph}) --
+    ({0.70/0.85*\pw},{0.0294/0.80*\ph}) -- ({0.75/0.85*\pw},0) --
+    ({0.80/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  % Legend inside Panel A upper right
+  \begin{scope}[shift={(3.55,0.96)}]
+    \draw[navy,dashed,line width=1.1pt] (0,0.96) -- (0.48,0.96);
+    \node[anchor=west,navy,font=\scriptsize] at (0.55,0.96) {Limit $(c_\rho{-}u)_+$};
+    \draw[rust,line width=1.3pt] (0,0.66) -- (0.48,0.66);
+    \node[anchor=west,rust,font=\scriptsize] at (0.55,0.66) {$K=16{,}384$};
+    \draw[tealc,line width=1.15pt] (0,0.36) -- (0.48,0.36);
+    \node[anchor=west,tealc,font=\scriptsize] at (0.55,0.36) {$K=1{,}024$};
+    \draw[slatec,line width=1.0pt] (0,0.06) -- (0.48,0.06);
+    \node[anchor=west,slatec,font=\scriptsize] at (0.55,0.06) {$K=64$};
+  \end{scope}
+  \node[anchor=south west,navy,font=\scriptsize] at ({(0.50+0.25)/0.85*\pw+0.04},0.14) {$c_0{=}0.5$};
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.1,\ph+0.12) {A.\ Binomial limit ($\rho = 0,\; c_0 = 0.50$)};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.46) {Local budget shift $u = K(L - L_c)$};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.64,\ph/2) {$K\ln(K)\,D_K(L_c + u/K)$};
+\end{scope}
+
+% ============================================================================
+% PANEL B: Half population (rho = 1/2, d = 2K, c_{1/2} = 0.25)
+% u in [-0.25, 0.60], y in [0, 0.80] (shared scale for direct comparison!)
+% ============================================================================
+\begin{scope}[xshift=7.8cm]
+  \def\pw{6.4}
+  \def\ph{2.02}
+  \foreach \yv in {0.0,0.2,0.4,0.6,0.8} {
+    \pgfmathsetmacro{\yy}{\yv/0.80*\ph}
+    \draw[gridc,line width=0.45pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yv};
+  }
+  \draw[axiscol,line width=0.6pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.6pt] (0,0) -- (0,\ph);
+  \foreach \uv in {-0.2,0.0,0.2,0.4,0.6} {
+    \pgfmathsetmacro{\xx}{(\uv+0.25)/0.85*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.07);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.09) {\uv};
+  }
+  % Vertical marker at u = c_{1/2} = 0.25
+  \draw[gridc,dotted,line width=0.7pt] ({(0.25+0.25)/0.85*\pw},0) -- ({(0.25+0.25)/0.85*\pw},\ph);
+  % Limiting ramp (0.25 - u)_+
+  \draw[navy,dashed,line width=1.1pt]
+    ({0.00/0.85*\pw},{0.50/0.80*\ph}) --
+    ({0.50/0.85*\pw},0) --
+    ({0.85/0.85*\pw},0);
+  % K = 64
+  \draw[slatec,line width=1.0pt]
+    ({0.00/0.85*\pw},{0.2649/0.80*\ph}) -- ({0.05/0.85*\pw},{0.2352/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.2059/0.80*\ph}) -- ({0.15/0.85*\pw},{0.1772/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.1492/0.80*\ph}) -- ({0.25/0.85*\pw},{0.1218/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.0953/0.80*\ph}) -- ({0.35/0.85*\pw},{0.0696/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.0450/0.80*\ph}) -- ({0.45/0.85*\pw},{0.0220/0.80*\ph}) --
+    ({0.50/0.85*\pw},{0.0016/0.80*\ph}) -- ({0.55/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  % K = 1024
+  \draw[tealc,line width=1.15pt]
+    ({0.00/0.85*\pw},{0.3145/0.80*\ph}) -- ({0.05/0.85*\pw},{0.2802/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.2462/0.80*\ph}) -- ({0.15/0.85*\pw},{0.2127/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.1797/0.80*\ph}) -- ({0.25/0.85*\pw},{0.1472/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.1154/0.80*\ph}) -- ({0.35/0.85*\pw},{0.0844/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.0544/0.80*\ph}) -- ({0.45/0.85*\pw},{0.0258/0.80*\ph}) --
+    ({0.50/0.85*\pw},{0.0001/0.80*\ph}) -- ({0.55/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  % K = 16384
+  \draw[rust,line width=1.3pt]
+    ({0.00/0.85*\pw},{0.3456/0.80*\ph}) -- ({0.05/0.85*\pw},{0.3086/0.80*\ph}) --
+    ({0.10/0.85*\pw},{0.2719/0.80*\ph}) -- ({0.15/0.85*\pw},{0.2355/0.80*\ph}) --
+    ({0.20/0.85*\pw},{0.1996/0.80*\ph}) -- ({0.25/0.85*\pw},{0.1641/0.80*\ph}) --
+    ({0.30/0.85*\pw},{0.1292/0.80*\ph}) -- ({0.35/0.85*\pw},{0.0950/0.80*\ph}) --
+    ({0.40/0.85*\pw},{0.0616/0.80*\ph}) -- ({0.45/0.85*\pw},{0.0294/0.80*\ph}) --
+    ({0.50/0.85*\pw},0) -- ({0.85/0.85*\pw},0);
+  \node[anchor=south west,navy,font=\scriptsize] at ({(0.25+0.25)/0.85*\pw+0.08},0.16) {$c_{1/2}{=}0.25$};
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.1,\ph+0.12) {B.\ Half population ($d = 2K,\; \rho = 1/2,\; c_{1/2} = 0.25$)};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.46) {Local budget shift $u = K(L - L_c)$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:window} transition window ($h=1, b/d=1/2, L_c=\ln 2$) for $K\in\{64,1{,}024,16{,}384\}$ via SciPy PMFs and \texttt{brentq} (\texttt{xtol}\,$=10^{-13}$, \texttt{extremal.py}; integer cross-check at $K=64$, \texttt{window\_check.py}). \textbf{A:} Binomial limit ($\rho=0, c_0=0.50$, i.e., $1-G_K$). \textbf{B:} Half population ($d=2K, \rho=1/2, c_{1/2}=0.25$). Dashed lines: $(c_\rho-u)_+$; finite curves saturate at $u_K=K(L_*-L_c)\to c_\rho$.}
+\label{fig:window-transition}
+\end{figure}

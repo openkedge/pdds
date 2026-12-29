@@ -1,0 +1,64 @@
+% =============================================================================
+% Figure: Visual schematic of the four-stage Late-Choice Inspection Game (Sec. 2)
+% =============================================================================
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  stage/.style={
+    draw=#1!75!black,
+    fill=#1!7,
+    rounded corners=3pt,
+    line width=0.8pt,
+    minimum height=1.06cm,
+    text width=3.02cm,
+    align=center,
+    inner sep=3pt
+  }
+]
+\definecolor{navy}{HTML}{153652}
+\definecolor{tealc}{HTML}{00746A}
+\definecolor{rust}{HTML}{B34D22}
+
+% Four equal-height 3-line stage cards across 14.1 cm width
+\node[stage=navy] (s1) at (0,0) {
+  {\bfseries\color{navy}1.\ Audit Design}\\[1pt]
+  {\scriptsize Publish draw law}\\[-1pt]
+  {\scriptsize $\lambda \in \Delta(\calB)$}
+};
+\node[stage=tealc] (s2) at (3.68,0) {
+  {\bfseries\color{tealc}2.\ Menu Prep}\\[1pt]
+  {\scriptsize Menu $M$ ($|M|\le K$)}\\[-1pt]
+  {\scriptsize with $B\sim\lambda \perp M$}
+};
+\node[stage=rust] (s3) at (7.36,0) {
+  {\bfseries\color{rust}3.\ Cue \& Choice}\\[1pt]
+  {\scriptsize Cue $S$, $I(B;S\mid M)\le L$}\\[-1pt]
+  {\scriptsize select $J \in [K]$}
+};
+\node[stage=navy] (s4) at (11.04,0) {
+  {\bfseries\color{navy}4.\ Inspection}\\[1pt]
+  {\scriptsize Check $B$ on $H_J$}\\[-1pt]
+  {\scriptsize escape $F_{H_J}(B)$}
+};
+
+% Connecting arrows
+\draw[->,navy,line width=0.9pt] (s1.east) -- (s2.west);
+\draw[->,navy,line width=0.9pt] (s2.east) -- (s3.west);
+\draw[->,navy,line width=0.9pt] (s3.east) -- (s4.west);
+
+% Dashed commitment boundary between Stage 2 and Stage 3
+\draw[dashed,tealc,line width=0.9pt] (5.52,0.72) -- (5.52,-0.88);
+\node[anchor=south,tealc,font=\scriptsize\bfseries] at (5.52,0.75) {First informative cue};
+
+% Bottom architectural annotations (generous gap below card borders)
+\draw[<->,tealc,line width=0.7pt] (2.15,-0.78) -- (5.28,-0.78);
+\node[anchor=north,tealc,font=\scriptsize] at (3.68,-0.82) {Pre-audit commit ($K{=}1$)};
+
+\draw[<->,rust,line width=0.7pt] (5.76,-0.78) -- (8.89,-0.78);
+\node[anchor=north,rust,font=\scriptsize] at (7.36,-0.82) {Late-choice window ($K, L$)};
+\end{tikzpicture}
+\caption{Four-stage order of play in the late-choice inspection game (Section~\ref{sec:model}). Pre-audit commitment freezes $K=1$ before the first cue; leaving $K>1$ histories selectable past that boundary enables draw-informed selection up to $L$.}
+\label{fig:order-of-play}
+\end{figure}

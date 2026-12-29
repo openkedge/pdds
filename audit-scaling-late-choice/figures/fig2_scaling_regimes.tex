@@ -1,0 +1,136 @@
+% =============================================================================
+% Rebuilt Figure (Appendix D): Three-regime finite verification (rates.py)
+% Sequence: d = K^2, h = 2, b = d/2, K in {8, 16, 32, 64, 128, 256}
+% Exact integer binomial counts + numerical root-finding for Legendre inversion.
+% =============================================================================
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\definecolor{navy}{HTML}{153652}
+\definecolor{tealc}{HTML}{00746A}
+\definecolor{rust}{HTML}{B34D22}
+\definecolor{gridc}{HTML}{DCE5EA}
+\definecolor{axiscol}{HTML}{7A8E9C}
+
+% ============================================================================
+% PANEL A: Subcritical (L = L_c / 2)
+% Plot D_sub - D_inf on log10 scale vs log2(K); generous padding & larger fonts
+% ============================================================================
+\begin{scope}[xshift=0cm]
+  \def\pw{3.90}
+  \def\ph{3.45}
+  \foreach \yv/\yl in {-3.0/$10^{-3}$,-2.0/$10^{-2}$,-1.0/$10^{-1}$} {
+    \pgfmathsetmacro{\yy}{(\yv+3.55)/2.65*\ph}
+    \draw[gridc,line width=0.5pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yl};
+  }
+  \draw[axiscol,line width=0.65pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.65pt] (0,0) -- (0,\ph);
+  \foreach \idx/\lbl in {0/8,1/16,2/32,3/64,4/128,5/256} {
+    \pgfmathsetmacro{\xx}{\idx/5*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.08);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.10) {\lbl};
+  }
+  % Guide slope 0.33/K
+  \draw[axiscol,dashed,line width=0.8pt]
+    (0, {(-1.385+3.55)/2.65*\ph}) -- (\pw, {(-2.890+3.55)/2.65*\ph});
+  \draw[navy,line width=1.35pt]
+    (0/5*\pw, {(-1.343+3.55)/2.65*\ph}) --
+    (1/5*\pw, {(-1.673+3.55)/2.65*\ph}) --
+    (2/5*\pw, {(-1.984+3.55)/2.65*\ph}) --
+    (3/5*\pw, {(-2.288+3.55)/2.65*\ph}) --
+    (4/5*\pw, {(-2.590+3.55)/2.65*\ph}) --
+    (5/5*\pw, {(-2.891+3.55)/2.65*\ph});
+  \foreach \idx/\yv in {0/-1.343,1/-1.673,2/-1.984,3/-2.288,4/-2.590,5/-2.891} {
+    \fill[navy] (\idx/5*\pw, {(\yv+3.55)/2.65*\ph}) circle (1.8pt);
+  }
+  \node[anchor=west,navy,font=\scriptsize] at (0.10,0.28) {$K{=}256{:}\;K\Delta D{=}0.329$};
+  \node[anchor=east,axiscol,font=\scriptsize] at (\pw-0.06,{(-1.42+3.55)/2.65*\ph}) {$0.33/K$ guide};
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.08,\ph+0.18) {A.\ Subcritical ($L{=}L_c/2$)};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.52) {Menu size $K$ (log scale)};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.82,\ph/2) {$D_K(L) - D_\infty(L)$};
+\end{scope}
+
+% ============================================================================
+% PANEL B: Critical (L = L_c) — normalized K ln(K) D_K(L_c) vs Theorem 9 c_0 = 1.5
+% y in [0, 1.80] -> generous headroom above c_0 = 1.5
+% ============================================================================
+\begin{scope}[xshift=5.38cm]
+  \def\pw{3.90}
+  \def\ph{3.45}
+  \foreach \yv in {0.0,0.5,1.0,1.5} {
+    \pgfmathsetmacro{\yy}{\yv/1.80*\ph}
+    \draw[gridc,line width=0.5pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yv};
+  }
+  \draw[axiscol,line width=0.65pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.65pt] (0,0) -- (0,\ph);
+  \foreach \idx/\lbl in {0/8,1/16,2/32,3/64,4/128,5/256} {
+    \pgfmathsetmacro{\xx}{\idx/5*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.08);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.10) {\lbl};
+  }
+  % Theorem 9 asymptotic limit c_0 = 1.5
+  \draw[navy,dashed,line width=1.0pt] (0,{1.50/1.80*\ph}) -- (\pw,{1.50/1.80*\ph});
+  \node[anchor=south east,navy,font=\scriptsize] at (\pw-0.04,{1.50/1.80*\ph+0.08}) {Thm.~\ref{thm:window} limit $c_0{=}1.5$};
+  % Exact normalized values
+  \draw[tealc,line width=1.35pt]
+    (0/5*\pw, {1.3963/1.80*\ph}) --
+    (1/5*\pw, {0.8579/1.80*\ph}) --
+    (2/5*\pw, {0.7825/1.80*\ph}) --
+    (3/5*\pw, {0.8099/1.80*\ph}) --
+    (4/5*\pw, {0.8467/1.80*\ph}) --
+    (5/5*\pw, {0.8823/1.80*\ph});
+  \foreach \idx/\yv in {0/1.3963,1/0.8579,2/0.7825,3/0.8099,4/0.8467,5/0.8823} {
+    \fill[tealc] (\idx/5*\pw, {\yv/1.80*\ph}) circle (1.8pt);
+  }
+  \node[anchor=north east,tealc,font=\scriptsize] at (\pw-0.06,{0.64/1.80*\ph}) {$K{=}256{:}\;0.8823$};
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.08,\ph+0.18) {B.\ Critical ($L{=}L_c$)};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.52) {Menu size $K$ (log scale)};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.64,\ph/2) {$K\ln(K)\,D_K(L_c)$};
+\end{scope}
+
+% ============================================================================
+% PANEL C: Supercritical (L = 2 L_c)
+% y in [0, 36] -> generous headroom above 32.08
+% ============================================================================
+\begin{scope}[xshift=10.76cm]
+  \def\pw{3.90}
+  \def\ph{3.45}
+  \foreach \yv/\yl in {0/0,10/10,20/20,30/30} {
+    \pgfmathsetmacro{\yy}{\yv/36.5*\ph}
+    \draw[gridc,line width=0.5pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yl};
+  }
+  \draw[axiscol,line width=0.65pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.65pt] (0,0) -- (0,\ph);
+  \foreach \kv in {0,64,128,192,256} {
+    \pgfmathsetmacro{\xx}{\kv/265*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.08);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.10) {\kv};
+  }
+  % Exact asymptotic limit K * log10(4/3) = 0.124939 * K -> 31.984 at K=256
+  \draw[navy,dashed,line width=0.85pt]
+    (0,0) -- ({256/265*\pw}, {31.984/36.5*\ph});
+  \draw[rust,line width=1.35pt]
+    ({8/265*\pw},   {1.076/36.5*\ph}) --
+    ({16/265*\pw},  {2.086/36.5*\ph}) --
+    ({32/265*\pw},  {4.090/36.5*\ph}) --
+    ({64/265*\pw},  {8.090/36.5*\ph}) --
+    ({128/265*\pw}, {16.088/36.5*\ph}) --
+    ({256/265*\pw}, {32.080/36.5*\ph});
+  \foreach \kv/\yv in {8/1.076,16/2.086,32/4.090,64/8.090,128/16.088,256/32.080} {
+    \fill[rust] ({\kv/265*\pw}, {\yv/36.5*\ph}) circle (1.8pt);
+  }
+  \node[anchor=west,navy,font=\scriptsize] at (0.08,3.16) {Slope $\log_{10}(4/3){\approx}0.1249$};
+  \node[anchor=east,rust,font=\scriptsize] at (\pw-0.06,0.72) {Nat.-log: $0.2885$};
+  \node[anchor=east,navy,font=\scriptsize] at (\pw-0.06,0.32) {Limit $\ln(4/3){\approx}0.2877$};
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.08,\ph+0.18) {C.\ Supercritical ($L{=}2L_c$)};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.52) {Menu size $K$ (linear scale)};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.62,\ph/2) {$-\log_{10} D_K(2L_c)$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Finite numerical illustration of Corollary~\ref{cor:phase-transition} and Theorem~\ref{thm:window} along $d=K^2$, $h=2$, $b=d/2$ for $K\in\{8,16,32,64,128,256\}$ using exact integer binomial count enumeration with floating-point distribution evaluation and root-finding (\texttt{rates.py}). \textbf{A:} Below threshold ($L=L_c/2$), $D_K(L)-D_\infty(L)$ tracks $O(1/K)$ with finite value $K(D_{256}-D_\infty)=0.3287$ (dashed $0.33/K$ finite-range guide). \textbf{B:} At threshold ($L=L_c$), normalized $K\ln(K)\,D_K(L_c)$ exhibits non-monotone small-$K$ behavior (dipping from $1.3963$ at $K=8$ to $0.7825$ at $K=32$, then rising to $0.8823$ at $K=256$) as it approaches the Theorem~\ref{thm:window} limit $c_0 = (1-1/4)/(2\cdot 1/4) = 1.5$ slowly. \textbf{C:} Above threshold ($L=2L_c$), the plotted curve $-\log_{10} D_K(2L_c)$ has limiting base-$10$ slope $\log_{10}(4/3)\approx 0.12494$ per entry ($-\log_{10}(D_{256})/256 = 0.1253$), corresponding to natural-log exponent $\ln(4/3)\approx 0.28768$ ($-\ln(D_{256})/256 = 0.2885$, $D_{256}=8.31\times 10^{-33}$).}
+\label{fig:scaling-regimes}
+\end{figure}

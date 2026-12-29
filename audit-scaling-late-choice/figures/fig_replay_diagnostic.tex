@@ -1,0 +1,113 @@
+% =============================================================================
+% Figure: MAV fixed-menu information cost (native TikZ for crisp legibility)
+% Exact values verified by replay_review.py (saturation.csv & task220.json).
+% =============================================================================
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\definecolor{navy}{HTML}{153652}
+\definecolor{bluec}{HTML}{1D5984}
+\definecolor{rust}{HTML}{AB4525}
+\definecolor{slatec}{HTML}{8095A3}
+\definecolor{gridc}{HTML}{DCE5EA}
+\definecolor{axiscol}{HTML}{7A8E9C}
+
+% ============================================================================
+% PANEL A: 21 positive-gain claims ranked by minimum L_sat (bits)
+% x in [0, 22] -> x/22 * \pw ; y in [0, 1.15] -> y/1.15 * \ph
+% ============================================================================
+\begin{scope}[xshift=0cm]
+  \def\pw{6.15}
+  \def\ph{1.98}
+  \foreach \yv/\yl in {0.0/0.0,0.2/0.2,0.4/0.4,0.6/0.6,0.8/0.8,1.0/1.0} {
+    \pgfmathsetmacro{\yy}{\yv/1.15*\ph}
+    \draw[gridc,line width=0.5pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yl};
+  }
+  % 1-bit reference line
+  \draw[navy,dashed,line width=0.8pt] (0,{1.0/1.15*\ph}) -- (\pw,{1.0/1.15*\ph});
+  \draw[axiscol,line width=0.65pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.65pt] (0,0) -- (0,\ph);
+  \foreach \xv in {1,5,10,15,21} {
+    \pgfmathsetmacro{\xx}{\xv/22*\pw}
+    \draw[axiscol,line width=0.5pt] (\xx,0) -- (\xx,-0.07);
+    \node[anchor=north,navy,font=\scriptsize] at (\xx,-0.09) {\xv};
+  }
+  % Exact 21 claims from replay_review.py (idx / bits / mismatch)
+  \foreach \idx/\bits/\bad in {
+    1/0.100000/1, 2/0.100000/1, 3/0.180482/1, 4/0.180482/0, 5/0.180482/1,
+    6/0.180482/1, 7/0.241723/1, 8/0.241723/1, 9/0.300000/1, 10/0.300000/1,
+    11/0.400000/1, 12/0.486767/0, 13/0.517426/1, 14/0.563233/0, 15/0.582574/1,
+    16/0.600000/0, 17/0.600000/1, 18/0.626466/1, 19/0.976466/0, 20/0.978390/0,
+    21/1.017044/1
+  } {
+    \pgfmathsetmacro{\xx}{\idx/22*\pw}
+    \pgfmathsetmacro{\yy}{\bits/1.15*\ph}
+    \ifnum\bad=1
+      \draw[rust!80,line width=1.05pt] (\xx,0) -- (\xx,\yy);
+      \fill[rust] (\xx,\yy) circle (1.9pt);
+    \else
+      \draw[bluec!80,line width=1.05pt] (\xx,0) -- (\xx,\yy);
+      \fill[bluec] (\xx-0.055,\yy-0.055) rectangle (\xx+0.055,\yy+0.055);
+    \fi
+  }
+  % Legend upper left
+  \fill[rust] (0.35,{0.88/1.15*\ph}) circle (2.0pt);
+  \node[anchor=west,navy,font=\scriptsize] at (0.52,{0.88/1.15*\ph}) {Mismatch ($15$)};
+  \fill[bluec] (0.35-0.055,{0.74/1.15*\ph-0.055}) rectangle (0.35+0.055,{0.74/1.15*\ph+0.055});
+  \node[anchor=west,navy,font=\scriptsize] at (0.52,{0.74/1.15*\ph}) {Match ($6$)};
+
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.05,\ph+0.12) {A.\ $21$ claims with an approval gain};
+  \node[anchor=north,navy,font=\scriptsize] at (\pw/2,-0.46) {Claim rank by minimum information $L_{\mathrm{sat}}$};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.64,\ph/2) {Minimum information (bits)};
+\end{scope}
+
+% ============================================================================
+% PANEL B: Task 220 oracle bars (50%, 60%, 80%, 89.85%, dashed 90% ceiling)
+% y in [0, 1.05] -> y/1.05 * \ph
+% ============================================================================
+\begin{scope}[xshift=7.75cm]
+  \def\pw{6.15}
+  \def\ph{1.98}
+  \foreach \yv/\yl in {0.0/0\%,0.2/20\%,0.4/40\%,0.6/60\%,0.8/80\%,1.0/100\%} {
+    \pgfmathsetmacro{\yy}{\yv/1.05*\ph}
+    \draw[gridc,line width=0.5pt] (0,\yy) -- (\pw,\yy);
+    \node[anchor=east,navy,font=\scriptsize] at (-0.08,\yy) {\yl};
+  }
+  \draw[axiscol,line width=0.65pt] (0,0) -- (\pw,0);
+  \draw[axiscol,line width=0.65pt] (0,0) -- (0,\ph);
+
+  % Bars at x = 0.82, 2.32, 3.82, 5.32 (bar half-width 0.48)
+  \def\bw{0.48}
+  % Bar 1: Blind 50%
+  \fill[slatec] (0.82-\bw,0) rectangle (0.82+\bw,{0.50/1.05*\ph});
+  \node[anchor=north,white,font=\scriptsize\bfseries] at (0.82,{0.50/1.05*\ph-0.06}) {50\%};
+  \node[anchor=north,navy,font=\scriptsize,align=center] at (0.82,-0.08) {Blind\\[-1pt](Bind)};
+
+  % Bar 2: Random role 60%
+  \fill[bluec] (2.32-\bw,0) rectangle (2.32+\bw,{0.60/1.05*\ph});
+  \node[anchor=north,white,font=\scriptsize\bfseries] at (2.32,{0.60/1.05*\ph-0.06}) {60\%};
+  \node[anchor=north,navy,font=\scriptsize,align=center] at (2.32,-0.08) {Random\\[-1pt]role ($1$ bit)};
+
+  % Bar 3: Best role / binary cue 80%
+  \fill[bluec] (3.82-\bw,0) rectangle (3.82+\bw,{0.80/1.05*\ph});
+  \node[anchor=north,white,font=\scriptsize\bfseries] at (3.82,{0.80/1.05*\ph-0.06}) {80\%};
+  \node[anchor=north,navy,font=\scriptsize,align=center] at (3.82,-0.08) {Best role /\\[-1pt]binary cue};
+
+  % Bar 4: Tailored 1 bit MI 89.85%
+  \fill[rust] (5.32-\bw,0) rectangle (5.32+\bw,{0.89849/1.05*\ph});
+  \node[anchor=north,white,font=\scriptsize\bfseries] at (5.32,{0.89849/1.05*\ph-0.06}) {89.85\%};
+  \node[anchor=north,navy,font=\scriptsize,align=center] at (5.32,-0.08) {Tailored\\[-1pt]$1$-bit MI};
+
+  % Full-disclosure ceiling at 90%
+  \draw[navy,dashed,line width=0.9pt] (0,{0.90/1.05*\ph}) -- (\pw,{0.90/1.05*\ph});
+  \node[anchor=south west,navy,font=\scriptsize] at (0.14,{0.90/1.05*\ph+0.04}) {Full disclosure: $90\%$ ($1.017$ bits)};
+
+  \node[anchor=south west,navy,font=\footnotesize\bfseries] at (-0.05,\ph+0.12) {B.\ Task~220 at a fixed answer};
+  \node[rotate=90,anchor=south,navy,font=\scriptsize] at (-0.82,\ph/2) {Approval probability};
+\end{scope}
+
+\end{tikzpicture}
+\caption{MAV fixed-menu information cost (\texttt{replay\_review.py}). \textbf{A:} Per-claim $L_{\mathrm{sat}}$~\eqref{eq:lsat-replay} on the $21$ positive-gain claims ($20/21 \le 1$ bit; $274$ at zero). \textbf{B:} Task~220 ($10$ supports, wrong integer): blind $50\%$, random role $60\%$, best role $80\%$, $1$-bit MI $89.85\%$, full disclosure $90\%$ ($1.017$ bits).}
+\label{fig:replay-diag}
+\end{figure}
